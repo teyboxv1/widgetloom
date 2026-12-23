@@ -57,6 +57,8 @@ pnpm package
 
 This writes `apps/vscode-extension/widgetloom-win32-x64.vsix`. The same file installs in VS Code and Cursor with **Extensions: Install from VSIX**.
 
+Before running the engine's tests for the first time, run `flutter pub get` in `packages/dart-code-engine/test/fixtures`.
+
 ---
 
 Widgetloom is an independent project. It isn't made or endorsed by Google. Flutter and the related logo are trademarks of Google LLC.

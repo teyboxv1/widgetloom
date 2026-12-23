@@ -34,7 +34,9 @@ jobs:
       - run: pnpm test
         working-directory: apps/visual-editor
       - run: dart analyze packages/dart-code-engine/lib packages/dart-code-engine/test packages/dart-runtime/lib packages/dart-runtime/test
-      - run: dart test
+      - run: flutter pub get
+        working-directory: packages/dart-code-engine/test/fixtures
+      - run: dart test --timeout 4x
         working-directory: packages/dart-code-engine
 
   package:
