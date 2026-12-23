@@ -1,0 +1,13 @@
+{
+  "description": "6D: in a const context the const-safe form is inserted",
+  "target": {
+    "find": "DecoratedBox("
+  },
+  "operation": {
+    "type": "setRadius",
+    "value": 16
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

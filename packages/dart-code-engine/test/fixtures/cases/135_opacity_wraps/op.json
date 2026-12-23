@@ -1,0 +1,14 @@
+{
+  "description": "S2: opacity below 1 wraps the widget in Opacity",
+  "target": {
+    "find": "const Icon("
+  },
+  "operation": {
+    "type": "setOpacity",
+    "value": 0.5
+  },
+  "expect": {
+    "changedLines": 2,
+    "selectAfterFind": "const Icon("
+  }
+}

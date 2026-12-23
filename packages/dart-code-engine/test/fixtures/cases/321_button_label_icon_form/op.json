@@ -1,0 +1,13 @@
+{
+  "description": "UX-020: the form with an icon keeps its label in another place",
+  "target": {
+    "find": "ElevatedButton.icon("
+  },
+  "operation": {
+    "type": "setText",
+    "value": "Say \"hi\""
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

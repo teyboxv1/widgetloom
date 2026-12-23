@@ -1,0 +1,14 @@
+{
+  "description": "6C: Icon size is inserted (icons are square, so width sets size)",
+  "target": {
+    "find": "Icon("
+  },
+  "operation": {
+    "type": "setDimension",
+    "dimension": "width",
+    "value": 32
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

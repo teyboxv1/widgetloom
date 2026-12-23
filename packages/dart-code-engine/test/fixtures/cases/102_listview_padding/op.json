@@ -1,0 +1,18 @@
+{
+  "description": "6E: ListView padding keeps the EdgeInsets rules",
+  "target": {
+    "find": "ListView("
+  },
+  "operation": {
+    "type": "setPadding",
+    "value": {
+      "left": 16,
+      "top": 8,
+      "right": 16,
+      "bottom": 8
+    }
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

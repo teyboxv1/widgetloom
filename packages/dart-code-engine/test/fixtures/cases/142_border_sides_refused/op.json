@@ -1,0 +1,12 @@
+{
+  "description": "S2: a border with separate sides is refused",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setBorder",
+    "width": 1,
+    "color": "#000000"
+  },
+  "expectError": "nonLiteralValue"
+}

@@ -1,0 +1,14 @@
+{
+  "description": "Fill inside a Flexible stays an infinite size",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setDimension",
+    "dimension": "width",
+    "value": "infinity"
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

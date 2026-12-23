@@ -1,0 +1,22 @@
+{
+  "description": "The only entry, with a trailing comma, moves out",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "moveWidget",
+    "childFind": "Text('a')",
+    "targetIndex": 0,
+    "placement": {
+      "side": "before",
+      "child": 1,
+      "childrenFind": [
+        "Row(\n",
+        "Text(n)"
+      ]
+    }
+  },
+  "expect": {
+    "changedLines": 5
+  }
+}

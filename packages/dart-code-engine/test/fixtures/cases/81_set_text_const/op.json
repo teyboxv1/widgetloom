@@ -1,0 +1,13 @@
+{
+  "description": "6B: a literal in a const Text stays const-safe",
+  "target": {
+    "find": "Text("
+  },
+  "operation": {
+    "type": "setText",
+    "value": "Menu"
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "description": "No trailing comma: the comma goes before the comment, and none is added at the end",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "Text",
+    "index": 0,
+    "placement": {
+      "side": "end"
+    }
+  },
+  "expect": {
+    "changedLines": 3
+  }
+}

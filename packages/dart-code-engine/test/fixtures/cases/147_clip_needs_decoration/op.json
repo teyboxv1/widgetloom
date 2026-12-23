@@ -1,0 +1,11 @@
+{
+  "description": "S2: a Container without a decoration can't clip",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setClip",
+    "value": "hardEdge"
+  },
+  "expectError": "unsupportedOperation"
+}

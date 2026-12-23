@@ -1,0 +1,15 @@
+{
+  "description": "Insert a FilledButton with a stub onPressed",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "FilledButton",
+    "index": 1
+  },
+  "expect": {
+    "changedLines": 1,
+    "selectAfterFind": "FilledButton("
+  }
+}

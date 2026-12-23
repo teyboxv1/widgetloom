@@ -1,0 +1,15 @@
+{
+  "description": "A FloatingActionButton goes into Scaffold.floatingActionButton",
+  "target": {
+    "find": "Scaffold("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "FloatingActionButton",
+    "index": 0
+  },
+  "expect": {
+    "changedLines": 4,
+    "selectAfterFind": "FloatingActionButton("
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "description": "6B: a double-quoted literal stays double-quoted",
+  "target": {
+    "find": "Text("
+  },
+  "operation": {
+    "type": "setText",
+    "value": "Say \"hi\" it's"
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

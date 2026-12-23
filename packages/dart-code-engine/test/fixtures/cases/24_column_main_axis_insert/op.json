@@ -1,0 +1,6 @@
+{
+  "description": "Column main axis: insert mainAxisAlignment before children",
+  "target": { "find": "Column(" },
+  "operation": { "type": "setAlignment", "axis": "main", "value": "spaceBetween" },
+  "expect": { "changedLines": 1 }
+}

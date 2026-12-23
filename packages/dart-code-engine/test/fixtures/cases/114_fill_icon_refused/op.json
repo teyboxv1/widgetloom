@@ -1,0 +1,12 @@
+{
+  "description": "6E: Fill is not offered for an Icon size",
+  "target": {
+    "find": "Icon("
+  },
+  "operation": {
+    "type": "setDimension",
+    "dimension": "width",
+    "value": "infinity"
+  },
+  "expectError": "unsupportedOperation"
+}

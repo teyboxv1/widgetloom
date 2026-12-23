@@ -1,0 +1,11 @@
+{
+  "description": "S5: toggles need a bool parameter",
+  "target": {
+    "find": "Tag(label: 'New'"
+  },
+  "operation": {
+    "type": "addPreviewToggle",
+    "parameter": "count"
+  },
+  "expectError": "unsupportedOperation"
+}

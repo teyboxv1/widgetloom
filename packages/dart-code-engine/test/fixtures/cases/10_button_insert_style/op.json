@@ -1,0 +1,6 @@
+{
+  "description": "ElevatedButton without style: insert styleFrom(padding:) before child",
+  "target": { "find": "ElevatedButton(" },
+  "operation": { "type": "setPadding", "value": { "left": 24, "top": 12, "right": 24, "bottom": 12 } },
+  "expect": { "changedLines": 1 }
+}

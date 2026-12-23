@@ -1,0 +1,13 @@
+{
+  "description": "UX-027: not siblings in the code",
+  "target": {
+    "find": "Text('a')"
+  },
+  "operation": {
+    "type": "deleteWidgets",
+    "siblingsFind": [
+      "Text('b')"
+    ]
+  },
+  "expectError": "unsupportedOperation"
+}

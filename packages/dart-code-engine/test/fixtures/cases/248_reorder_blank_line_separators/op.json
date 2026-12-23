@@ -1,0 +1,24 @@
+{
+  "description": "Blank lines between groups stay where they are",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "reorderChild",
+    "childFind": "Text('c')",
+    "targetIndex": 0,
+    "placement": {
+      "side": "after",
+      "child": 0,
+      "childrenFind": [
+        "Text('a')",
+        "Text('b')",
+        "Text(n)",
+        "Text('c')"
+      ]
+    }
+  },
+  "expect": {
+    "changedLines": 4
+  }
+}

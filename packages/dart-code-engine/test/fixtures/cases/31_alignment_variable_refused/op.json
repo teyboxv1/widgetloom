@@ -1,0 +1,6 @@
+{
+  "description": "An alignment held in a variable is not overwritten",
+  "target": { "find": "Column(" },
+  "operation": { "type": "setAlignment", "axis": "main", "value": "center" },
+  "expectError": "nonLiteralValue"
+}

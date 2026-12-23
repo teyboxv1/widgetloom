@@ -1,0 +1,6 @@
+{
+  "description": "Palette Before on the first child: insert at index 0, neighbours and commas intact",
+  "target": { "find": "Column(" },
+  "operation": { "type": "insertWidget", "template": "Divider", "index": 0 },
+  "expect": { "changedLines": 1, "selectAfterFind": "Divider()" }
+}

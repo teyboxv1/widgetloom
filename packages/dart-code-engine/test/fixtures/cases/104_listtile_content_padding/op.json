@@ -1,0 +1,18 @@
+{
+  "description": "6E: ListTile padding writes contentPadding",
+  "target": {
+    "find": "ListTile("
+  },
+  "operation": {
+    "type": "setPadding",
+    "value": {
+      "left": 24,
+      "top": 0,
+      "right": 24,
+      "bottom": 0
+    }
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

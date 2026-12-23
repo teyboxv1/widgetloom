@@ -1,0 +1,13 @@
+{
+  "description": "6D: BorderRadius.all(Radius.circular(n)) keeps its form, and a double stays a double",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setRadius",
+    "value": 12
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

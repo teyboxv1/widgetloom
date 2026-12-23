@@ -1,0 +1,7 @@
+{
+  "description": "S7: Create component extracts the widget into a new class and writes a default preview",
+  "target": { "find": "Padding(" },
+  "operation": { "type": "extractWidget", "name": "PromoBanner" },
+  "expectOther": ["promo_banner.previews.dart"],
+  "expect": { "changedLines": 33, "selectAfterFind": "PromoBanner()" }
+}

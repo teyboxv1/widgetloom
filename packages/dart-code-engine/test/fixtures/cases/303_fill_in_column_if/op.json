@@ -1,0 +1,16 @@
+{
+  "description": "Fill along a Column works for a widget an `if` makes",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setDimension",
+    "dimension": "height",
+    "value": "infinity",
+    "expand": true
+  },
+  "expect": {
+    "changedLines": 2,
+    "selectAfterFind": "Container("
+  }
+}

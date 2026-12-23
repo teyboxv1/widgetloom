@@ -1,0 +1,1 @@
+{ "description": "Container: margin keeps the symmetric form", "target": { "find": "Container(" }, "operation": { "type": "setMargin", "value": { "left": 16, "top": 0, "right": 16, "bottom": 0 } }, "expect": { "changedLines": 2 } }

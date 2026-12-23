@@ -1,0 +1,1 @@
+{ "description": "Flexible: insert flex and fit in one argument insert", "target": { "find": "Flexible(" }, "operation": { "type": "setFlex", "flex": 2, "fit": "tight" }, "expect": { "changedLines": 4 } }

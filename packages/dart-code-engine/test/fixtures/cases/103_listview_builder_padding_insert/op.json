@@ -1,0 +1,18 @@
+{
+  "description": "6E: ListView.builder gets padding",
+  "target": {
+    "find": "ListView.builder("
+  },
+  "operation": {
+    "type": "setPadding",
+    "value": {
+      "left": 12,
+      "top": 12,
+      "right": 12,
+      "bottom": 12
+    }
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

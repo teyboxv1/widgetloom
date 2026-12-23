@@ -1,0 +1,6 @@
+{
+  "description": "Wrap a Column child with Expanded",
+  "target": { "find": "Text('Hi')" },
+  "operation": { "type": "wrapWidget", "wrapper": "Expanded" },
+  "expect": { "changedLines": 2, "selectAfterFind": "Expanded(" }
+}

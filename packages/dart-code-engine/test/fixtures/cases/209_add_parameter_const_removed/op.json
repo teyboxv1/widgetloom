@@ -1,0 +1,6 @@
+{
+  "description": "S7: Add parameter drops a const above the literal that would no longer be constant",
+  "target": { "find": "Text('New'" },
+  "operation": { "type": "addComponentParameter", "argument": "text", "name": "label" },
+  "expect": { "changedLines": 7, "callSites": 1 }
+}

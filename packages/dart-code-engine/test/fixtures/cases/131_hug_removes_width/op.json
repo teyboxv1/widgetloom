@@ -1,0 +1,14 @@
+{
+  "description": "S2: Hug removes the width argument",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setDimension",
+    "dimension": "width",
+    "value": "hug"
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

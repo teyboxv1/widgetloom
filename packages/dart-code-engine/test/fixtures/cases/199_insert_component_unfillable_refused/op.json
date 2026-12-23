@@ -1,0 +1,14 @@
+{
+  "description": "Refuse a component whose required parameter is a class (no honest placeholder)",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "component",
+    "className": "DrinkCard",
+    "libraryPath": "drink_card.dart",
+    "index": 1
+  },
+  "expectError": "unsupportedOperation"
+}

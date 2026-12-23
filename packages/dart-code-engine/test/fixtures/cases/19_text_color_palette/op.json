@@ -1,0 +1,6 @@
+{
+  "description": "Text color from Colors.grey.shade700 (palette reference) is replaced by a literal; fontSize untouched",
+  "target": { "find": "Text(" },
+  "operation": { "type": "setColor", "property": "color", "value": "#D32F2F" },
+  "expect": { "changedLines": 2 }
+}

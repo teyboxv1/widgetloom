@@ -1,0 +1,6 @@
+{
+  "description": "Button backgroundColor edits the styleFrom(...) argument; padding untouched",
+  "target": { "find": "ElevatedButton(" },
+  "operation": { "type": "setColor", "property": "backgroundColor", "value": "#00897B" },
+  "expect": { "changedLines": 2 }
+}

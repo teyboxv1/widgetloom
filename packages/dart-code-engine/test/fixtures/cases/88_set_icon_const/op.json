@@ -1,0 +1,13 @@
+{
+  "description": "6C: a const Icon stays const",
+  "target": {
+    "find": "Icon("
+  },
+  "operation": {
+    "type": "setIcon",
+    "value": "local_cafe"
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

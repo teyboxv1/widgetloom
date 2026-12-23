@@ -1,0 +1,13 @@
+{
+  "description": "UX-021: the space at the start and the end stays as it is seen",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "setSpacing",
+    "value": 16
+  },
+  "expect": {
+    "changedLines": 6
+  }
+}

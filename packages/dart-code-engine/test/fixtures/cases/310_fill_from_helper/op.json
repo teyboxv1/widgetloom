@@ -1,0 +1,14 @@
+{
+  "description": "A helper call hides the real parent: the source says nothing",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setDimension",
+    "dimension": "width",
+    "value": "infinity"
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "description": "Refuse tabs in a Row",
+  "target": {
+    "find": "Row("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "TabBar",
+    "index": 1
+  },
+  "expectError": "unsupportedOperation"
+}

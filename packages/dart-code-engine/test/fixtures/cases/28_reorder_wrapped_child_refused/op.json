@@ -1,0 +1,6 @@
+{
+  "description": "A widget that is not a direct entry of the children list is refused",
+  "target": { "find": "Column(" },
+  "operation": { "type": "reorderChild", "childFind": "Text('x')", "targetIndex": 1 },
+  "expectError": "unsupportedOperation"
+}

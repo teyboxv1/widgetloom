@@ -1,0 +1,6 @@
+{
+  "description": "6A: a loop body is one source spot for many widgets; deleting it would leave a for with no element",
+  "target": { "find": "Padding(" },
+  "operation": { "type": "deleteWidget" },
+  "expectError": "unsupportedOperation"
+}

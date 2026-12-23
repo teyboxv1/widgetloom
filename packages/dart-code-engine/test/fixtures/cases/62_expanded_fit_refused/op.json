@@ -1,0 +1,1 @@
+{ "description": "Expanded is always tight; fit is refused", "target": { "find": "Expanded(" }, "operation": { "type": "setFlex", "fit": "loose" }, "expectError": "unsupportedOperation" }

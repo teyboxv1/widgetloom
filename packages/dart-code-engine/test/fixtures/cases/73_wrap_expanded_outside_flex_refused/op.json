@@ -1,0 +1,6 @@
+{
+  "description": "Refuse wrapping with Expanded when the parent is not a Row, Column or Flex",
+  "target": { "find": "Text(" },
+  "operation": { "type": "wrapWidget", "wrapper": "Expanded" },
+  "expectError": "unsupportedOperation"
+}

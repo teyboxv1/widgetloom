@@ -1,0 +1,11 @@
+{
+  "description": "6E: maxLines from a variable is refused",
+  "target": {
+    "find": "Text("
+  },
+  "operation": {
+    "type": "setTextLayout",
+    "maxLines": 3
+  },
+  "expectError": "nonLiteralValue"
+}

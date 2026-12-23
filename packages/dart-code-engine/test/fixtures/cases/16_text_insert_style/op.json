@@ -1,0 +1,6 @@
+{
+  "description": "Text without style: insert a const TextStyle",
+  "target": { "find": "Text(" },
+  "operation": { "type": "setTextStyle", "fontSize": 20, "fontWeight": "w700" },
+  "expect": { "changedLines": 5 }
+}

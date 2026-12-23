@@ -1,0 +1,15 @@
+{
+  "description": "Insert a const Card with padded text",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "Card",
+    "index": 1
+  },
+  "expect": {
+    "changedLines": 3,
+    "selectAfterFind": "const Card("
+  }
+}

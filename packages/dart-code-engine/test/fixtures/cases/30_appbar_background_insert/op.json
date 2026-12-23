@@ -1,0 +1,6 @@
+{
+  "description": "AppBar backgroundColor is inserted inline, matching the one-line argument list",
+  "target": { "find": "AppBar(" },
+  "operation": { "type": "setColor", "property": "backgroundColor", "value": "#1E88E5" },
+  "expect": { "changedLines": 5 }
+}

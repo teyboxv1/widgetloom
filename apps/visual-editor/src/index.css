@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+/* Bundled UI fonts: Latin only (variable weight), so the webview needs no network. */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2) format("woff2-variations");
+}
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url(../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2) format("woff2-variations");
+}
+
+/*
+ * Studio palette. Dark is the default; VS Code puts vscode-light / vscode-high-contrast on <body>.
+ * High contrast keeps VS Code's own colours and borders, so the editor follows the user's
+ * accessibility theme rather than the Studio look.
+ */
+:root {
+  --fc-canvas: #101319;
+  --fc-sidebar: #171b22;
+  --fc-toolbar: #151920;
+  --fc-input: #1d222b;
+  --fc-input-border: #303743;
+  --fc-border: #262c36;
+  --fc-border-strong: #303743;
+  --fc-primary: #1683ff;
+  --fc-primary-hover: #3693ff;
+  --fc-primary-foreground: #ffffff;
+  /* Keyboard focus: readable on every panel, field and selected row; on-primary is for what is filled with the primary colour. */
+  --fc-focus: #58a6ff;
+  --fc-focus-on-primary: #ffffff;
+  --fc-selected: #103968;
+  --fc-selected-foreground: #f3f5f8;
+  --fc-hover: #1f252f;
+  --fc-text: #f3f5f8;
+  --fc-text-secondary: #9ca8b8;
+  --fc-text-tertiary: #6b7686;
+  --fc-success: #48d597;
+  --fc-component: #c79aff;
+  --fc-warning: #f5b84b;
+  --fc-danger: #ff6b6b;
+  --fc-secondary: #232933;
+  --fc-secondary-hover: #2b323e;
+  --fc-tooltip: #232933;
+  --fc-dot: rgb(255 255 255 / 0.11);
+  --fc-diff-added: rgb(72 213 151 / 0.16);
+  --fc-diff-removed: rgb(255 107 107 / 0.16);
+  --fc-diff-added-text: #7ee2b3;
+  --fc-diff-removed-text: #ff9b9b;
+  --fc-shadow: 0 12px 32px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(255 255 255 / 0.04);
+  color-scheme: dark;
+}
+
+body.vscode-light {
+  --fc-canvas: #f5f7fa;
+  --fc-sidebar: #ffffff;
+  --fc-toolbar: #ffffff;
+  --fc-input: #f8fafc;
+  --fc-input-border: #e2e6ed;
+  --fc-border: #e6e9ef;
+  --fc-border-strong: #d8dde5;
+  --fc-primary: #087cfa;
+  --fc-primary-hover: #0a6fdf;
+  --fc-focus: #0b62c4;
+  --fc-selected: #e0efff;
+  --fc-selected-foreground: #0b4f9c;
+  --fc-hover: #f1f4f8;
+  --fc-text: #171a21;
+  --fc-text-secondary: #687385;
+  --fc-text-tertiary: #98a2b1;
+  --fc-success: #15966b;
+  --fc-component: #8754cf;
+  --fc-warning: #b7791f;
+  --fc-danger: #d93f3f;
+  --fc-secondary: #eef1f5;
+  --fc-secondary-hover: #e4e8ee;
+  --fc-tooltip: #171a21;
+  --fc-dot: rgb(23 26 33 / 0.12);
+  --fc-diff-added: rgb(21 150 107 / 0.12);
+  --fc-diff-removed: rgb(217 63 63 / 0.1);
+  --fc-diff-added-text: #0f7a56;
+  --fc-diff-removed-text: #b42f2f;
+  --fc-shadow: 0 12px 32px rgb(23 26 33 / 0.14), 0 0 0 1px rgb(23 26 33 / 0.06);
+  color-scheme: light;
+}
+
+body.vscode-high-contrast,
+body.vscode-high-contrast-light {
+  --fc-canvas: var(--vscode-editor-background);
+  --fc-sidebar: var(--vscode-sideBar-background, var(--vscode-editor-background));
+  --fc-toolbar: var(--vscode-editor-background);
+  --fc-input: var(--vscode-input-background);
+  --fc-input-border: var(--vscode-contrastBorder, var(--vscode-input-border));
+  --fc-border: var(--vscode-contrastBorder);
+  --fc-border-strong: var(--vscode-contrastBorder);
+  --fc-primary: var(--vscode-focusBorder);
+  --fc-primary-hover: var(--vscode-focusBorder);
+  --fc-primary-foreground: var(--vscode-button-foreground);
+  --fc-focus: var(--vscode-focusBorder);
+  --fc-focus-on-primary: var(--vscode-editor-background);
+  --fc-selected: var(--vscode-list-activeSelectionBackground);
+  --fc-selected-foreground: var(--vscode-list-activeSelectionForeground, var(--vscode-foreground));
+  --fc-hover: var(--vscode-list-hoverBackground);
+  --fc-text: var(--vscode-foreground);
+  --fc-text-secondary: var(--vscode-foreground);
+  --fc-text-tertiary: var(--vscode-descriptionForeground);
+  --fc-secondary: var(--vscode-button-secondaryBackground, var(--vscode-editor-background));
+  --fc-secondary-hover: var(--vscode-button-secondaryHoverBackground, var(--vscode-editor-background));
+  --fc-tooltip: var(--vscode-editorHoverWidget-background);
+  --fc-dot: var(--vscode-contrastBorder);
+  --fc-shadow: none;
+}
+
+/* Tailwind names used across the components, mapped onto the palette above. */
+@theme inline {
+  --color-background: var(--fc-canvas);
+  --color-canvas: var(--fc-canvas);
+  --color-foreground: var(--fc-text);
+  --color-panel: var(--fc-sidebar);
+  --color-muted-foreground: var(--fc-text-secondary);
+  --color-faint: var(--fc-text-tertiary);
+  --color-border: var(--fc-border);
+  --color-border-strong: var(--fc-border-strong);
+  --color-toolbar: var(--fc-toolbar);
+  --color-toggled: var(--fc-selected);
+  --color-toggled-foreground: var(--fc-selected-foreground);
+  --color-toggled-border: transparent;
+  --color-tooltip: var(--fc-tooltip);
+  --color-tooltip-foreground: #f3f5f8;
+  --color-tooltip-border: var(--fc-border-strong);
+  --color-sash: var(--fc-primary);
+  --color-primary: var(--fc-primary);
+  --color-primary-foreground: var(--fc-primary-foreground);
+  --color-primary-hover: var(--fc-primary-hover);
+  --color-secondary: var(--fc-secondary);
+  --color-secondary-foreground: var(--fc-text);
+  --color-secondary-hover: var(--fc-secondary-hover);
+  --color-input: var(--fc-input);
+  --color-input-foreground: var(--fc-text);
+  --color-input-border: var(--fc-input-border);
+  --color-ring: var(--fc-primary);
+  --color-accent: var(--fc-hover);
+  --color-selected: var(--fc-selected);
+  --color-selected-foreground: var(--fc-selected-foreground);
+  --color-badge: var(--fc-secondary);
+  --color-badge-foreground: var(--fc-text-secondary);
+  --color-destructive: var(--fc-danger);
+  --color-warning: var(--fc-warning);
+  --color-success: var(--fc-success);
+  --color-component: var(--fc-component);
+  --color-diff-added: var(--fc-diff-added);
+  --color-diff-removed: var(--fc-diff-removed);
+  --color-diff-added-text: var(--fc-diff-added-text);
+  --color-diff-removed-text: var(--fc-diff-removed-text);
+  /* Canvas overlay: fixed colours so they read on top of any app, whatever the theme. */
+  --color-focus: #1683ff;
+  --color-focus-foreground: #ffffff;
+  --color-guide: #f24822;
+  --color-padding: rgb(147 196 125 / 0.45);
+  --color-padding-handle: #4f9a3a;
+  --color-overlay-parent: rgb(22 131 255 / 0.45);
+  --color-overlay-drop: #1683ff;
+  --color-overlay-invalid: #e5484d;
+  --color-overlay-readonly: #8b8d98;
+  --color-overlay-repeated: #f5a524;
+  --font-sans: "Inter Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, Consolas, monospace;
+  --shadow-popover: var(--fc-shadow);
+  --text-2xs: 11px;
+  --text-2xs--line-height: 16px;
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 13px;
+  --text-sm--line-height: 18px;
+  --text-base: 14px;
+  --text-base--line-height: 20px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--fc-canvas);
+  color: var(--fc-text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--fc-border-strong) transparent;
+}
+
+/*
+ * One focus ring for every Tab stop and arrow step. Not in a layer, so it wins over Tailwind's
+ * `outline-none`, which sets `--tw-outline-style: none` and thereby also blanks `focus-visible:outline-1`.
+ * Inset, because lists and panels clip what is drawn outside them.
+ */
+*:focus-visible,
+.fc-active-option {
+  outline: 2px solid var(--fc-focus);
+  outline-offset: -2px;
+}
+.bg-primary:focus-visible {
+  outline-color: var(--fc-focus-on-primary);
+}
+/* The colour picker lies invisible over its swatch: the swatch shows the ring. */
+label:has(> input.opacity-0:focus-visible) {
+  outline: 2px solid var(--fc-focus);
+  outline-offset: 2px;
+}
+/* A dialog takes focus when it opens, but is no Tab stop. */
+[role="dialog"][tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0s !important;
+  }
+}
+
+/* Dot grid behind the artboard; the size follows the zoom (set in --fc-dot-gap). */
+.fc-dot-grid {
+  background-color: var(--fc-canvas);
+  background-image: radial-gradient(var(--fc-dot) 1px, transparent 1.2px);
+  background-size: var(--fc-dot-gap, 16px) var(--fc-dot-gap, 16px);
+  background-position: var(--fc-dot-x, 0) var(--fc-dot-y, 0);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Inspector sliders: thin track, blue fill to the thumb (--fc-fill set inline where known), round thumb. */
+.fc-range {
+  appearance: none;
+  height: 16px;
+  background: transparent;
+  cursor: pointer;
+}
+.fc-range::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--fc-primary) var(--fc-fill, 0%), var(--fc-border-strong) var(--fc-fill, 0%));
+}
+.fc-range::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -5.5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--fc-primary);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+}
+.fc-range::-moz-range-track {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--fc-border-strong);
+}
+.fc-range::-moz-range-progress {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--fc-primary);
+}
+.fc-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--fc-primary);
+  border: 2px solid #fff;
+}
+
+/* Checkboxes render as switches (Visible, Scroll, …): same element, same semantics. */
+input[type="checkbox"] {
+  appearance: none;
+  position: relative;
+  width: 30px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--fc-border-strong);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+  transition: transform 0.15s;
+}
+input[type="checkbox"]:checked {
+  background: var(--fc-primary);
+}
+input[type="checkbox"]:checked::after {
+  transform: translateX(12px);
+}
+input[type="checkbox"]:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--fc-focus);
+  outline-offset: 2px;
+}

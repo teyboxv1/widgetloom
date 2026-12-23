@@ -1,0 +1,14 @@
+{
+  "description": "Refuse a class that is not a widget",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "component",
+    "className": "Drink",
+    "libraryPath": "drink_card.dart",
+    "index": 1
+  },
+  "expectError": "unsupportedOperation"
+}

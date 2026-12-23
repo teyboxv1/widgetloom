@@ -1,0 +1,15 @@
+{
+  "description": "Insert a ListTile with a stub onTap",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "ListTile",
+    "index": 1
+  },
+  "expect": {
+    "changedLines": 6,
+    "selectAfterFind": "ListTile("
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "description": "UX-021: gap N is the distance everywhere, also where there was another one or none",
+  "target": {
+    "find": "Row("
+  },
+  "operation": {
+    "type": "setSpacing",
+    "value": 12
+  },
+  "expect": {
+    "changedLines": 10
+  }
+}

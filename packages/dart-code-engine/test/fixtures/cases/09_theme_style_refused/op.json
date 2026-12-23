@@ -1,0 +1,6 @@
+{
+  "description": "Theme.of(context)... is not silently overwritten",
+  "target": { "find": "Text(" },
+  "operation": { "type": "setTextStyle", "fontSize": 30 },
+  "expectError": "themeDerivedValue"
+}

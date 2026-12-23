@@ -1,0 +1,12 @@
+{
+  "description": "Refuse a FloatingActionButton in a Column",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "FloatingActionButton",
+    "index": 1
+  },
+  "expectError": "unsupportedOperation"
+}

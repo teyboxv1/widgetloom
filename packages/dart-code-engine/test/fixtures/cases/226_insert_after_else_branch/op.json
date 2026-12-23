@@ -1,0 +1,24 @@
+{
+  "description": "After a widget of the else branch is after the whole if/else",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "Text",
+    "index": 0,
+    "placement": {
+      "side": "after",
+      "child": 1,
+      "childrenFind": [
+        "Text('a')",
+        "Text('no')",
+        "Text('never')",
+        "Text('b')"
+      ]
+    }
+  },
+  "expect": {
+    "changedLines": 1
+  }
+}

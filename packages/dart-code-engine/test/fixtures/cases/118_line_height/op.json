@@ -1,0 +1,13 @@
+{
+  "description": "6E: line height writes TextStyle.height",
+  "target": {
+    "find": "Text("
+  },
+  "operation": {
+    "type": "setTextStyle",
+    "lineHeight": 1.4
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

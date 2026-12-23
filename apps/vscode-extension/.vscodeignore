@@ -1,0 +1,10 @@
+**
+!package.json
+!README.md
+!CHANGELOG.md
+!LICENSE.md
+!THIRD_PARTY_NOTICES.txt
+!media/icon.png
+!out/extension.js
+!media/editor/**
+!bin/fc_companion.exe

@@ -1,0 +1,13 @@
+{
+  "description": "6B: a raw literal stays raw when the new text needs no escape",
+  "target": {
+    "find": "Text("
+  },
+  "operation": {
+    "type": "setText",
+    "value": "C:\\new\\path"
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

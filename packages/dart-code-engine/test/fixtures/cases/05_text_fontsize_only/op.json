@@ -1,0 +1,6 @@
+{
+  "description": "SPRINT_0 fixture 5: change fontSize only, color untouched",
+  "target": { "find": "Text(" },
+  "operation": { "type": "setTextStyle", "fontSize": 18 },
+  "expect": { "changedLines": 2 }
+}

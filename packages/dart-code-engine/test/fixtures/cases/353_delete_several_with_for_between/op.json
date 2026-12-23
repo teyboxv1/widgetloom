@@ -1,0 +1,16 @@
+{
+  "description": "UX-027: a loop between them stays",
+  "target": {
+    "find": "Text('a')"
+  },
+  "operation": {
+    "type": "deleteWidgets",
+    "siblingsFind": [
+      "Text('b')"
+    ]
+  },
+  "expect": {
+    "selectAfterFind": "Column(",
+    "changedLines": 2
+  }
+}

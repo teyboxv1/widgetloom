@@ -1,0 +1,15 @@
+{
+  "description": "Insert two Radios in a RadioGroup with a group value",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "Radio",
+    "index": 1
+  },
+  "expect": {
+    "changedLines": 13,
+    "selectAfterFind": "RadioGroup<int>("
+  }
+}

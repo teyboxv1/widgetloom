@@ -1,0 +1,13 @@
+{
+  "description": "UX-021: a comment at a spacer goes with it, the others stay",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "setSpacing",
+    "value": 8
+  },
+  "expect": {
+    "changedLines": 3
+  }
+}

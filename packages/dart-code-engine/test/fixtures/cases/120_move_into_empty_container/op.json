@@ -1,0 +1,15 @@
+{
+  "description": "Move a Text into a Container that has no child: a child: argument is added",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "moveWidget",
+    "childFind": "const Text('Label')",
+    "targetIndex": 0
+  },
+  "expect": {
+    "changedLines": 2,
+    "selectAfterFind": "const Text('Label')"
+  }
+}

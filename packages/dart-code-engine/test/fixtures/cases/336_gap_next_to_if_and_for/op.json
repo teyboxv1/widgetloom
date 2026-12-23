@@ -1,0 +1,13 @@
+{
+  "description": "UX-021: blocks without spacers in them stay whole",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "setSpacing",
+    "value": 8
+  },
+  "expect": {
+    "changedLines": 3
+  }
+}

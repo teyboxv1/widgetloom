@@ -1,0 +1,6 @@
+{
+  "description": "S7: Add parameter in a State's build puts the field on the StatefulWidget and reads widget.<name>",
+  "target": { "find": "Text('Count'" },
+  "operation": { "type": "addComponentParameter", "argument": "text", "name": "label" },
+  "expect": { "changedLines": 7, "callSites": 1 }
+}

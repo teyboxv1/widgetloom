@@ -1,0 +1,6 @@
+{
+  "description": "S7: Add parameter refuses a value that is not a literal",
+  "target": { "find": "Text('Hi" },
+  "operation": { "type": "addComponentParameter", "argument": "text", "name": "greeting" },
+  "expectError": "nonLiteralValue"
+}

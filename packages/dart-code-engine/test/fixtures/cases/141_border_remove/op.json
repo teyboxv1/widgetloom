@@ -1,0 +1,13 @@
+{
+  "description": "S2: width 0 removes the border",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setBorder",
+    "width": 0
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Fill along a Row wraps in Expanded and drops the width",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setDimension",
+    "dimension": "width",
+    "value": "infinity",
+    "expand": true
+  },
+  "expect": {
+    "changedLines": 2,
+    "selectAfterFind": "Container("
+  }
+}

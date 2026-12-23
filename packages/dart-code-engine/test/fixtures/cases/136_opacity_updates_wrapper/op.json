@@ -1,0 +1,13 @@
+{
+  "description": "S2: an existing Opacity around the selection is updated",
+  "target": {
+    "find": "const Icon("
+  },
+  "operation": {
+    "type": "setOpacity",
+    "value": 0.25
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

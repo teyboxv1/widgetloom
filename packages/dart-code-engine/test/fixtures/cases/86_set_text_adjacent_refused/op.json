@@ -1,0 +1,11 @@
+{
+  "description": "6B: adjacent strings are refused",
+  "target": {
+    "find": "Text("
+  },
+  "operation": {
+    "type": "setText",
+    "value": "Hi"
+  },
+  "expectError": "nonLiteralValue"
+}

@@ -1,0 +1,15 @@
+{
+  "description": "Insert a Switch with a literal value and stub onChanged",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "Switch",
+    "index": 1
+  },
+  "expect": {
+    "changedLines": 1,
+    "selectAfterFind": "Switch("
+  }
+}

@@ -1,0 +1,65 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.repository == 'teyboxv1/widgetloom'
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.28.5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.44.5
+          channel: stable
+          cache: true
+      - run: pnpm install --frozen-lockfile
+      - run: dart pub get
+      - run: pnpm typecheck
+      - run: npx vitest run
+        working-directory: apps/visual-editor
+      - run: dart analyze packages/dart-code-engine/lib packages/dart-code-engine/test packages/dart-runtime/lib packages/dart-runtime/test
+      - run: dart test
+        working-directory: packages/dart-code-engine
+
+  package:
+    if: github.repository == 'teyboxv1/widgetloom'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.28.5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.44.5
+          channel: stable
+          cache: true
+      - run: pnpm install --frozen-lockfile
+      - run: dart pub get
+      - run: pnpm run package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: widgetloom-win32-x64
+          path: apps/vscode-extension/widgetloom-win32-x64.vsix
+          if-no-files-found: error

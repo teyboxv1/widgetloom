@@ -1,0 +1,12 @@
+{
+  "description": "Moving within the same parent is a reorder, not a move",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "moveWidget",
+    "childFind": "const Text('b')",
+    "targetIndex": 0
+  },
+  "expectError": "invalidOperation"
+}

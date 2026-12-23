@@ -1,0 +1,15 @@
+{
+  "description": "A multi-line widget moved one level deeper keeps its comment and is re-indented",
+  "target": {
+    "find": "Column(\n          children"
+  },
+  "operation": {
+    "type": "moveWidget",
+    "childFind": "FilledButton(",
+    "targetIndex": 1
+  },
+  "expect": {
+    "changedLines": 7,
+    "selectAfterFind": "FilledButton("
+  }
+}

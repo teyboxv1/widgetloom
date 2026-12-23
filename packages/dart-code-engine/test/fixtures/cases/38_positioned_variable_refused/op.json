@@ -1,0 +1,6 @@
+{
+  "description": "A position held in a variable is not overwritten",
+  "target": { "find": "Positioned(" },
+  "operation": { "type": "setPosition", "left": 10, "top": 4 },
+  "expectError": "nonLiteralValue"
+}

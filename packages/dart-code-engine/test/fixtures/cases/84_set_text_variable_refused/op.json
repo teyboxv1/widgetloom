@@ -1,0 +1,11 @@
+{
+  "description": "6B: text from a variable (e.g. a translation) is refused",
+  "target": {
+    "find": "Text("
+  },
+  "operation": {
+    "type": "setText",
+    "value": "Hi"
+  },
+  "expectError": "nonLiteralValue"
+}

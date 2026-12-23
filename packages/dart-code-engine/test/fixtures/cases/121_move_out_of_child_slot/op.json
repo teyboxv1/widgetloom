@@ -1,0 +1,15 @@
+{
+  "description": "Move the child of a Center into a Column; the Center keeps no child",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "moveWidget",
+    "childFind": "Icon(",
+    "targetIndex": 2
+  },
+  "expect": {
+    "changedLines": 7,
+    "selectAfterFind": "Icon("
+  }
+}

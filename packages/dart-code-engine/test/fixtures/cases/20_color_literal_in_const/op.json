@@ -1,0 +1,6 @@
+{
+  "description": "Existing Color(0x...) literal: only the integer changes; const context kept (no extra const)",
+  "target": { "find": "Text(" },
+  "operation": { "type": "setColor", "property": "color", "value": "#80FF8800" },
+  "expect": { "changedLines": 2 }
+}

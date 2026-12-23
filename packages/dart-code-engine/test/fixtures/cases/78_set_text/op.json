@@ -1,0 +1,13 @@
+{
+  "description": "6B: a Text literal is replaced, quote style kept",
+  "target": {
+    "find": "Text("
+  },
+  "operation": {
+    "type": "setText",
+    "value": "Good morning"
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

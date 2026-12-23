@@ -1,0 +1,13 @@
+{
+  "description": "6D: a BoxDecoration without a radius gets one",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setRadius",
+    "value": 16
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

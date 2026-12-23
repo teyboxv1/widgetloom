@@ -1,0 +1,35 @@
+# Dart / Flutter
+.dart_tool/
+build/
+*.iml
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec_overrides.yaml
+
+# Node / TS
+node_modules/
+dist/
+out/
+*.vsix
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+
+# Sprint 0 artifacts that are regenerated per run
+tests/artifacts/
+
+# Extension build outputs (companion exe, built webview)
+apps/vscode-extension/bin/
+apps/vscode-extension/media/editor/
+.vscode-test/
+
+# Engine test scratch files
+packages/dart-code-engine/test/fixtures/_scratch/
+packages/dart-code-engine/test/.*_pkg/
+apps/visual-editor/dev/recording.json
+
+# Copied next to the extension by scripts/third-party-notices.mjs
+apps/vscode-extension/LICENSE.md
+apps/vscode-extension/THIRD_PARTY_NOTICES.txt

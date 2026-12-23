@@ -1,0 +1,598 @@
+[
+  {
+    "name": "wrap",
+    "before": "import 'package:flutter/material.dart';\n\nWidget build(BuildContext context) => Row(\n  children: [\n    Column(\n      children: [\n        Text('first'),\n        // The card.\n        Padding(\n          padding: EdgeInsets.all(8),\n          child: Column(\n            children: [\n              Text('title'),\n              Text('body'),\n            ],\n          ),\n        ),\n        Text('last'),\n      ],\n    ),\n    Column(children: [Text('other')]),\n  ],\n);\n",
+    "edits": [
+      {
+        "offset": 159,
+        "length": 0,
+        "replacement": "Center(\n          "
+      },
+      {
+        "offset": 171,
+        "length": 9,
+        "replacement": "\n          child: "
+      },
+      {
+        "offset": 188,
+        "length": 11,
+        "replacement": "\n            "
+      },
+      {
+        "offset": 225,
+        "length": 12,
+        "replacement": ",\n            "
+      },
+      {
+        "offset": 251,
+        "length": 13,
+        "replacement": ""
+      },
+      {
+        "offset": 275,
+        "length": 15,
+        "replacement": ""
+      },
+      {
+        "offset": 303,
+        "length": 16,
+        "replacement": ", "
+      },
+      {
+        "offset": 331,
+        "length": 14,
+        "replacement": ""
+      },
+      {
+        "offset": 346,
+        "length": 12,
+        "replacement": ""
+      },
+      {
+        "offset": 359,
+        "length": 10,
+        "replacement": ",\n          "
+      },
+      {
+        "offset": 370,
+        "length": 0,
+        "replacement": ",\n        )"
+      }
+    ],
+    "follow": {
+      "136": 136,
+      "290": 293,
+      "319": 308,
+      "380": 356,
+      "432": 408
+    },
+    "selectAfter": {
+      "line": 8,
+      "column": 9
+    }
+  },
+  {
+    "name": "wrap in a list",
+    "before": "import 'package:flutter/material.dart';\n\nWidget build(BuildContext context) => Row(\n  children: [\n    Column(\n      children: [\n        Text('first'),\n        // The card.\n        Padding(\n          padding: EdgeInsets.all(8),\n          child: Column(\n            children: [\n              Text('title'),\n              Text('body'),\n            ],\n          ),\n        ),\n        Text('last'),\n      ],\n    ),\n    Column(children: [Text('other')]),\n  ],\n);\n",
+    "edits": [
+      {
+        "offset": 159,
+        "length": 0,
+        "replacement": "Column(\n          children: [\n            "
+      },
+      {
+        "offset": 171,
+        "length": 9,
+        "replacement": "\n            "
+      },
+      {
+        "offset": 188,
+        "length": 11,
+        "replacement": "\n              "
+      },
+      {
+        "offset": 225,
+        "length": 12,
+        "replacement": ",\n              "
+      },
+      {
+        "offset": 251,
+        "length": 13,
+        "replacement": ""
+      },
+      {
+        "offset": 275,
+        "length": 15,
+        "replacement": ""
+      },
+      {
+        "offset": 303,
+        "length": 16,
+        "replacement": ", "
+      },
+      {
+        "offset": 331,
+        "length": 14,
+        "replacement": ""
+      },
+      {
+        "offset": 346,
+        "length": 12,
+        "replacement": ""
+      },
+      {
+        "offset": 359,
+        "length": 10,
+        "replacement": ",\n            "
+      },
+      {
+        "offset": 370,
+        "length": 0,
+        "replacement": ",\n          ],\n        )"
+      }
+    ],
+    "follow": {
+      "136": 136,
+      "290": 316,
+      "319": 331,
+      "380": 394,
+      "432": 446
+    },
+    "selectAfter": {
+      "line": 8,
+      "column": 9
+    }
+  },
+  {
+    "name": "wrap a long line",
+    "before": "import 'package:flutter/material.dart';\n\nWidget build(BuildContext context) => Row(\n  children: [\n    Column(\n      children: [\n        Text('first'),\n        Text('long', style: TextStyle(fontSize: 13, color: Color(0xFFC67C4E), fontWeight: FontWeight.w600)),\n        Text('last'),\n      ],\n    ),\n    Column(children: [Text('other')]),\n  ],\n);\n",
+    "edits": [
+      {
+        "offset": 159,
+        "length": 0,
+        "replacement": "Padding(\n          padding: const EdgeInsets.all(8),\n          child: "
+      },
+      {
+        "offset": 164,
+        "length": 0,
+        "replacement": "\n            "
+      },
+      {
+        "offset": 170,
+        "length": 2,
+        "replacement": ",\n            "
+      },
+      {
+        "offset": 189,
+        "length": 0,
+        "replacement": "\n              "
+      },
+      {
+        "offset": 201,
+        "length": 2,
+        "replacement": ",\n              "
+      },
+      {
+        "offset": 227,
+        "length": 2,
+        "replacement": ",\n              "
+      },
+      {
+        "offset": 256,
+        "length": 0,
+        "replacement": ",\n            "
+      },
+      {
+        "offset": 257,
+        "length": 0,
+        "replacement": ",\n          "
+      },
+      {
+        "offset": 258,
+        "length": 0,
+        "replacement": ",\n        )"
+      }
+    ],
+    "follow": {
+      "136": 136,
+      "159": 229,
+      "268": 443,
+      "320": 495
+    },
+    "selectAfter": {
+      "line": 8,
+      "column": 9
+    }
+  },
+  {
+    "name": "unwrap",
+    "before": "import 'package:flutter/material.dart';\n\nWidget build(BuildContext context) => Row(\n  children: [\n    Column(\n      children: [\n        Text('first'),\n        // The card.\n        Padding(\n          padding: EdgeInsets.all(8),\n          child: Column(\n            children: [\n              Text('title'),\n              Text('body'),\n            ],\n          ),\n        ),\n        Text('last'),\n      ],\n    ),\n    Column(children: [Text('other')]),\n  ],\n);\n",
+    "edits": [
+      {
+        "offset": 180,
+        "length": 64,
+        "replacement": ""
+      },
+      {
+        "offset": 251,
+        "length": 13,
+        "replacement": ""
+      },
+      {
+        "offset": 275,
+        "length": 15,
+        "replacement": ""
+      },
+      {
+        "offset": 303,
+        "length": 16,
+        "replacement": ", "
+      },
+      {
+        "offset": 331,
+        "length": 14,
+        "replacement": ""
+      },
+      {
+        "offset": 346,
+        "length": 12,
+        "replacement": ""
+      },
+      {
+        "offset": 359,
+        "length": 11,
+        "replacement": ""
+      }
+    ],
+    "follow": {
+      "136": 136,
+      "290": 198,
+      "319": 213,
+      "380": 237,
+      "432": 289
+    },
+    "selectAfter": {
+      "line": 9,
+      "column": 9
+    }
+  },
+  {
+    "name": "unwrap on one line",
+    "before": "import 'package:flutter/material.dart';\n\nWidget build(BuildContext context) => Row(\n  children: [\n    Column(\n      children: [\n        Text('first'), Padding(padding: EdgeInsets.all(8), child: Text('in')), Text('last')\n      ],\n    ),\n    Column(children: [Text('other')]),\n  ],\n);\n",
+    "edits": [
+      {
+        "offset": 151,
+        "length": 43,
+        "replacement": ""
+      },
+      {
+        "offset": 204,
+        "length": 1,
+        "replacement": ""
+      }
+    ],
+    "follow": {
+      "136": 136,
+      "194": 151,
+      "207": 163,
+      "258": 214
+    },
+    "selectAfter": {
+      "line": 7,
+      "column": 24
+    }
+  },
+  {
+    "name": "insert",
+    "before": "import 'package:flutter/material.dart';\n\nWidget build(BuildContext context) => Row(\n  children: [\n    Column(\n      children: [\n        Text('first'),\n        // The card.\n        Padding(\n          padding: EdgeInsets.all(8),\n          child: Column(\n            children: [\n              Text('title'),\n              Text('body'),\n            ],\n          ),\n        ),\n        Text('last'),\n      ],\n    ),\n    Column(children: [Text('other')]),\n  ],\n);\n",
+    "edits": [
+      {
+        "offset": 159,
+        "length": 0,
+        "replacement": "FilledButton(onPressed: () {}, child: const Text('Button')),\n        "
+      }
+    ],
+    "follow": {
+      "136": 136,
+      "290": 359,
+      "319": 388,
+      "380": 449,
+      "432": 501
+    },
+    "selectAfter": {
+      "line": 8,
+      "column": 9
+    }
+  },
+  {
+    "name": "insert into one line",
+    "before": "import 'package:flutter/material.dart';\n\nWidget build(BuildContext context) => Row(\n  children: [\n    Column(\n      children: [\n        Text('first'), Padding(padding: EdgeInsets.all(8), child: Text('in')), Text('last')\n      ],\n    ),\n    Column(children: [Text('other')]),\n  ],\n);\n",
+    "edits": [
+      {
+        "offset": 151,
+        "length": 0,
+        "replacement": "ListTile(\n          leading: const Icon(Icons.circle),\n          title: const Text('Title'),\n          subtitle: const Text('Subtitle'),\n          onTap: () {},\n        ), "
+      }
+    ],
+    "follow": {
+      "136": 136,
+      "194": 366,
+      "207": 379,
+      "258": 430
+    },
+    "selectAfter": {
+      "line": 7,
+      "column": 24
+    }
+  },
+  {
+    "name": "move a card",
+    "before": "import 'package:flutter/material.dart';\n\nWidget build(BuildContext context) => Row(\n  children: [\n    Column(\n      children: [\n        Text('first'),\n        // The card.\n        Padding(\n          padding: EdgeInsets.all(8),\n          child: Column(\n            children: [\n              Text('title'),\n              Text('body'),\n            ],\n          ),\n        ),\n        Text('last'),\n      ],\n    ),\n    Column(children: [Text('other')]),\n  ],\n);\n",
+    "edits": [
+      {
+        "offset": 159,
+        "length": 221,
+        "replacement": ""
+      },
+      {
+        "offset": 421,
+        "length": 0,
+        "replacement": "\n      "
+      },
+      {
+        "offset": 432,
+        "length": 0,
+        "replacement": "\n        "
+      },
+      {
+        "offset": 445,
+        "length": 0,
+        "replacement": ", // The card.\n        Padding(\n          padding: EdgeInsets.all(8),\n          child: Column(children: [Text('title'), Text('body')]),\n        ),\n      "
+      },
+      {
+        "offset": 446,
+        "length": 0,
+        "replacement": ",\n    "
+      }
+    ],
+    "follow": {
+      "136": 136,
+      "290": 345,
+      "319": 360,
+      "380": 159,
+      "432": 227
+    },
+    "selectAfter": {
+      "line": 14,
+      "column": 9
+    }
+  },
+  {
+    "name": "move a long line",
+    "before": "import 'package:flutter/material.dart';\n\nWidget build(BuildContext context) => Row(\n  children: [\n    Column(\n      children: [\n        Text('first'),\n        Text('long', style: TextStyle(fontSize: 13, color: Color(0xFFC67C4E), fontWeight: FontWeight.w600)),\n        Text('last'),\n      ],\n    ),\n    Column(children: [Text('other')]),\n  ],\n);\n",
+    "edits": [
+      {
+        "offset": 159,
+        "length": 109,
+        "replacement": ""
+      },
+      {
+        "offset": 309,
+        "length": 0,
+        "replacement": "\n      "
+      },
+      {
+        "offset": 320,
+        "length": 0,
+        "replacement": "\n        Text(\n          'long',\n          style: TextStyle(\n            fontSize: 13,\n            color: Color(0xFFC67C4E),\n            fontWeight: FontWeight.w600,\n          ),\n        ),\n        "
+      },
+      {
+        "offset": 333,
+        "length": 0,
+        "replacement": ",\n      "
+      },
+      {
+        "offset": 334,
+        "length": 0,
+        "replacement": ",\n    "
+      }
+    ],
+    "follow": {
+      "136": 136,
+      "159": 227,
+      "268": 159,
+      "320": 416
+    },
+    "selectAfter": {
+      "line": 13,
+      "column": 9
+    }
+  },
+  {
+    "name": "move the last one",
+    "before": "import 'package:flutter/material.dart';\n\nWidget build(BuildContext context) => Row(\n  children: [\n    Column(\n      children: [\n        Text('first'),\n        Text('long', style: TextStyle(fontSize: 13, color: Color(0xFFC67C4E), fontWeight: FontWeight.w600)),\n        Text('last'),\n      ],\n    ),\n    Column(children: [Text('other')]),\n  ],\n);\n",
+    "edits": [
+      {
+        "offset": 258,
+        "length": 22,
+        "replacement": ""
+      },
+      {
+        "offset": 333,
+        "length": 0,
+        "replacement": ", Text('last')"
+      }
+    ],
+    "follow": {
+      "136": 136,
+      "159": 159,
+      "268": 313,
+      "320": 298
+    },
+    "selectAfter": {
+      "line": 11,
+      "column": 38
+    }
+  },
+  {
+    "name": "delete",
+    "before": "import 'package:flutter/material.dart';\n\nWidget build(BuildContext context) => Row(\n  children: [\n    Column(\n      children: [\n        Text('first'),\n        // The card.\n        Padding(\n          padding: EdgeInsets.all(8),\n          child: Column(\n            children: [\n              Text('title'),\n              Text('body'),\n            ],\n          ),\n        ),\n        Text('last'),\n      ],\n    ),\n    Column(children: [Text('other')]),\n  ],\n);\n",
+    "edits": [
+      {
+        "offset": 159,
+        "length": 221,
+        "replacement": ""
+      }
+    ],
+    "follow": {
+      "136": 136,
+      "290": -1,
+      "319": -1,
+      "380": 159,
+      "432": 211
+    },
+    "selectAfter": {
+      "line": 5,
+      "column": 5
+    }
+  },
+  {
+    "name": "hide",
+    "before": "import 'package:flutter/material.dart';\n\nWidget build(BuildContext context) => Row(\n  children: [\n    Column(\n      children: [\n        Text('first'),\n        Text('long', style: TextStyle(fontSize: 13, color: Color(0xFFC67C4E), fontWeight: FontWeight.w600)),\n        Text('last'),\n      ],\n    ),\n    Column(children: [Text('other')]),\n  ],\n);\n",
+    "edits": [
+      {
+        "offset": 159,
+        "length": 0,
+        "replacement": "Visibility(\n          visible: false,\n          child: "
+      },
+      {
+        "offset": 164,
+        "length": 0,
+        "replacement": "\n            "
+      },
+      {
+        "offset": 170,
+        "length": 2,
+        "replacement": ",\n            "
+      },
+      {
+        "offset": 189,
+        "length": 0,
+        "replacement": "\n              "
+      },
+      {
+        "offset": 201,
+        "length": 2,
+        "replacement": ",\n              "
+      },
+      {
+        "offset": 227,
+        "length": 2,
+        "replacement": ",\n              "
+      },
+      {
+        "offset": 256,
+        "length": 0,
+        "replacement": ",\n            "
+      },
+      {
+        "offset": 257,
+        "length": 0,
+        "replacement": ",\n          "
+      },
+      {
+        "offset": 258,
+        "length": 0,
+        "replacement": ",\n        )"
+      }
+    ],
+    "follow": {
+      "136": 136,
+      "159": 214,
+      "268": 428,
+      "320": 480
+    },
+    "selectAfter": {
+      "line": 10,
+      "column": 18
+    }
+  },
+  {
+    "name": "opacity",
+    "before": "import 'package:flutter/material.dart';\n\nWidget build(BuildContext context) => Row(\n  children: [\n    Column(\n      children: [\n        Text('first'),\n        Text('long', style: TextStyle(fontSize: 13, color: Color(0xFFC67C4E), fontWeight: FontWeight.w600)),\n        Text('last'),\n      ],\n    ),\n    Column(children: [Text('other')]),\n  ],\n);\n",
+    "edits": [
+      {
+        "offset": 159,
+        "length": 0,
+        "replacement": "Opacity(\n          opacity: 0.5,\n          child: "
+      },
+      {
+        "offset": 164,
+        "length": 0,
+        "replacement": "\n            "
+      },
+      {
+        "offset": 170,
+        "length": 2,
+        "replacement": ",\n            "
+      },
+      {
+        "offset": 189,
+        "length": 0,
+        "replacement": "\n              "
+      },
+      {
+        "offset": 201,
+        "length": 2,
+        "replacement": ",\n              "
+      },
+      {
+        "offset": 227,
+        "length": 2,
+        "replacement": ",\n              "
+      },
+      {
+        "offset": 256,
+        "length": 0,
+        "replacement": ",\n            "
+      },
+      {
+        "offset": 257,
+        "length": 0,
+        "replacement": ",\n          "
+      },
+      {
+        "offset": 258,
+        "length": 0,
+        "replacement": ",\n        )"
+      }
+    ],
+    "follow": {
+      "136": 136,
+      "159": 209,
+      "268": 423,
+      "320": 475
+    },
+    "selectAfter": {
+      "line": 10,
+      "column": 18
+    }
+  },
+  {
+    "name": "add an argument",
+    "before": "import 'package:flutter/material.dart';\n\nWidget build(BuildContext context) => Row(\n  children: [\n    Column(\n      children: [\n        Text('first'),\n        Text('long', style: TextStyle(fontSize: 13, color: Color(0xFFC67C4E), fontWeight: FontWeight.w600)),\n        Text('last'),\n      ],\n    ),\n    Column(children: [Text('other')]),\n  ],\n);\n",
+    "edits": [
+      {
+        "offset": 148,
+        "length": 0,
+        "replacement": ", maxLines: 1"
+      }
+    ],
+    "follow": {
+      "136": 136,
+      "159": 172,
+      "268": 281,
+      "320": 333
+    }
+  }
+]

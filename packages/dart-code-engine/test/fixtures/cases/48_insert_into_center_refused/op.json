@@ -1,0 +1,6 @@
+{
+  "description": "Refuse insertWidget on a widget with no children: list",
+  "target": { "find": "Center(" },
+  "operation": { "type": "insertWidget", "template": "Text", "index": 0 },
+  "expectError": "unsupportedOperation"
+}

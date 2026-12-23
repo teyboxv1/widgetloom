@@ -1,0 +1,13 @@
+{
+  "description": "UX-021: an edge spacer much smaller than the gap goes",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "setSpacing",
+    "value": 20
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

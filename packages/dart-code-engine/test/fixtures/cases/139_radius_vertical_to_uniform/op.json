@@ -1,0 +1,13 @@
+{
+  "description": "S2: a BorderRadius.vertical is read and replaced by one radius",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setRadius",
+    "value": 8
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

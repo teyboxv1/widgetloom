@@ -1,0 +1,6 @@
+{
+  "description": "Move the last child to the top; comments on their own line travel with their entry, separators stay",
+  "target": { "find": "Column(" },
+  "operation": { "type": "reorderChild", "childFind": "ElevatedButton(", "targetIndex": 0 },
+  "expect": { "changedLines": 2, "selectAfterFind": "ElevatedButton(" }
+}

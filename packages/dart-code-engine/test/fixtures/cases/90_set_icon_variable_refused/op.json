@@ -1,0 +1,11 @@
+{
+  "description": "6C: a glyph from a variable is refused",
+  "target": {
+    "find": "Icon("
+  },
+  "operation": {
+    "type": "setIcon",
+    "value": "coffee"
+  },
+  "expectError": "nonLiteralValue"
+}

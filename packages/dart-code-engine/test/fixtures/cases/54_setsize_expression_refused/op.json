@@ -1,0 +1,6 @@
+{
+  "description": "One non-literal dimension refuses the whole setSize; width is not written alone",
+  "target": { "find": "Container(" },
+  "operation": { "type": "setSize", "width": 88, "height": 88 },
+  "expectError": "nonLiteralValue"
+}

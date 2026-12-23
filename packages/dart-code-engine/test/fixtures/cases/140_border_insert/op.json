@@ -1,0 +1,14 @@
+{
+  "description": "S2: a border is added to the BoxDecoration",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setBorder",
+    "width": 1,
+    "color": "#3E2723"
+  },
+  "expect": {
+    "changedLines": 7
+  }
+}

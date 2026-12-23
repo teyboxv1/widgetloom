@@ -1,0 +1,13 @@
+{
+  "description": "S2: a Container with a decoration gets clipBehavior",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setClip",
+    "value": "antiAlias"
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "description": "S5: Add variant copies the preview function with a new name",
+  "target": {
+    "find": "Tag(label: 'New'"
+  },
+  "operation": {
+    "type": "addPreviewVariant",
+    "name": "Selected"
+  },
+  "expect": {
+    "changedLines": 3
+  }
+}

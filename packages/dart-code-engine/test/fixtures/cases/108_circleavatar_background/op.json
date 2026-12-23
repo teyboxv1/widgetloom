@@ -1,0 +1,14 @@
+{
+  "description": "6E: CircleAvatar backgroundColor",
+  "target": {
+    "find": "CircleAvatar("
+  },
+  "operation": {
+    "type": "setColor",
+    "property": "backgroundColor",
+    "value": "#FF3E2723"
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

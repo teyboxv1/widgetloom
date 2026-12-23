@@ -1,0 +1,6 @@
+{
+  "description": "Refuse inserting Spacer into a Stack",
+  "target": { "find": "Stack(" },
+  "operation": { "type": "insertWidget", "template": "Spacer", "index": 0 },
+  "expectError": "unsupportedOperation"
+}

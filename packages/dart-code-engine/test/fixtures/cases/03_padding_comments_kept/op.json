@@ -1,0 +1,6 @@
+{
+  "description": "SPRINT_0 fixture 3: comments inside the argument list are kept",
+  "target": { "find": "Padding(" },
+  "operation": { "type": "setPadding", "value": 24 },
+  "expect": { "changedLines": 2 }
+}

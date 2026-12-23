@@ -1,0 +1,12 @@
+{
+  "description": "A Scaffold only takes a FAB or NavigationBar here",
+  "target": {
+    "find": "Scaffold("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "Text",
+    "index": 0
+  },
+  "expectError": "unsupportedOperation"
+}

@@ -1,0 +1,6 @@
+{
+  "description": "SizedBox: replace the existing width (keeps 100.0 style) and insert the missing height",
+  "target": { "find": "SizedBox(" },
+  "operation": { "type": "setSize", "width": 120, "height": 48 },
+  "expect": { "changedLines": 3 }
+}

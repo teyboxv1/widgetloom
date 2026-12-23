@@ -1,0 +1,11 @@
+{
+  "description": "Per-corner radii from a variable are refused (literal per-corner radii are editable since S2)",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setRadius",
+    "value": 10
+  },
+  "expectError": "nonLiteralValue"
+}

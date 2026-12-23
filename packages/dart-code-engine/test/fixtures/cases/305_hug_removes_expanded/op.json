@@ -1,0 +1,15 @@
+{
+  "description": "Hug takes a plain Expanded away",
+  "target": {
+    "find": "SizedBox("
+  },
+  "operation": {
+    "type": "setDimension",
+    "dimension": "width",
+    "value": "hug"
+  },
+  "expect": {
+    "changedLines": 2,
+    "selectAfterFind": "SizedBox("
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "description": "S5: removing an optional argument",
+  "target": {
+    "find": "Tag(label: 'Hot'"
+  },
+  "operation": {
+    "type": "setPreviewArgument",
+    "name": "count",
+    "value": {
+      "kind": "absent"
+    }
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

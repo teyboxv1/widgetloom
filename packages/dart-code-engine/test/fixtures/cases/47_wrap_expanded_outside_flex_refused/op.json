@@ -1,0 +1,6 @@
+{
+  "description": "Refuse wrapping with Expanded outside a Flex",
+  "target": { "find": "Text('Hi')" },
+  "operation": { "type": "wrapWidget", "wrapper": "Expanded" },
+  "expectError": "unsupportedOperation"
+}

@@ -1,0 +1,14 @@
+{
+  "description": "UX-027: an Expanded depends on its parent",
+  "target": {
+    "find": "Text('a')"
+  },
+  "operation": {
+    "type": "wrapWidgets",
+    "wrapper": "Column",
+    "siblingsFind": [
+      "Expanded(child: Text"
+    ]
+  },
+  "expectError": "unsupportedOperation"
+}

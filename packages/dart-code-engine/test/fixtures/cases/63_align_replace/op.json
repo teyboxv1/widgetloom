@@ -1,0 +1,1 @@
+{ "description": "Align: replace the Alignment constant", "target": { "find": "Align(" }, "operation": { "type": "setAlignment2D", "value": "bottomRight" }, "expect": { "changedLines": 2 } }

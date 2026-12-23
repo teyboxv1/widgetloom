@@ -1,0 +1,12 @@
+{
+  "description": "S3: a name that is not a package colour token is refused",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setColor",
+    "property": "color",
+    "token": "FixtureColors.latte"
+  },
+  "expectError": "invalidOperation"
+}

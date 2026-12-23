@@ -1,0 +1,26 @@
+{
+  "description": "One line: a widget moves past a `for` and a spread",
+  "target": {
+    "find": "Row("
+  },
+  "operation": {
+    "type": "reorderChild",
+    "childFind": "Text('a')",
+    "targetIndex": 0,
+    "placement": {
+      "side": "after",
+      "child": 5,
+      "childrenFind": [
+        "Text('a')",
+        "Text(n)",
+        "Text(n)",
+        null,
+        null,
+        "Text('b')"
+      ]
+    }
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

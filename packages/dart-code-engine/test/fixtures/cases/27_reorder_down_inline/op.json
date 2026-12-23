@@ -1,0 +1,6 @@
+{
+  "description": "Move one position down in a single-line list",
+  "target": { "find": "Row(" },
+  "operation": { "type": "reorderChild", "childFind": "Icon(", "targetIndex": 1 },
+  "expect": { "changedLines": 2, "selectAfterFind": "Icon(" }
+}

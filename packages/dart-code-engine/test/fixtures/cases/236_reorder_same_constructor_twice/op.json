@@ -1,0 +1,25 @@
+{
+  "description": "The same constructor twice: the one that was picked moves",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "reorderChild",
+    "childFind": "SizedBox(height: 8)#2",
+    "targetIndex": 0,
+    "placement": {
+      "side": "after",
+      "child": 4,
+      "childrenFind": [
+        "SizedBox(height: 8)",
+        "Text(n)",
+        "Text(n)",
+        "SizedBox(height: 8)#2",
+        "Text('b')"
+      ]
+    }
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

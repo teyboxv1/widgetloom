@@ -1,0 +1,15 @@
+{
+  "description": "6E: textAlign, maxLines and overflow are inserted together",
+  "target": {
+    "find": "Text("
+  },
+  "operation": {
+    "type": "setTextLayout",
+    "textAlign": "center",
+    "maxLines": 2,
+    "overflow": "ellipsis"
+  },
+  "expect": {
+    "changedLines": 7
+  }
+}

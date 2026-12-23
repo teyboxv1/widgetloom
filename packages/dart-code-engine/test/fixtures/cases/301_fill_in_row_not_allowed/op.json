@@ -1,0 +1,12 @@
+{
+  "description": "Fill along a Row is never written as an infinite width",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setDimension",
+    "dimension": "width",
+    "value": "infinity"
+  },
+  "expectError": "unsupportedOperation"
+}

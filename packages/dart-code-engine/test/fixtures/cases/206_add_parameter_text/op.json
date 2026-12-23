@@ -1,0 +1,6 @@
+{
+  "description": "S7: Add parameter turns a Text's string into a constructor parameter; call sites get the old value",
+  "target": { "find": "Text('Buy one" },
+  "operation": { "type": "addComponentParameter", "argument": "text", "name": "title" },
+  "expect": { "changedLines": 12, "callSites": 2, "selectAfterFind": "Text(title" }
+}

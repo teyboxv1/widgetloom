@@ -1,0 +1,15 @@
+{
+  "description": "Move into an inline children list between two entries",
+  "target": {
+    "find": "Row("
+  },
+  "operation": {
+    "type": "moveWidget",
+    "childFind": "Icon(Icons.star)",
+    "targetIndex": 1
+  },
+  "expect": {
+    "changedLines": 3,
+    "selectAfterFind": "Icon(Icons.star)"
+  }
+}

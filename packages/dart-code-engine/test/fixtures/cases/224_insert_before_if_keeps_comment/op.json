@@ -1,0 +1,23 @@
+{
+  "description": "Before an `if` that shows its widget goes above its comment",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "Text",
+    "index": 0,
+    "placement": {
+      "side": "before",
+      "child": 1,
+      "childrenFind": [
+        "Text('a')",
+        "Text('admin')",
+        "Text('b')"
+      ]
+    }
+  },
+  "expect": {
+    "changedLines": 1
+  }
+}

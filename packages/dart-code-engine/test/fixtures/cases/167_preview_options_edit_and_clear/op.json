@@ -1,0 +1,17 @@
+{
+  "description": "S5: edit Size in place, remove brightness",
+  "target": {
+    "find": "Tag(label: 'Hot'"
+  },
+  "operation": {
+    "type": "setPreviewOptions",
+    "size": {
+      "width": 160,
+      "height": 40
+    },
+    "brightness": null
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

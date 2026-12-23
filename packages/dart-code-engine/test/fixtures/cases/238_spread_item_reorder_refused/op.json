@@ -1,0 +1,22 @@
+{
+  "description": "A widget from a spread cannot be reordered by itself",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "reorderChild",
+    "childFind": "Text('x')",
+    "targetIndex": 0,
+    "placement": {
+      "side": "after",
+      "child": 3,
+      "childrenFind": [
+        "Text('a')",
+        "Text('x')",
+        "Text('y')",
+        "Text('b')"
+      ]
+    }
+  },
+  "expectError": "unsupportedOperation"
+}

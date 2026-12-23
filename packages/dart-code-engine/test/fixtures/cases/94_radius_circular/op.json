@@ -1,0 +1,13 @@
+{
+  "description": "6D: BorderRadius.circular(n) keeps its form",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setRadius",
+    "value": 20
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

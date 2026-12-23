@@ -1,0 +1,1 @@
+{ "description": "AlignmentDirectional stays directional: topRight becomes topEnd", "target": { "find": "Align(" }, "operation": { "type": "setAlignment2D", "value": "topRight" }, "expect": { "changedLines": 2 } }

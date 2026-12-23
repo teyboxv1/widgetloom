@@ -1,0 +1,9 @@
+import 'package:flutter/material.dart';
+
+Widget chips(List<String> names) {
+  return Row(
+    children: [
+      for (final n in names) Padding(padding: const EdgeInsets.all(8), child: Text(n)),
+    ],
+  );
+}

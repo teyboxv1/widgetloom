@@ -1,0 +1,6 @@
+{
+  "description": "S7: Add parameter needs a StatelessWidget or State build method",
+  "target": { "find": "Text('Loose'" },
+  "operation": { "type": "addComponentParameter", "argument": "text", "name": "label" },
+  "expectError": "unsupportedOperation"
+}

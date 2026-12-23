@@ -1,0 +1,13 @@
+{
+  "description": "6B: quotes, dollar signs, backslashes and newlines are escaped",
+  "target": {
+    "find": "Text("
+  },
+  "operation": {
+    "type": "setText",
+    "value": "It's $5 \\ off\nToday"
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

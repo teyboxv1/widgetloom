@@ -1,0 +1,6 @@
+{
+  "description": "Custom design-system widget: inspect-only with a reason",
+  "target": { "find": "AppButton(label" },
+  "operation": { "type": "setPadding", "value": 20 },
+  "expectError": "unsupportedWidget"
+}

@@ -1,0 +1,21 @@
+{
+  "description": "A line comment after two widgets on one line: whose it is cannot be told",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "reorderChild",
+    "childFind": "Text('c')",
+    "targetIndex": 0,
+    "placement": {
+      "side": "before",
+      "child": 0,
+      "childrenFind": [
+        "Text('a')",
+        "Text('b')",
+        "Text('c')"
+      ]
+    }
+  },
+  "expectError": "unsupportedOperation"
+}

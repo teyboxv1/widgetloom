@@ -1,0 +1,17 @@
+{
+  "description": "A plain widget moves out of a list with a `for`, into a box",
+  "target": {
+    "find": "SizedBox("
+  },
+  "operation": {
+    "type": "moveWidget",
+    "childFind": "Text('a')",
+    "targetIndex": 0,
+    "placement": {
+      "side": "end"
+    }
+  },
+  "expect": {
+    "changedLines": 3
+  }
+}

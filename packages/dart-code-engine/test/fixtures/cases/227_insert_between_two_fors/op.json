@@ -1,0 +1,26 @@
+{
+  "description": "Two `for`s next to each other: before an item of the second is between them",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "Text",
+    "index": 0,
+    "placement": {
+      "side": "before",
+      "child": 3,
+      "childrenFind": [
+        "Text('a')",
+        "Text(n)",
+        "Text(n)",
+        "Text('$n!')",
+        "Text('$n!')",
+        "Text('b')"
+      ]
+    }
+  },
+  "expect": {
+    "changedLines": 1
+  }
+}

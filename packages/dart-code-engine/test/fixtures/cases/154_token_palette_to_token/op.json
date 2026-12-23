@@ -1,0 +1,14 @@
+{
+  "description": "S3: a Colors.* constant is replaced by a token",
+  "target": {
+    "find": "Icon("
+  },
+  "operation": {
+    "type": "setColor",
+    "property": "color",
+    "token": "FixtureColors.caramel"
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

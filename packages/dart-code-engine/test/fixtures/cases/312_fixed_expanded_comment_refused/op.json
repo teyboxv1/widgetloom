@@ -1,0 +1,12 @@
+{
+  "description": "A comment in the Expanded is never lost",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setDimension",
+    "dimension": "width",
+    "value": 200
+  },
+  "expectError": "unsupportedOperation"
+}

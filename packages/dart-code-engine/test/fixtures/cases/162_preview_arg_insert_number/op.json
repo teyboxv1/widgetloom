@@ -1,0 +1,17 @@
+{
+  "description": "S5: an absent int argument is inserted",
+  "target": {
+    "find": "Tag(label: 'New'"
+  },
+  "operation": {
+    "type": "setPreviewArgument",
+    "name": "count",
+    "value": {
+      "kind": "number",
+      "value": 3
+    }
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

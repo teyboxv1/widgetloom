@@ -1,0 +1,6 @@
+{
+  "description": "6A: wrapping a loop body wraps every copy, and the code stays valid",
+  "target": { "find": "Padding(" },
+  "operation": { "type": "wrapWidget", "wrapper": "Center" },
+  "expect": { "changedLines": 4 }
+}

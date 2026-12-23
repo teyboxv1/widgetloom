@@ -1,0 +1,26 @@
+{
+  "description": "One line: insert between a `for` and a spread whose widgets are built elsewhere",
+  "target": {
+    "find": "Row("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "SizedBoxWidth",
+    "index": 0,
+    "placement": {
+      "side": "before",
+      "child": 3,
+      "childrenFind": [
+        "Text('a')",
+        "Text(n)",
+        "Text(n)",
+        null,
+        null,
+        "Text('b')"
+      ]
+    }
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

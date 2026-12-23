@@ -1,0 +1,23 @@
+{
+  "description": "A helper next to a `for` that also uses it: the place is not known, so refuse",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "Text",
+    "index": 0,
+    "placement": {
+      "side": "after",
+      "child": 2,
+      "childrenFind": [
+        "Text('a')",
+        null,
+        null,
+        null,
+        "Text('b')"
+      ]
+    }
+  },
+  "expectError": "unsupportedOperation"
+}

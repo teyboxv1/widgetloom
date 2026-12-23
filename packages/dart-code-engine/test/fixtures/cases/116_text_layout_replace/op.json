@@ -1,0 +1,14 @@
+{
+  "description": "6E: existing layout values change in place",
+  "target": {
+    "find": "Text("
+  },
+  "operation": {
+    "type": "setTextLayout",
+    "textAlign": "start",
+    "maxLines": 3
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

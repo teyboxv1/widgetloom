@@ -1,0 +1,6 @@
+{
+  "description": "left + right + width would break the Positioned assert",
+  "target": { "find": "Positioned(" },
+  "operation": { "type": "setPosition", "width": 50 },
+  "expectError": "unsupportedOperation"
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Moving the last entry out leaves the comment of the one before it",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "moveWidget",
+    "childFind": "Icon(Icons.add)",
+    "targetIndex": 0,
+    "placement": {
+      "side": "end"
+    }
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

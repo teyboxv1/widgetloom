@@ -1,0 +1,13 @@
+{
+  "description": "S2: null removes the shadow",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setShadow",
+    "value": null
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

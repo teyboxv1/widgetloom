@@ -1,0 +1,26 @@
+{
+  "description": "Brew Home: the promo banner moves up; the `for` below is not touched",
+  "target": {
+    "find": "ListView("
+  },
+  "operation": {
+    "type": "reorderChild",
+    "childFind": "Container(\n            width: double.infinity",
+    "targetIndex": 0,
+    "placement": {
+      "side": "before",
+      "child": 0,
+      "childrenFind": [
+        "Padding(\n            padding: EdgeInsets.fromLTRB(20, 16",
+        "Container(\n            width: double.infinity",
+        "Padding(\n            padding: EdgeInsets.fromLTRB(20, 12",
+        "DrinkCard(\n              drink: d",
+        "DrinkCard(\n              drink: d",
+        "DrinkCard(\n              drink: d"
+      ]
+    }
+  },
+  "expect": {
+    "changedLines": 10
+  }
+}

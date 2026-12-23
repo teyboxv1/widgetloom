@@ -1,0 +1,13 @@
+{
+  "description": "UX-027: a widget an `if` makes",
+  "target": {
+    "find": "Text('a')"
+  },
+  "operation": {
+    "type": "deleteWidgets",
+    "siblingsFind": [
+      "Text('b')"
+    ]
+  },
+  "expectError": "unsupportedOperation"
+}

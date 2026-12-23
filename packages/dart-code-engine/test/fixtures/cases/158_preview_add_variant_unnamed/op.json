@@ -1,0 +1,12 @@
+{
+  "description": "S5: Add variant on a nameless @Preview() adds name:",
+  "target": {
+    "find": "Tag(label: 'New'"
+  },
+  "operation": {
+    "type": "addPreviewVariant"
+  },
+  "expect": {
+    "changedLines": 3
+  }
+}

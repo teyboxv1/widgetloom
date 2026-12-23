@@ -1,0 +1,6 @@
+{
+  "description": "SPRINT_0 fixture 1: const EdgeInsets.all(12) -> 20, keep const",
+  "target": { "find": "Padding(" },
+  "operation": { "type": "setPadding", "value": { "left": 20, "top": 20, "right": 20, "bottom": 20 } },
+  "expect": { "changedLines": 2 }
+}

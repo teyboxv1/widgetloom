@@ -1,0 +1,21 @@
+{
+  "description": "A widget shown by an `if` cannot be reordered by itself",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "reorderChild",
+    "childFind": "Text('admin')",
+    "targetIndex": 0,
+    "placement": {
+      "side": "before",
+      "child": 0,
+      "childrenFind": [
+        "Text('a')",
+        "Text('admin')",
+        "Text('b')"
+      ]
+    }
+  },
+  "expectError": "unsupportedOperation"
+}

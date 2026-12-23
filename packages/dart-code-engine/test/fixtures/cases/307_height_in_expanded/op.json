@@ -1,0 +1,13 @@
+{
+  "description": "The other axis leaves Expanded alone",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setSize",
+    "height": 50
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

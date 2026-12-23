@@ -1,0 +1,213 @@
+{
+  "ok": true,
+  "packageName": "engine_fixtures",
+  "components": [
+    {
+      "id": "component:lib/main.dart#App",
+      "name": "App",
+      "kind": "stateful",
+      "relPath": "lib/main.dart",
+      "line": 8,
+      "column": 7,
+      "uses": 1
+    },
+    {
+      "id": "component:lib/detail.dart#DetailPage",
+      "name": "DetailPage",
+      "kind": "stateless",
+      "relPath": "lib/detail.dart",
+      "line": 5,
+      "column": 7,
+      "uses": 1
+    },
+    {
+      "id": "component:lib/tabs.dart#HomeTab",
+      "name": "HomeTab",
+      "kind": "stateless",
+      "relPath": "lib/tabs.dart",
+      "line": 7,
+      "column": 7,
+      "uses": 1
+    },
+    {
+      "id": "component:lib/widgets/item_card.dart#ItemCard",
+      "name": "ItemCard",
+      "kind": "stateless",
+      "relPath": "lib/widgets/item_card.dart",
+      "line": 9,
+      "column": 7,
+      "uses": 4
+    },
+    {
+      "id": "component:lib/tabs.dart#ProfileTab",
+      "name": "ProfileTab",
+      "kind": "stateless",
+      "relPath": "lib/tabs.dart",
+      "line": 23,
+      "column": 7,
+      "uses": 1
+    },
+    {
+      "id": "component:lib/settings.dart#SettingsPage",
+      "name": "SettingsPage",
+      "kind": "stateless",
+      "relPath": "lib/settings.dart",
+      "line": 3,
+      "column": 7,
+      "uses": 1
+    },
+    {
+      "id": "component:lib/shell.dart#Shell",
+      "name": "Shell",
+      "kind": "stateful",
+      "relPath": "lib/shell.dart",
+      "line": 5,
+      "column": 7,
+      "uses": 1
+    },
+    {
+      "id": "component:lib/widgets/item_card.dart#_Label",
+      "name": "_Label",
+      "kind": "stateless",
+      "relPath": "lib/widgets/item_card.dart",
+      "line": 21,
+      "column": 7,
+      "uses": 1
+    }
+  ],
+  "screens": [
+    {
+      "id": "component:lib/detail.dart#DetailPage",
+      "name": "DetailPage",
+      "relPath": "lib/detail.dart",
+      "line": 5,
+      "column": 7,
+      "reasons": [
+        "scaffold",
+        "route"
+      ],
+      "opensFrom": [
+        {
+          "widget": "HomeTab"
+        }
+      ]
+    },
+    {
+      "id": "component:lib/settings.dart#SettingsPage",
+      "name": "SettingsPage",
+      "relPath": "lib/settings.dart",
+      "line": 3,
+      "column": 7,
+      "reasons": [
+        "scaffold",
+        "route"
+      ]
+    },
+    {
+      "id": "component:lib/shell.dart#Shell",
+      "name": "Shell",
+      "relPath": "lib/shell.dart",
+      "line": 5,
+      "column": 7,
+      "reasons": [
+        "scaffold",
+        "route"
+      ]
+    },
+    {
+      "id": "component:lib/tabs.dart#HomeTab",
+      "name": "HomeTab",
+      "relPath": "lib/tabs.dart",
+      "line": 7,
+      "column": 7,
+      "reasons": [
+        "tab"
+      ]
+    },
+    {
+      "id": "component:lib/tabs.dart#ProfileTab",
+      "name": "ProfileTab",
+      "relPath": "lib/tabs.dart",
+      "line": 23,
+      "column": 7,
+      "reasons": [
+        "tab"
+      ]
+    }
+  ],
+  "colors": [
+    {
+      "id": "color:lib/theme.dart#AppColors.ink",
+      "name": "AppColors.ink",
+      "owner": "AppColors",
+      "field": "ink",
+      "relPath": "lib/theme.dart",
+      "line": 4,
+      "column": 16,
+      "value": "#FF112233",
+      "source": "Color(0xFF112233)",
+      "uses": 2,
+      "sites": [
+        {
+          "relPath": "lib/widgets/item_card.dart",
+          "line": 17,
+          "column": 47
+        },
+        {
+          "relPath": "lib/widgets/item_card.dart",
+          "line": 27,
+          "column": 95
+        }
+      ]
+    },
+    {
+      "id": "color:lib/theme.dart#AppColors.accent",
+      "name": "AppColors.accent",
+      "owner": "AppColors",
+      "field": "accent",
+      "relPath": "lib/theme.dart",
+      "line": 5,
+      "column": 16,
+      "value": "#FF009688",
+      "source": "Colors.teal",
+      "uses": 1,
+      "sites": [
+        {
+          "relPath": "lib/tabs.dart",
+          "line": 17,
+          "column": 36
+        }
+      ]
+    },
+    {
+      "id": "color:lib/theme.dart#kBrand",
+      "name": "kBrand",
+      "owner": null,
+      "field": "kBrand",
+      "relPath": "lib/theme.dart",
+      "line": 10,
+      "column": 7,
+      "value": "#80010203",
+      "source": "Color.fromARGB(128, 1, 2, 3)",
+      "uses": 1,
+      "sites": [
+        {
+          "relPath": "lib/widgets/item_card.dart",
+          "line": 27,
+          "column": 101
+        }
+      ]
+    }
+  ],
+  "colorSchemeRoles": [
+    {
+      "role": "primary",
+      "uses": 1
+    },
+    {
+      "role": "surface",
+      "uses": 1
+    }
+  ],
+  "fileCount": 8
+}

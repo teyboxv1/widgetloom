@@ -1,0 +1,17 @@
+{
+  "description": "S5: a preview's string argument",
+  "target": {
+    "find": "Tag(label: 'New'"
+  },
+  "operation": {
+    "type": "setPreviewArgument",
+    "name": "label",
+    "value": {
+      "kind": "string",
+      "value": "It's new"
+    }
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

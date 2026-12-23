@@ -1,0 +1,12 @@
+{
+  "description": "6E: a Divider has no width",
+  "target": {
+    "find": "Divider("
+  },
+  "operation": {
+    "type": "setDimension",
+    "dimension": "width",
+    "value": 24
+  },
+  "expectError": "unsupportedOperation"
+}

@@ -1,0 +1,11 @@
+{
+  "description": "6D: a radius from a variable is refused",
+  "target": {
+    "find": "ClipRRect("
+  },
+  "operation": {
+    "type": "setRadius",
+    "value": 10
+  },
+  "expectError": "nonLiteralValue"
+}

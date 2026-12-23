@@ -1,0 +1,13 @@
+{
+  "description": "UX-021: even spacers become the gap they make",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "setSpacing",
+    "value": 8
+  },
+  "expect": {
+    "changedLines": 3
+  }
+}

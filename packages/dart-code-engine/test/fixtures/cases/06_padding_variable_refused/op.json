@@ -1,0 +1,6 @@
+{
+  "description": "SPRINT_0 fixture 6: padding: kDefaultPadding is refused (not a literal)",
+  "target": { "find": "Padding(" },
+  "operation": { "type": "setPadding", "value": 20 },
+  "expectError": "nonLiteralValue"
+}

@@ -1,0 +1,6 @@
+{
+  "description": "6A: a shared (loop-built) widget edits its one source spot, changing every copy",
+  "target": { "find": "Padding(" },
+  "operation": { "type": "setPadding", "value": { "left": 8, "top": 8, "right": 8, "bottom": 8 } },
+  "expect": { "changedLines": 2 }
+}

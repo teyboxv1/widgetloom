@@ -1,0 +1,245 @@
+// Run by tab_route_app_test.dart in a scratch Flutter package. `expression.dart` holds the
+// expressions as the companion sends them, with the same imports as widget_inspector.dart.
+import 'dart:convert';
+
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'expression.dart';
+
+class Home extends StatelessWidget {
+  const Home({super.key, this.child});
+  final Widget? child;
+  @override
+  Widget build(BuildContext context) => Center(child: child ?? const Text('home'));
+}
+
+class Cart extends StatelessWidget {
+  const Cart({super.key});
+  @override
+  Widget build(BuildContext context) => const Center(child: Text('cart'));
+}
+
+class Profile extends StatelessWidget {
+  const Profile({super.key});
+  @override
+  Widget build(BuildContext context) => const Center(child: Text('profile'));
+}
+
+class Detail extends StatelessWidget {
+  const Detail({super.key});
+  @override
+  Widget build(BuildContext context) => const Scaffold(body: Text('detail'));
+}
+
+typedef Bar = Widget Function(int tab, void Function(int) go);
+
+class Shell extends StatefulWidget {
+  const Shell({super.key, this.bar = material, this.pages = tabs, this.around, this.rail});
+  final Bar? bar;
+  final Bar? rail;
+  final List<Widget> pages;
+  final Widget Function(Widget body)? around;
+
+  static const tabs = <Widget>[Home(), Cart(), Profile()];
+  static Widget material(int tab, void Function(int) go) => NavigationBar(
+        selectedIndex: tab,
+        onDestinationSelected: go,
+        destinations: [
+          const NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
+          NavigationDestination(icon: Badge(label: const Text('2'), child: Icon(Icons.shopping_bag)), label: 'Cart'),
+          const NavigationDestination(icon: Icon(Icons.person), label: 'Profile'),
+        ],
+      );
+
+  @override
+  State<Shell> createState() => _ShellState();
+}
+
+class _ShellState extends State<Shell> {
+  int tab = 0;
+  void go(int i) => setState(() => tab = i);
+  @override
+  Widget build(BuildContext context) {
+    final Widget body = IndexedStack(index: tab, children: widget.pages);
+    return Scaffold(
+      body: widget.rail == null
+          ? (widget.around?.call(body) ?? body)
+          : Row(children: [widget.rail!(tab, go), Expanded(child: body)]),
+      bottomNavigationBar: widget.bar?.call(tab, go),
+    );
+  }
+}
+
+Element? element(Type type) => find.byType(type, skipOffstage: false).evaluate().firstOrNull;
+
+Map<String, Object?> ask(Type type) {
+  final e = element(type);
+  final id = e == null ? null : WidgetInspectorService.instance.toId(e, 'test');
+  return (jsonDecode(id == null ? absent('$type') : present(id, '$type')) as Map).cast();
+}
+
+Future<void> tapTo(WidgetTester t, Type type) async {
+  final r = ask(type);
+  expect(r['why'], isNull, reason: '$type: $r');
+  final p = Offset((r['x']! as num).toDouble(), (r['y']! as num).toDouble());
+  final b = GestureBinding.instance;
+  b.handlePointerEvent(PointerDownEvent(pointer: 9001, position: p));
+  b.handlePointerEvent(PointerUpEvent(pointer: 9001, position: p));
+  await t.pumpAndSettle();
+  expect(find.byType(type).hitTestable(), findsOneWidget, reason: '$type is showing');
+}
+
+void main() {
+  testWidgets('NavigationBar and IndexedStack: every tab, both ways', (t) async {
+    await t.pumpWidget(const MaterialApp(home: Shell()));
+    await tapTo(t, Cart);
+    await tapTo(t, Profile);
+    await tapTo(t, Home);
+  });
+
+  BottomNavigationBarItem item(IconData i, String l) => BottomNavigationBarItem(icon: Icon(i), activeIcon: Icon(i, size: 30), label: l);
+  final items = [item(Icons.home, 'Home'), item(Icons.shop, 'Cart'), item(Icons.person, 'Profile')];
+  final bars = <String, Bar>{
+    'BottomNavigationBar': (tab, go) => BottomNavigationBar(currentIndex: tab, onTap: go, items: items),
+    'a shifting BottomNavigationBar': (tab, go) =>
+        BottomNavigationBar(type: BottomNavigationBarType.shifting, currentIndex: tab, onTap: go, items: items),
+    'CupertinoTabBar': (tab, go) => CupertinoTabBar(currentIndex: tab, onTap: go, items: items),
+  };
+  for (final MapEntry(key: name, value: bar) in bars.entries) {
+    testWidgets(name, (t) async {
+      await t.pumpWidget(MaterialApp(home: Shell(bar: bar)));
+      await tapTo(t, Profile);
+      await tapTo(t, Cart);
+      await tapTo(t, Home);
+    });
+  }
+
+  testWidgets('NavigationRail', (t) async {
+    await t.pumpWidget(MaterialApp(
+        home: Shell(
+            bar: null,
+            rail: (tab, go) => NavigationRail(selectedIndex: tab, onDestinationSelected: go, destinations: [
+                  for (final i in [Icons.home, Icons.shop, Icons.person])
+                    NavigationRailDestination(icon: Icon(i), label: const Text('x'), disabled: i == Icons.person),
+                ]))));
+    await tapTo(t, Cart);
+    await tapTo(t, Home);
+    expect(ask(Profile)['why'], 'disabled');
+  });
+
+  testWidgets('TabBarView: a tab that was never built is found by its class', (t) async {
+    await t.pumpWidget(const MaterialApp(
+        home: DefaultTabController(
+            length: 3,
+            child: Scaffold(
+                appBar: PreferredSize(
+                    preferredSize: Size.fromHeight(50), child: TabBar(tabs: [Tab(text: 'a'), Tab(text: 'b'), Tab(text: 'c')])),
+                body: TabBarView(children: [Home(), Cart(), Profile()])))));
+    expect(element(Profile), isNull);
+    await tapTo(t, Profile);
+    await tapTo(t, Home);
+  });
+
+  testWidgets('a tab in a tab: the outer one first, then the inner one', (t) async {
+    final inner = Shell(pages: const [Text('one'), Cart()], bar: (tab, go) => BottomNavigationBar(currentIndex: tab, onTap: go, items: items.sublist(0, 2)));
+    await t.pumpWidget(MaterialApp(home: Shell(pages: [const Text('zero'), Home(child: inner), const Text('two')])));
+    final r = ask(Cart);
+    final outer = t.getCenter(find.byType(NavigationDestination).at(1));
+    expect(Offset(r['x']! as double, r['y']! as double), outer);
+    await tapTo(t, Home);
+    await tapTo(t, Cart);
+  });
+
+  testWidgets('a screen that is showing, or that no tab lists', (t) async {
+    await t.pumpWidget(const MaterialApp(home: Shell()));
+    expect(ask(Detail)['why'], 'notBuilt');
+    expect(ask(Home)['why'], 'hidden');
+  });
+
+  testWidgets('under a route, a dialog or a bar that is switched off there is nothing to tap', (t) async {
+    await t.pumpWidget(const MaterialApp(home: Shell()));
+    final navigator = t.state<NavigatorState>(find.byType(Navigator));
+    navigator.push(MaterialPageRoute<void>(builder: (_) => const Detail()));
+    await t.pumpAndSettle();
+    expect(ask(Cart)['why'], 'route');
+    expect(ask(Home)['why'], 'route');
+    navigator.pop();
+    await t.pumpAndSettle();
+    showDialog<void>(context: navigator.context, builder: (_) => const AlertDialog(title: Text('Sure?')));
+    await t.pumpAndSettle();
+    expect(ask(Cart)['why'], 'overlay');
+    navigator.pop();
+    await t.pumpAndSettle();
+    await tapTo(t, Cart);
+  });
+
+  testWidgets('bars that only look right are not tapped', (t) async {
+    // Another number of destinations.
+    await t.pumpWidget(MaterialApp(home: Shell(pages: const [Home(), Cart()])));
+    expect(ask(Cart)['why'], 'unsure');
+    // Another tab selected than the one showing.
+    await t.pumpWidget(MaterialApp(home: Shell(key: UniqueKey(), bar: (tab, go) => Shell.material(2, go))));
+    expect(ask(Cart)['why'], 'unsure');
+    // Two of them.
+    await t.pumpWidget(MaterialApp(home: Shell(key: UniqueKey(), rail: (tab, go) => BottomNavigationBarHolder(tab, items))));
+    expect(ask(Cart)['why'], 'unsure');
+    // Steps inside one tab: a class of the project is between them and the bar.
+    await t.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: const Home(child: IndexedStack(children: [Text('step'), Cart(), Text('done')])), bottomNavigationBar: Shell.material(0, (_) {}))));
+    expect(ask(Cart)['why'], 'unsure');
+    // The same const icon twice: which one is which can't be told.
+    const twice = BottomNavigationBarItem(icon: Icon(Icons.home), label: 'x');
+    await t.pumpWidget(MaterialApp(
+        home: Shell(key: UniqueKey(), bar: (tab, go) => BottomNavigationBar(currentIndex: tab, onTap: go, items: [items[0], twice, twice]))));
+    expect(ask(Cart)['why'], 'unsure');
+    // No bar at all, and no class of the project around it either.
+    await t.pumpWidget(const MaterialApp(home: IndexedStack(children: [Text('a'), Cart()])));
+    expect(ask(Cart)['why'], 'noTabs');
+    await t.pumpWidget(MaterialApp(home: Shell(key: UniqueKey(), bar: null)));
+    expect(ask(Cart)['why'], 'unsure');
+  });
+
+  testWidgets('what a Text is painted with, written or inherited', (t) async {
+    Map<String, Object?>? style(Finder f) =>
+        (jsonDecode(textStyle(WidgetInspectorService.instance.toId(t.element(f), 'test')!)) as Map?)?.cast();
+    await t.pumpWidget(const MaterialApp(
+        home: Scaffold(
+            body: Column(children: [
+      Text('plain'),
+      Text('big', maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: TextStyle(fontSize: 30, fontWeight: FontWeight.w700)),
+      SelectionArea(child: Text('selectable')),
+    ]))));
+    expect(style(find.text('plain')), containsPair('fontSize', 14.0));
+    expect(style(find.text('plain')), containsPair('fontWeight', 'FontWeight.w400'));
+    expect(style(find.text('plain')), containsPair('textAlign', 'start'));
+    expect(style(find.text('plain'))!['color'], startsWith('Color('));
+    expect(
+        style(find.text('big')),
+        allOf(containsPair('fontSize', 30.0), containsPair('fontWeight', 'FontWeight.w700'), containsPair('maxLines', 2), containsPair('overflow', 'ellipsis'),
+            containsPair('textAlign', 'center')));
+    expect(style(find.text('selectable')), containsPair('fontSize', 14.0));
+    expect(style(find.byType(Column)), isNull);
+  });
+
+  testWidgets('a tab scrolled out of the bar', (t) async {
+    await t.pumpWidget(MaterialApp(
+        home: DefaultTabController(
+            length: 30,
+            child: Scaffold(
+                appBar: AppBar(bottom: TabBar(isScrollable: true, tabs: [for (var i = 0; i < 30; i++) Tab(text: 'tab number $i')])),
+                body: TabBarView(children: [for (var i = 0; i < 29; i++) Text('$i'), const Cart()])))));
+    expect(ask(Cart)['why'], 'offscreen');
+  });
+}
+
+class BottomNavigationBarHolder extends StatelessWidget {
+  const BottomNavigationBarHolder(this.tab, this.items, {super.key});
+  final int tab;
+  final List<BottomNavigationBarItem> items;
+  @override
+  Widget build(BuildContext context) => SizedBox(width: 300, child: BottomNavigationBar(currentIndex: tab, onTap: (_) {}, items: items));
+}

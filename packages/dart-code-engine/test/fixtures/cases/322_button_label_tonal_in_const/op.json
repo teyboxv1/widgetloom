@@ -1,0 +1,13 @@
+{
+  "description": "UX-020: the words change inside a const button too",
+  "target": {
+    "find": "FilledButton.tonal("
+  },
+  "operation": {
+    "type": "setText",
+    "value": "Order now"
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

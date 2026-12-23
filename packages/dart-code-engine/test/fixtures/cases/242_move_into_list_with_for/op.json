@@ -1,0 +1,24 @@
+{
+  "description": "A widget with its comment moves into a list, between its `for` and `if`",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "moveWidget",
+    "childFind": "Text('a')",
+    "targetIndex": 0,
+    "placement": {
+      "side": "after",
+      "child": 2,
+      "childrenFind": [
+        "Row(\n",
+        "Text(n)",
+        "Text(n)",
+        "Text('on')"
+      ]
+    }
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

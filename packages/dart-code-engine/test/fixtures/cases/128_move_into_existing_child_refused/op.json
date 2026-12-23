@@ -1,0 +1,12 @@
+{
+  "description": "A target that already has a child is refused",
+  "target": {
+    "find": "Padding("
+  },
+  "operation": {
+    "type": "moveWidget",
+    "childFind": "const Text('y')",
+    "targetIndex": 0
+  },
+  "expectError": "unsupportedOperation"
+}

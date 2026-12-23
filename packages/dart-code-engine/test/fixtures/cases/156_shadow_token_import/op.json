@@ -1,0 +1,16 @@
+{
+  "description": "S3: a shadow colour token adds its import",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setShadow",
+    "value": {
+      "colorToken": "FixtureColors.caramel",
+      "blur": 6
+    }
+  },
+  "expect": {
+    "changedLines": 8
+  }
+}

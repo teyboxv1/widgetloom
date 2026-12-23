@@ -1,0 +1,13 @@
+{
+  "description": "S5: Add toggle writes a false and a true preview",
+  "target": {
+    "find": "Tag(label: 'New'"
+  },
+  "operation": {
+    "type": "addPreviewToggle",
+    "parameter": "selected"
+  },
+  "expect": {
+    "changedLines": 8
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "description": "The `if` is false: moving b above a passes it, and its comment stays with it",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "reorderChild",
+    "childFind": "Text('b')",
+    "targetIndex": 0,
+    "placement": {
+      "side": "before",
+      "child": 0,
+      "childrenFind": [
+        "Text('a')",
+        "Text('b')"
+      ]
+    }
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

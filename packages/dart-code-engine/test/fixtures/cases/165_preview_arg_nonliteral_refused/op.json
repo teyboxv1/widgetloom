@@ -1,0 +1,14 @@
+{
+  "description": "S5: expressions in preview arguments are edited in code",
+  "target": {
+    "find": "Tag(label: 'New'"
+  },
+  "operation": {
+    "type": "setPreviewArgument",
+    "name": "onTap",
+    "value": {
+      "kind": "null"
+    }
+  },
+  "expectError": "nonLiteralValue"
+}

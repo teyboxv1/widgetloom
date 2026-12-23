@@ -1,0 +1,6 @@
+{
+  "description": "S7: Create component refuses a class name that already exists",
+  "target": { "find": "Padding(" },
+  "operation": { "type": "extractWidget", "name": "HomeScreen" },
+  "expectError": "invalidOperation"
+}

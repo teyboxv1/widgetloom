@@ -1,0 +1,17 @@
+{
+  "description": "UX-027: in a constant list",
+  "target": {
+    "find": "Text('b')"
+  },
+  "operation": {
+    "type": "wrapWidgets",
+    "wrapper": "Column",
+    "siblingsFind": [
+      "Text('c')"
+    ]
+  },
+  "expect": {
+    "selectAfterFind": "Column(",
+    "changedLines": 7
+  }
+}

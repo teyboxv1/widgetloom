@@ -1,0 +1,6 @@
+{
+  "description": "Positioned: replace right with a negative value and insert top before child",
+  "target": { "find": "Positioned(" },
+  "operation": { "type": "setPosition", "right": -4, "top": 12 },
+  "expect": { "changedLines": 2 }
+}

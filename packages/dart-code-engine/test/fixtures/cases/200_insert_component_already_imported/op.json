@@ -1,0 +1,17 @@
+{
+  "description": "No import when the component is already visible",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "component",
+    "className": "SectionHeader",
+    "libraryPath": "section_header.dart",
+    "index": 1
+  },
+  "expect": {
+    "changedLines": 1,
+    "selectAfterFind": "const SectionHeader(title: 'Title')"
+  }
+}

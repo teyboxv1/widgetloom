@@ -1,0 +1,13 @@
+{
+  "description": "S2: a Visibility with other arguments is kept and visible is set",
+  "target": {
+    "find": "Visibility("
+  },
+  "operation": {
+    "type": "setVisible",
+    "visible": true
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

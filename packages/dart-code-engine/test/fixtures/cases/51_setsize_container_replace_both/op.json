@@ -1,0 +1,6 @@
+{
+  "description": "Container corner resize: width and height replaced in one edit set",
+  "target": { "find": "Container(" },
+  "operation": { "type": "setSize", "width": 88, "height": 88 },
+  "expect": { "changedLines": 2 }
+}

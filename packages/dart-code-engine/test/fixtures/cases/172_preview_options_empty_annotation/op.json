@@ -1,0 +1,17 @@
+{
+  "description": "S5: two options into an empty @Preview()",
+  "target": {
+    "find": "Tag(label: 'New'"
+  },
+  "operation": {
+    "type": "setPreviewOptions",
+    "size": {
+      "width": 200,
+      "height": 60
+    },
+    "textScaleFactor": 2
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

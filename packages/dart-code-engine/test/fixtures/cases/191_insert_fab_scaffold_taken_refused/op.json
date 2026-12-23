@@ -1,0 +1,12 @@
+{
+  "description": "Refuse a second floatingActionButton",
+  "target": {
+    "find": "Scaffold("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "FloatingActionButton",
+    "index": 0
+  },
+  "expectError": "unsupportedOperation"
+}

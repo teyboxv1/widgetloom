@@ -1,0 +1,6 @@
+{
+  "description": "Missing padding inserted before child (child-last), above child's leading comment",
+  "target": { "find": "Container(" },
+  "operation": { "type": "setPadding", "value": 16 },
+  "expect": { "changedLines": 1 }
+}

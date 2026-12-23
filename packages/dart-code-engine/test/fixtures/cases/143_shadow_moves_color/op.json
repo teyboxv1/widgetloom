@@ -1,0 +1,18 @@
+{
+  "description": "S2: a shadow on a Container with color: creates a BoxDecoration and moves the color",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setShadow",
+    "value": {
+      "color": "#33000000",
+      "blur": 8,
+      "x": 0,
+      "y": 2
+    }
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

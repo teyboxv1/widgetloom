@@ -1,0 +1,17 @@
+{
+  "description": "S5: cell size and brightness on @Preview",
+  "target": {
+    "find": "Tag(label: 'New'"
+  },
+  "operation": {
+    "type": "setPreviewOptions",
+    "size": {
+      "width": 200,
+      "height": 60
+    },
+    "brightness": "dark"
+  },
+  "expect": {
+    "changedLines": 7
+  }
+}

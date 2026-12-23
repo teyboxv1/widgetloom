@@ -1,0 +1,6 @@
+{
+  "description": "Container with a BoxDecoration: color goes into the decoration (Container can't have both)",
+  "target": { "find": "Container(" },
+  "operation": { "type": "setColor", "property": "color", "value": "#FFF3E0" },
+  "expect": { "changedLines": 1 }
+}

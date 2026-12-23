@@ -1,0 +1,14 @@
+{
+  "description": "6E: a Fill width becomes a number again",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setDimension",
+    "dimension": "width",
+    "value": 200
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

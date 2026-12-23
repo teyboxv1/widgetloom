@@ -1,0 +1,6 @@
+{
+  "description": "Font weight: only the FontWeight constant changes",
+  "target": { "find": "Text(" },
+  "operation": { "type": "setTextStyle", "fontWeight": "w700" },
+  "expect": { "changedLines": 2 }
+}

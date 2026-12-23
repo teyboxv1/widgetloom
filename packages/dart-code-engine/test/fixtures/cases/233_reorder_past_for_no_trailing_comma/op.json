@@ -1,0 +1,23 @@
+{
+  "description": "No trailing comma: moving past the last `for` keeps the list valid",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "reorderChild",
+    "childFind": "Text('a')",
+    "targetIndex": 0,
+    "placement": {
+      "side": "after",
+      "child": 2,
+      "childrenFind": [
+        "Text('a')",
+        "Text('b')",
+        "Text(n)"
+      ]
+    }
+  },
+  "expect": {
+    "changedLines": 4
+  }
+}

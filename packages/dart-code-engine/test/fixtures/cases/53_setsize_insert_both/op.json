@@ -1,0 +1,6 @@
+{
+  "description": "Container without a size: both dimensions inserted in one argument insert",
+  "target": { "find": "Container(" },
+  "operation": { "type": "setSize", "width": 40, "height": 30 },
+  "expect": { "changedLines": 2 }
+}

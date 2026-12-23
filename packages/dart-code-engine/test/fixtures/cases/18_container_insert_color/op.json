@@ -1,0 +1,6 @@
+{
+  "description": "Container without color: insert a const Color before child",
+  "target": { "find": "Container(" },
+  "operation": { "type": "setColor", "property": "color", "value": "#3366CC" },
+  "expect": { "changedLines": 1 }
+}

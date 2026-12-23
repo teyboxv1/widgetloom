@@ -1,0 +1,6 @@
+{
+  "description": "Right-anchored Positioned: dragging the right edge moves right and inserts width in one edit (2 constraints)",
+  "target": { "find": "Positioned(" },
+  "operation": { "type": "setPosition", "right": 10, "width": 34 },
+  "expect": { "changedLines": 2 }
+}

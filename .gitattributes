@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.jar binary
+
+# Internal notes and test evidence: left out of `git archive`, which makes the public copy.
+planning export-ignore
+docs/audits export-ignore

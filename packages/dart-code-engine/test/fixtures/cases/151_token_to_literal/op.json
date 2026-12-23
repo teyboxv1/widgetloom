@@ -1,0 +1,14 @@
+{
+  "description": "S3: a token is replaced by a literal colour",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setColor",
+    "property": "color",
+    "value": "#FF112233"
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

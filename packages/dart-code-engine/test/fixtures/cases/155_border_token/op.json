@@ -1,0 +1,14 @@
+{
+  "description": "S3: a border colour written as a token",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setBorder",
+    "width": 2,
+    "colorToken": "FixtureColors.espresso"
+  },
+  "expect": {
+    "changedLines": 7
+  }
+}

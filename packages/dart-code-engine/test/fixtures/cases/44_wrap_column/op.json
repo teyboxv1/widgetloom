@@ -1,0 +1,6 @@
+{
+  "description": "Wrap a Text with Column(children: [...])",
+  "target": { "find": "Text('Hi')" },
+  "operation": { "type": "wrapWidget", "wrapper": "Column" },
+  "expect": { "changedLines": 2, "selectAfterFind": "Column(" }
+}

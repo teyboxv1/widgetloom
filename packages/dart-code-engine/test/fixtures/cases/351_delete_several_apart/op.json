@@ -1,0 +1,16 @@
+{
+  "description": "UX-027: the first and the last, given in any order",
+  "target": {
+    "find": "FilledButton("
+  },
+  "operation": {
+    "type": "deleteWidgets",
+    "siblingsFind": [
+      "Text('Autumn menu')"
+    ]
+  },
+  "expect": {
+    "selectAfterFind": "Column(",
+    "changedLines": 5
+  }
+}

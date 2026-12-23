@@ -1,0 +1,17 @@
+{
+  "description": "UX-027: one Row for both, comments inside",
+  "target": {
+    "find": "Text('Pumpkin"
+  },
+  "operation": {
+    "type": "wrapWidgets",
+    "wrapper": "Row",
+    "siblingsFind": [
+      "Icon(Icons.star)"
+    ]
+  },
+  "expect": {
+    "selectAfterFind": "Row(",
+    "changedLines": 10
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "description": "6C: an Icons glyph is swapped for another",
+  "target": {
+    "find": "Icon("
+  },
+  "operation": {
+    "type": "setIcon",
+    "value": "coffee"
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "description": "S2: opacity 1 removes a wrapper that only sets opacity",
+  "target": {
+    "find": "const Icon("
+  },
+  "operation": {
+    "type": "setOpacity",
+    "value": 1
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

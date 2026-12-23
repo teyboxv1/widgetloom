@@ -1,0 +1,18 @@
+{
+  "description": "6E: Card margin is inserted",
+  "target": {
+    "find": "Card("
+  },
+  "operation": {
+    "type": "setMargin",
+    "value": {
+      "left": 8,
+      "top": 8,
+      "right": 8,
+      "bottom": 8
+    }
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

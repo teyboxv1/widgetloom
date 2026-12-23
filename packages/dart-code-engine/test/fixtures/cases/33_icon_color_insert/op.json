@@ -1,0 +1,14 @@
+{
+  "description": "Icon color is inserted after the positional icon argument",
+  "target": {
+    "find": "Icon("
+  },
+  "operation": {
+    "type": "setColor",
+    "property": "color",
+    "value": "#43A047"
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

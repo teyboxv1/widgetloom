@@ -1,0 +1,14 @@
+{
+  "description": "S2: hiding wraps the widget in Visibility(visible: false)",
+  "target": {
+    "find": "const Text('b')"
+  },
+  "operation": {
+    "type": "setVisible",
+    "visible": false
+  },
+  "expect": {
+    "changedLines": 7,
+    "selectAfterFind": "const Text('b')"
+  }
+}

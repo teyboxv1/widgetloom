@@ -1,0 +1,6 @@
+{
+  "description": "Unwrap Center whose child is a variable (keeps the identifier)",
+  "target": { "find": "Center(" },
+  "operation": { "type": "unwrapWidget" },
+  "expect": { "changedLines": 2, "selectAfterFind": "child;" }
+}

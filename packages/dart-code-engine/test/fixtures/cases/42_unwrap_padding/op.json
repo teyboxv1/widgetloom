@@ -1,0 +1,6 @@
+{
+  "description": "Unwrap Padding to its child Text",
+  "target": { "find": "Padding(" },
+  "operation": { "type": "unwrapWidget" },
+  "expect": { "changedLines": 5, "selectAfterFind": "Text('Hi')" }
+}

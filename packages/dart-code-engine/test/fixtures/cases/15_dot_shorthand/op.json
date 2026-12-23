@@ -1,0 +1,6 @@
+{
+  "description": "Dart 3.10+ dot shorthand `.all(12)` is recognised via the resolved type",
+  "target": { "find": "Padding(" },
+  "operation": { "type": "setPadding", "value": 20 },
+  "expect": { "changedLines": 2 }
+}

@@ -1,0 +1,13 @@
+{
+  "description": "Fill below another widget in a Row is refused",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setDimension",
+    "dimension": "width",
+    "value": "infinity",
+    "expand": true
+  },
+  "expectError": "unsupportedOperation"
+}

@@ -1,0 +1,6 @@
+{
+  "description": "SPRINT_0 fixture 2: symmetric(horizontal: 8) -> change horizontal only",
+  "target": { "find": "Padding(" },
+  "operation": { "type": "setPadding", "value": { "left": 16, "top": 0, "right": 16, "bottom": 0 } },
+  "expect": { "changedLines": 2 }
+}

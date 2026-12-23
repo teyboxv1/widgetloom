@@ -1,0 +1,4 @@
+# Overrides the engine package's exclude so fixtures share one warm context.
+analyzer:
+  exclude:
+    - _scratch/**

@@ -1,0 +1,3 @@
+# The first resolve in a fresh process can take longer than the 30s default,
+# and files in this package run in parallel.
+timeout: 2m

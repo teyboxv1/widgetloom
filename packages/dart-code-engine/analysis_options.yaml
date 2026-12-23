@@ -1,0 +1,4 @@
+analyzer:
+  exclude:
+    # Golden inputs/outputs; some intentionally contain errors.
+    - test/fixtures/**

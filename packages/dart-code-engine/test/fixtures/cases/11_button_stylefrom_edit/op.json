@@ -1,0 +1,6 @@
+{
+  "description": "ElevatedButton.styleFrom(padding:) literal is edited in place; backgroundColor untouched",
+  "target": { "find": "ElevatedButton(" },
+  "operation": { "type": "setPadding", "value": 14 },
+  "expect": { "changedLines": 2 }
+}

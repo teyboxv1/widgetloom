@@ -1,0 +1,17 @@
+{
+  "description": "The end of the list is after the `for`, however much is on screen",
+  "target": {
+    "find": "ListView("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "Text",
+    "index": 0,
+    "placement": {
+      "side": "end"
+    }
+  },
+  "expect": {
+    "changedLines": 1
+  }
+}

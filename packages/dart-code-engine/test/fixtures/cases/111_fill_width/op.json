@@ -1,0 +1,14 @@
+{
+  "description": "6E: Fill writes double.infinity",
+  "target": {
+    "find": "SizedBox("
+  },
+  "operation": {
+    "type": "setDimension",
+    "dimension": "width",
+    "value": "infinity"
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

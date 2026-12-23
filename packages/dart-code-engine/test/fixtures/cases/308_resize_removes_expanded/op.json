@@ -1,0 +1,15 @@
+{
+  "description": "A corner drag takes a plain Expanded away",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setSize",
+    "width": 90,
+    "height": 50
+  },
+  "expect": {
+    "changedLines": 2,
+    "selectAfterFind": "Container("
+  }
+}

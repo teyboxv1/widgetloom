@@ -1,0 +1,6 @@
+{
+  "description": "Positioned resize: replace the width literal",
+  "target": { "find": "Positioned(" },
+  "operation": { "type": "setPosition", "width": 72 },
+  "expect": { "changedLines": 2 }
+}

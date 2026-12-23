@@ -1,0 +1,15 @@
+{
+  "description": "Inside a const list the template drops its own const",
+  "target": {
+    "find": "Wrap("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "Chip",
+    "index": 1
+  },
+  "expect": {
+    "changedLines": 1,
+    "selectAfterFind": "Chip("
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "description": "The `for` is empty: only the plain sections are on screen",
+  "target": {
+    "find": "ListView("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "Text",
+    "index": 0,
+    "placement": {
+      "side": "after",
+      "child": 2,
+      "childrenFind": [
+        "Padding(\n            padding: EdgeInsets.fromLTRB(20, 16",
+        "Container(\n            width: double.infinity",
+        "Padding(\n            padding: EdgeInsets.fromLTRB(20, 12"
+      ]
+    }
+  },
+  "expect": {
+    "changedLines": 1
+  }
+}

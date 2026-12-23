@@ -1,0 +1,15 @@
+{
+  "description": "`children:` is a variable: there is no list to insert into",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "Text",
+    "index": 0,
+    "placement": {
+      "side": "end"
+    }
+  },
+  "expectError": "nonLiteralValue"
+}

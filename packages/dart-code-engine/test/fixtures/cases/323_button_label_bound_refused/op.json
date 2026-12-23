@@ -1,0 +1,11 @@
+{
+  "description": "UX-020: a label from the code is not typed over",
+  "target": {
+    "find": "TextButton("
+  },
+  "operation": {
+    "type": "setText",
+    "value": "Order now"
+  },
+  "expectError": "nonLiteralValue"
+}

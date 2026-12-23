@@ -1,0 +1,23 @@
+{
+  "description": "A lazy ListView has dropped the header: positions on screen start at the banner",
+  "target": {
+    "find": "ListView("
+  },
+  "operation": {
+    "type": "reorderChild",
+    "childFind": "Padding(\n            padding: EdgeInsets.fromLTRB(20, 12",
+    "targetIndex": 0,
+    "placement": {
+      "side": "before",
+      "child": 0,
+      "childrenFind": [
+        "Container(\n            width: double.infinity",
+        "Padding(\n            padding: EdgeInsets.fromLTRB(20, 12",
+        "DrinkCard(\n              drink: d"
+      ]
+    }
+  },
+  "expect": {
+    "changedLines": 10
+  }
+}

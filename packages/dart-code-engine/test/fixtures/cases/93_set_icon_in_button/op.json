@@ -1,0 +1,13 @@
+{
+  "description": "6C: the Icon inside a button is edited like any Icon",
+  "target": {
+    "find": "Icon(Icons"
+  },
+  "operation": {
+    "type": "setIcon",
+    "value": "remove"
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

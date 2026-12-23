@@ -1,0 +1,26 @@
+{
+  "description": "A plain widget moves between two `for`s",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "reorderChild",
+    "childFind": "Text('b')",
+    "targetIndex": 0,
+    "placement": {
+      "side": "after",
+      "child": 2,
+      "childrenFind": [
+        "Text('a')",
+        "Text(n)",
+        "Text(n)",
+        "Text('$n!')",
+        "Text('$n!')",
+        "Text('b')"
+      ]
+    }
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

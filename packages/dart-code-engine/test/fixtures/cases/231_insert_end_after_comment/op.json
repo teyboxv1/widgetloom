@@ -1,0 +1,17 @@
+{
+  "description": "A comment at the end of the last line stays with its entry",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "Text",
+    "index": 0,
+    "placement": {
+      "side": "end"
+    }
+  },
+  "expect": {
+    "changedLines": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "description": "A variable height is never overwritten",
+  "target": { "find": "Positioned(" },
+  "operation": { "type": "setPosition", "height": 40 },
+  "expectError": "nonLiteralValue"
+}

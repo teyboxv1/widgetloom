@@ -1,0 +1,6 @@
+{
+  "description": "Refuse unwrapping a Row that uses children:",
+  "target": { "find": "Row(" },
+  "operation": { "type": "unwrapWidget" },
+  "expectError": "unsupportedOperation"
+}

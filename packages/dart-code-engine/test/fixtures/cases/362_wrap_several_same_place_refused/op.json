@@ -1,0 +1,14 @@
+{
+  "description": "UX-027: the same widget twice",
+  "target": {
+    "find": "Text('a')"
+  },
+  "operation": {
+    "type": "wrapWidgets",
+    "wrapper": "Column",
+    "siblingsFind": [
+      "Text('a')"
+    ]
+  },
+  "expectError": "unsupportedOperation"
+}

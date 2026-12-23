@@ -1,0 +1,14 @@
+{
+  "description": "S3: one token is switched to another; the import is already there",
+  "target": {
+    "find": "FilledButton("
+  },
+  "operation": {
+    "type": "setColor",
+    "property": "backgroundColor",
+    "token": "FixtureColors.espresso"
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

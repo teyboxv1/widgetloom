@@ -1,0 +1,14 @@
+{
+  "description": "An `if` entry is passed as a whole when a plain entry moves over it",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "reorderChild",
+    "childFind": "Text('b')",
+    "targetIndex": 0
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "description": "6D: ClipRRect gets a radius",
+  "target": {
+    "find": "ClipRRect("
+  },
+  "operation": {
+    "type": "setRadius",
+    "value": 18
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

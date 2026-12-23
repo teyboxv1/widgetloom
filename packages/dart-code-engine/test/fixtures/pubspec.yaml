@@ -1,0 +1,11 @@
+# Not a real app: gives golden fixtures a Flutter package context so the
+# analyzer can fully resolve `Padding`, `EdgeInsets`, etc.
+name: engine_fixtures
+publish_to: none
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  flutter:
+    sdk: flutter

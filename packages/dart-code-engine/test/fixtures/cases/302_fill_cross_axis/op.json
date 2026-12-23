@@ -1,0 +1,14 @@
+{
+  "description": "Fill across a Row stays an infinite size",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setDimension",
+    "dimension": "height",
+    "value": "infinity"
+  },
+  "expect": {
+    "changedLines": 7
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "description": "A widget that uses a local variable is refused when the target is outside that variable's scope",
+  "target": {
+    "find": "Row("
+  },
+  "operation": {
+    "type": "moveWidget",
+    "childFind": "Text(title)",
+    "targetIndex": 1
+  },
+  "expectError": "unsupportedOperation"
+}

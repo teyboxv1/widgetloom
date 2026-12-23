@@ -1,0 +1,42 @@
+import type { InsertKind, WrapKind } from "@widgetloom/protocol";
+
+export const wrapLabels: Record<WrapKind, string> = {
+  Padding: "Padding",
+  Center: "Center",
+  Align: "Align",
+  SizedBox: "SizedBox",
+  Container: "Container",
+  Expanded: "Expanded",
+  Flexible: "Flexible",
+  Row: "Row",
+  Column: "Column",
+  Stack: "Stack",
+  Positioned: "Positioned",
+  SingleChildScrollView: "Scroll view",
+};
+
+export const insertLabels: Record<InsertKind, string> = {
+  Text: "Text('New text')",
+  SizedBoxHeight: "SizedBox(height: 16)",
+  SizedBoxWidth: "SizedBox(width: 16)",
+  Divider: "Divider",
+  Icon: "Icon(Icons.circle)",
+  Placeholder: "Placeholder",
+  Spacer: "Spacer",
+  Container: "Container 48×48",
+  FilledButton: "FilledButton",
+  OutlinedButton: "OutlinedButton",
+  TextButton: "TextButton",
+  TextField: "TextField",
+  Switch: "Switch",
+  Slider: "Slider",
+  Checkbox: "Checkbox",
+  Radio: "RadioGroup + Radio",
+  ListTile: "ListTile",
+  Card: "Card",
+  Chip: "Chip",
+  ExpansionTile: "ExpansionTile",
+  TabBar: "TabBar + TabBarView",
+  NavigationBar: "NavigationBar",
+  FloatingActionButton: "FloatingActionButton",
+};

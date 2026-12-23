@@ -1,0 +1,13 @@
+{
+  "description": "S5: textScaleFactor on @Preview",
+  "target": {
+    "find": "Tag(label: 'Hot'"
+  },
+  "operation": {
+    "type": "setPreviewOptions",
+    "textScaleFactor": 1.4
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

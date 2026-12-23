@@ -1,0 +1,10 @@
+{
+  "description": "S5: preview edits need a @Preview function",
+  "target": {
+    "find": "Tag(label: 'Plain'"
+  },
+  "operation": {
+    "type": "addPreviewVariant"
+  },
+  "expectError": "unsupportedOperation"
+}

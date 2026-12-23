@@ -1,0 +1,14 @@
+{
+  "description": "S2: two layered shadows are refused",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setShadow",
+    "value": {
+      "color": "#000000",
+      "blur": 2
+    }
+  },
+  "expectError": "nonLiteralValue"
+}

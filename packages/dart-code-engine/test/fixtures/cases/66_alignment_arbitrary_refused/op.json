@@ -1,0 +1,1 @@
+{ "description": "Alignment(x, y) is not one of the nine constants", "target": { "find": "Align(" }, "operation": { "type": "setAlignment2D", "value": "center" }, "expectError": "nonLiteralValue" }

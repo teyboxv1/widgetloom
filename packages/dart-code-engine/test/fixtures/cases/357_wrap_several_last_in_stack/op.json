@@ -1,0 +1,17 @@
+{
+  "description": "UX-027: the last ones of the list, one of several lines",
+  "target": {
+    "find": "Icon("
+  },
+  "operation": {
+    "type": "wrapWidgets",
+    "wrapper": "Stack",
+    "siblingsFind": [
+      "FilledButton("
+    ]
+  },
+  "expect": {
+    "selectAfterFind": "Stack(",
+    "changedLines": 9
+  }
+}

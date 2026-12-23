@@ -1,0 +1,240 @@
+// Run by paint_test.dart in a scratch Flutter package that holds a copy of Brew's lib/.
+// `expression.dart` holds the layout expression as the companion sends it, with the imports of
+// Flutter's own widget_inspector.dart, where it is evaluated.
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:paint_check/data/menu.dart';
+import 'package:paint_check/main.dart';
+import 'package:paint_check/widgets/drink_card.dart';
+
+import 'expression.dart';
+
+typedef Facts = ({Object? fills, bool solid, String? text, List<double> box});
+
+/// What the app says about each of [finders], asked together: they are the widgets of the project.
+List<Facts> ask(WidgetTester t, List<Finder> finders) {
+  final ids = [for (final f in finders) WidgetInspectorService.instance.toId(t.element(f), 'test')!];
+  final rows = (jsonDecode(rects(ids)) as Map)['rects'] as List;
+  return [
+    for (final r in rows.cast<List>())
+      (fills: r[9], solid: r[10] as bool, text: r[11] as String?, box: [for (final n in r.take(4)) (n as num).toDouble()])
+  ];
+}
+
+/// Keeps the service extensions of the framework, so that a test can call the one the companion calls.
+class Binding extends AutomatedTestWidgetsFlutterBinding {
+  final callbacks = <String, Future<Map<String, dynamic>> Function(Map<String, String>)>{};
+  @override
+  void registerServiceExtension({required String name, required callback}) => callbacks[name] = callback;
+}
+
+late final Binding binding;
+
+Future<Map<String, Object?>> tree() async {
+  final r = await binding.callbacks['inspector.getRootWidgetTree']!(
+      {'groupName': 'test', 'isSummaryTree': 'true', 'withPreviews': 'true', 'fullDetails': 'true'});
+  return (r['result']! as Map).cast();
+}
+
+List<String> projectIds(Map node) => [
+      if (node['createdByLocalProject'] == true) node['valueId'] as String,
+      for (final c in (node['children'] as List? ?? const [])) ...projectIds(c as Map),
+    ];
+
+Future<void> dump(WidgetTester t, String name) async {
+  final root = await tree();
+  final ids = projectIds(root);
+  final watch = Stopwatch()..start();
+  final layout = rects(ids);
+  final ms = watch.elapsedMicroseconds / 1000;
+  File(name).writeAsStringSync(jsonEncode({'tree': root, 'ids': ids, 'layout': jsonDecode(layout), 'ms': ms}));
+}
+
+void main() {
+  binding = Binding();
+  // The letters of the test font are square: Brew's rows would not fit.
+  setUpAll(() async {
+    final fonts = Directory('${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts').listSync().whereType<File>();
+    final roboto = FontLoader('Roboto');
+    for (final f in fonts.where((f) => RegExp(r'[Rr]oboto-(regular|medium|bold)\.ttf$', caseSensitive: false).hasMatch(f.path))) {
+      roboto.addFont(Future.value(ByteData.sublistView(f.readAsBytesSync())));
+    }
+    await roboto.load();
+  });
+
+  Future<void> pump(WidgetTester t, Widget child) =>
+      t.pumpWidget(MaterialApp(home: Scaffold(body: Align(alignment: Alignment.topLeft, child: child))));
+  Finder at(String key) => find.byKey(ValueKey(key), skipOffstage: false);
+  Key k(String key) => ValueKey(key);
+
+  testWidgets('Brew', (t) async {
+    t.view
+      ..devicePixelRatio = 1
+      ..physicalSize = const Size(411, 890);
+    addTearDown(t.view.reset);
+    await t.pumpWidget(const BrewApp());
+    await dump(t, 'brew.json');
+  });
+
+  testWidgets('a large tree', (t) async {
+    t.view
+      ..devicePixelRatio = 1
+      ..physicalSize = const Size(411, 890);
+    addTearDown(t.view.reset);
+    await t.pumpWidget(MaterialApp(
+        home: Scaffold(
+            body: SingleChildScrollView(child: Column(children: [for (var i = 0; i < 100; i++) DrinkCard(drink: drinks[i % 4], onTap: () {})])))));
+    await dump(t, 'large.json');
+  });
+
+  testWidgets('what boxes paint', (t) async {
+    await pump(
+        t,
+        Column(children: [
+          Container(key: k('plain'), width: 50, height: 20),
+          Container(key: k('colour'), width: 50, height: 20, color: Colors.red),
+          Container(key: k('clear'), width: 50, height: 20, color: Colors.transparent),
+          Container(key: k('border'), width: 50, height: 20, decoration: BoxDecoration(border: Border.all())),
+          Container(key: k('no border'), width: 50, height: 20, decoration: BoxDecoration(border: Border.all(width: 0, style: BorderStyle.none))),
+          Container(key: k('shadow'), width: 50, height: 20, decoration: const BoxDecoration(boxShadow: [BoxShadow(blurRadius: 4)])),
+          Container(key: k('margin'), width: 50, height: 20, margin: const EdgeInsets.all(10), color: Colors.red),
+          DecoratedBox(key: k('decorated'), decoration: const ShapeDecoration(shape: StadiumBorder(side: BorderSide())), child: const SizedBox(width: 50, height: 20)),
+          ColoredBox(key: k('coloured'), color: Colors.red, child: const SizedBox(width: 50, height: 20)),
+          Card(key: k('card'), child: SizedBox(key: k('in card'), width: 50, height: 20)),
+          Material(key: k('material'), color: Colors.red, child: const SizedBox(width: 50, height: 20)),
+          Material(key: k('see through'), type: MaterialType.transparency, child: Ink(key: k('ink'), width: 50, height: 20, color: Colors.red)),
+          Offstage(child: Container(key: k('hidden'), width: 50, height: 20, color: Colors.red)),
+        ]));
+    Facts one(String key) => ask(t, [at(key)]).single;
+    for (final key in ['colour', 'border', 'shadow', 'decorated', 'coloured', 'material', 'ink']) {
+      expect(one(key).fills, true, reason: key);
+    }
+    for (final key in ['plain', 'clear', 'no border', 'see through', 'in card', 'hidden']) {
+      // `see through` is asked with the Ink inside it, which is a widget of its own.
+      final f = key == 'see through' ? ask(t, [at(key), at('ink')]).first : one(key);
+      expect(f.fills, isNull, reason: key);
+    }
+    final m = one('margin');
+    expect(m.fills, [m.box[0] + 10, m.box[1] + 10, 50.0, 20.0]);
+    final c = one('card');
+    expect(c.fills, [c.box[0] + 4, c.box[1] + 4, 50.0, 20.0]);
+    for (final key in ['plain', 'colour', 'card', 'ink']) {
+      expect(one(key).solid, isFalse, reason: key);
+    }
+  });
+
+  testWidgets('a child is never counted for its parent; gestures and layout paint nothing', (t) async {
+    await pump(
+        t,
+        GestureDetector(
+            key: k('tap'),
+            onTap: () {},
+            child: InkWell(
+                key: k('ink well'),
+                onTap: () {},
+                child: Row(key: k('row'), children: [
+                  Expanded(key: k('expanded'), child: Container(key: k('box'), height: 40, color: Colors.red, child: Text('hello', key: k('text')))),
+                ]))));
+    final keys = ['tap', 'ink well', 'row', 'expanded', 'box', 'text'];
+    final facts = Map.fromIterables(keys, ask(t, [for (final key in keys) at(key)]));
+    for (final key in ['tap', 'ink well', 'row', 'expanded']) {
+      expect((facts[key]!.fills, facts[key]!.solid, facts[key]!.text), (null, false, null), reason: key);
+    }
+    expect((facts['box']!.fills, facts['box']!.solid), (true, false));
+    expect((facts['text']!.fills, facts['text']!.solid, facts['text']!.text), (null, true, 'hello'));
+  });
+
+  testWidgets('how far each cell overflows, with the number Flutter reports', (t) async {
+    final reported = <String>[];
+    final before = FlutterError.onError;
+    FlutterError.onError = (d) => reported.add('${d.exception}'.split('\n').first);
+    Widget cell(String key, double width, Widget child) => SizedBox(key: k(key), width: width, height: 30, child: child);
+    const box = SizedBox(width: 60, height: 20);
+    await pump(
+        t,
+        Column(children: [
+          cell('fits', 200, const Row(children: [box, box])),
+          cell('row', 100, const Row(spacing: 5, children: [box, box])),
+          cell('little', 118.5, const Row(children: [box, box])),
+          cell('column', 100, const Padding(padding: EdgeInsets.all(2), child: Column(children: [box, box]))),
+          cell('free', 100, const UnconstrainedBox(alignment: Alignment.centerLeft, child: SizedBox(width: 130, height: 10))),
+        ]));
+    FlutterError.onError = before;
+    final ids = [for (final key in ['fits', 'row', 'little', 'column', 'free']) WidgetInspectorService.instance.toId(t.element(at(key)), 'test')!];
+    expect(jsonDecode(overflows(ids)), [null, '25', '1.5', '14', '30']);
+    expect(reported.map((r) => RegExp(r'overflowed by (\S+) pixels').firstMatch(r)!.group(1)), ['25', '1.5', '14', '30']);
+  });
+
+  testWidgets('controls, pictures and lists', (t) async {
+    void none() {}
+    await pump(
+        t,
+        SingleChildScrollView(
+            child: Column(children: [
+          TextButton(key: k('text button'), onPressed: none, child: Text('Go', key: k('label'))),
+          FilledButton(key: k('off'), onPressed: null, child: const Text('Off')),
+          IconButton(key: k('icon button'), tooltip: 'Add one', onPressed: none, icon: const Icon(Icons.add)),
+          Icon(Icons.star, key: k('icon')),
+          Icon(Icons.star, key: k('named icon'), semanticLabel: 'Rating'),
+          Switch(key: k('switch'), value: true, onChanged: (_) {}),
+          Checkbox(key: k('checkbox'), value: true, onChanged: (_) {}),
+          Slider(key: k('slider'), value: 0.5, onChanged: (_) {}),
+          ListTile(key: k('tile'), title: Text('Title', key: k('title'))),
+          ChoiceChip(key: k('chip'), label: Text('All', key: k('chip label')), selected: false, onSelected: (_) {}),
+          const RawImage(key: ValueKey('image'), width: 10, height: 10),
+          CircularProgressIndicator(key: k('progress')),
+          SizedBox(key: k('list'), height: 50, child: ListView(key: k('scroll'), children: const [SizedBox(height: 900)])),
+        ])));
+    final keys = ['text button', 'off', 'icon button', 'icon', 'named icon', 'switch', 'checkbox', 'slider', 'tile', 'chip', 'image', 'progress'];
+    for (final key in keys) {
+      expect(ask(t, [at(key)]).single.solid, isTrue, reason: key);
+    }
+    for (final (key, inner) in [('text button', 'label'), ('tile', 'title'), ('chip', 'chip label')]) {
+      expect(ask(t, [at(key), at(inner)]).first.solid, isTrue, reason: '$key without its label');
+      expect(ask(t, [at(key), at(inner)]).first.text, isNull, reason: '$key: the label belongs to its Text');
+    }
+    expect(ask(t, [at('scroll')]).single.solid, isFalse);
+    expect(ask(t, [at('list')]).single.solid, isFalse);
+    expect(ask(t, [at('icon')]).single.text, isNull, reason: 'a glyph is not a word');
+    expect(ask(t, [at('named icon')]).single.text, 'Rating');
+    expect(ask(t, [at('icon button')]).single.text, 'Add one');
+  });
+
+  testWidgets('the words of a text', (t) async {
+    final long = 'word ' * 200;
+    await pump(
+        t,
+        SingleChildScrollView(
+            child: Column(children: [
+          Text('two\n  lines\tand  gaps', key: k('lines')),
+          Text(long, key: k('long')),
+          Text('${'☕' * 100}', key: k('emoji')),
+          Text('', key: k('empty')),
+          Text("it's \$5 \\ \"ok\"", key: k('quotes')),
+          Text.rich(
+              TextSpan(text: 'Buy one, ', children: [
+                const TextSpan(text: 'get one', style: TextStyle(fontWeight: FontWeight.bold)),
+                WidgetSpan(child: SizedBox(key: k('inline'), width: 5)),
+                const TextSpan(text: ' free'),
+              ]),
+              key: k('rich')),
+          TextField(key: k('field'), controller: TextEditingController(text: 'my secret'), decoration: const InputDecoration(labelText: 'Password')),
+        ])));
+    String? text(String key) => ask(t, [at(key)]).single.text;
+    expect(text('lines'), 'two lines and gaps');
+    expect(text('long')!.length, 81);
+    expect(text('long'), endsWith('…'));
+    expect(text('emoji')!.runes.length, 81);
+    expect(text('empty'), isNull);
+    expect(text('quotes'), "it's \$5 \\ \"ok\"");
+    expect(ask(t, [at('rich'), at('inline')]).first.text, 'Buy one, get one free');
+    expect(text('field'), 'Password', reason: 'what was typed is not read');
+    // The text the app shows now, not the one it started with.
+    await pump(t, Text('after', key: k('lines')));
+    expect(text('lines'), 'after');
+  });
+}

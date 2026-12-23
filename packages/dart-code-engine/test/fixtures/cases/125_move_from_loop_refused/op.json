@@ -1,0 +1,12 @@
+{
+  "description": "A widget built by a for element is refused",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "moveWidget",
+    "childFind": "Text(n)",
+    "targetIndex": 0
+  },
+  "expectError": "unsupportedOperation"
+}

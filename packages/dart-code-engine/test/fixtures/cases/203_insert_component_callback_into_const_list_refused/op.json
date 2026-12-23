@@ -1,0 +1,14 @@
+{
+  "description": "Refuse a component that needs callback stubs in a const list",
+  "target": {
+    "find": "Wrap("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "component",
+    "className": "PriceTile",
+    "libraryPath": "price_tile.dart",
+    "index": 1
+  },
+  "expectError": "unsupportedOperation"
+}

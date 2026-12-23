@@ -1,0 +1,15 @@
+name: dart_runtime
+description: Widgetloom runtime bridge (flutter run --machine, VM Service, Inspector).
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  dart_code_engine:
+    path: ../dart-code-engine
+  path: ^1.9.1
+  vm_service: ^15.4.0
+dev_dependencies:
+  test: ^1.33.0

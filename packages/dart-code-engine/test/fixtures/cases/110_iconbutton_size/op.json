@@ -1,0 +1,14 @@
+{
+  "description": "6E: IconButton size writes iconSize",
+  "target": {
+    "find": "IconButton("
+  },
+  "operation": {
+    "type": "setDimension",
+    "dimension": "width",
+    "value": 28
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

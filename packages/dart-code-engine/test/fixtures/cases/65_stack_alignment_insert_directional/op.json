@@ -1,0 +1,1 @@
+{ "description": "Stack without alignment: insert in the directional family its default uses", "target": { "find": "Stack(" }, "operation": { "type": "setAlignment2D", "value": "center" }, "expect": { "changedLines": 5 } }

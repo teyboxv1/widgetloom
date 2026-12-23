@@ -1,0 +1,11 @@
+{
+  "description": "UX-021: a spacer whose size is not written there would add to the gap",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "setSpacing",
+    "value": 8
+  },
+  "expectError": "unsupportedOperation"
+}

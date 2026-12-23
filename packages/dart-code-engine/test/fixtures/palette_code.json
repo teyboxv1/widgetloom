@@ -1,0 +1,41 @@
+{
+  "wrap": {
+    "Padding": "Padding(\n  padding: const EdgeInsets.all(8),\n  child: …,\n)",
+    "Center": "Center(\n  child: …,\n)",
+    "Align": "Align(\n  alignment: Alignment.center,\n  child: …,\n)",
+    "SizedBox": "SizedBox(\n  child: …,\n)",
+    "Container": "Container(\n  child: …,\n)",
+    "Expanded": "Expanded(\n  child: …,\n)",
+    "Flexible": "Flexible(\n  child: …,\n)",
+    "Row": "Row(\n  children: [\n    …,\n  ],\n)",
+    "Column": "Column(\n  children: [\n    …,\n  ],\n)",
+    "Stack": "Stack(\n  children: [\n    …,\n  ],\n)",
+    "SingleChildScrollView": "SingleChildScrollView(\n  child: …,\n)",
+    "Positioned": "Positioned(\n  child: …,\n)"
+  },
+  "insert": {
+    "SizedBoxHeight": "SizedBox(height: 16)",
+    "SizedBoxWidth": "SizedBox(width: 16)",
+    "Spacer": "Spacer()",
+    "Container": "Container(width: 48, height: 48, color: Colors.grey)",
+    "Text": "Text('New text')",
+    "Icon": "Icon(Icons.circle)",
+    "Divider": "Divider()",
+    "Placeholder": "Placeholder()",
+    "FilledButton": "FilledButton(onPressed: () {}, child: const Text('Button'))",
+    "OutlinedButton": "OutlinedButton(onPressed: () {}, child: const Text('Button'))",
+    "TextButton": "TextButton(onPressed: () {}, child: const Text('Button'))",
+    "TextField": "const TextField(decoration: InputDecoration(labelText: 'Label'))",
+    "Switch": "Switch(value: false, onChanged: (value) {})",
+    "Slider": "Slider(value: 0.5, onChanged: (value) {})",
+    "Checkbox": "Checkbox(value: false, onChanged: (value) {})",
+    "Radio": "RadioGroup<int>(\n  groupValue: 0,\n  onChanged: (value) {},\n  child: const Row(\n    mainAxisSize: MainAxisSize.min,\n    children: [\n      Radio(value: 0),\n      Text('Option 1'),\n      Radio(value: 1),\n      Text('Option 2'),\n    ],\n  ),\n)",
+    "ListTile": "ListTile(\n  leading: const Icon(Icons.circle),\n  title: const Text('Title'),\n  subtitle: const Text('Subtitle'),\n  onTap: () {},\n)",
+    "Card": "const Card(\n  child: Padding(padding: EdgeInsets.all(16), child: Text('Card')),\n)",
+    "Chip": "const Chip(label: Text('Chip'))",
+    "ExpansionTile": "const ExpansionTile(\n  title: Text('Section'),\n  children: [ListTile(title: Text('Item'))],\n)",
+    "TabBar": "const DefaultTabController(\n  length: 2,\n  child: Column(\n    mainAxisSize: MainAxisSize.min,\n    children: [\n      TabBar(\n        tabs: [\n          Tab(text: 'Tab 1'),\n          Tab(text: 'Tab 2'),\n        ],\n      ),\n      SizedBox(\n        height: 200,\n        child: TabBarView(\n          children: [\n            Center(child: Text('Tab 1')),\n            Center(child: Text('Tab 2')),\n          ],\n        ),\n      ),\n    ],\n  ),\n)",
+    "NavigationBar": "bottomNavigationBar: NavigationBar(\n  selectedIndex: 0,\n  onDestinationSelected: (index) {},\n  destinations: const [\n    NavigationDestination(icon: Icon(Icons.home), label: 'Home'),\n    NavigationDestination(icon: Icon(Icons.settings), label: 'Settings'),\n  ],\n)",
+    "FloatingActionButton": "floatingActionButton: FloatingActionButton(\n  onPressed: () {},\n  child: const Icon(Icons.add),\n)"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "description": "Delete a middle children: entry; neighbors and separators stay",
+  "target": { "find": "Text('Remove me')" },
+  "operation": { "type": "deleteWidget" },
+  "expect": { "changedLines": 8, "selectAfterFind": "Column(" }
+}

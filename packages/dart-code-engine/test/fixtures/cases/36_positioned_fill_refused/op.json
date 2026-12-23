@@ -1,0 +1,6 @@
+{
+  "description": "Positioned.fill is not moved (only the default constructor is)",
+  "target": { "find": "Positioned.fill(" },
+  "operation": { "type": "setPosition", "left": 10 },
+  "expectError": "unsupportedOperation"
+}

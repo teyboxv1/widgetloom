@@ -1,0 +1,15 @@
+{
+  "description": "S5: a value must fit the parameter type",
+  "target": {
+    "find": "Tag(label: 'New'"
+  },
+  "operation": {
+    "type": "setPreviewArgument",
+    "name": "count",
+    "value": {
+      "kind": "string",
+      "value": "3"
+    }
+  },
+  "expectError": "invalidOperation"
+}

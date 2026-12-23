@@ -1,0 +1,15 @@
+{
+  "description": "A fixed width takes a plain Expanded away",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setDimension",
+    "dimension": "width",
+    "value": 200
+  },
+  "expect": {
+    "changedLines": 2,
+    "selectAfterFind": "Container("
+  }
+}

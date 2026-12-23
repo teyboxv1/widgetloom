@@ -1,0 +1,15 @@
+{
+  "description": "A NavigationBar goes into Scaffold.bottomNavigationBar",
+  "target": {
+    "find": "Scaffold("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "NavigationBar",
+    "index": 0
+  },
+  "expect": {
+    "changedLines": 8,
+    "selectAfterFind": "NavigationBar("
+  }
+}

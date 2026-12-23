@@ -1,0 +1,17 @@
+{
+  "description": "Insert a component from the same file: required int filled with 1, const",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "component",
+    "className": "Badge2",
+    "libraryPath": "input.dart",
+    "index": 1
+  },
+  "expect": {
+    "changedLines": 1,
+    "selectAfterFind": "const Badge2(count: 1)"
+  }
+}

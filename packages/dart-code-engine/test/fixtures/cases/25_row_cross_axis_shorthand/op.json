@@ -1,0 +1,6 @@
+{
+  "description": "Row cross axis given as a dot shorthand: only the identifier changes",
+  "target": { "find": "Row(" },
+  "operation": { "type": "setAlignment", "axis": "cross", "value": "center" },
+  "expect": { "changedLines": 2 }
+}

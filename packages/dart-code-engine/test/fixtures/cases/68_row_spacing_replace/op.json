@@ -1,0 +1,1 @@
+{ "description": "Row: replace the spacing literal", "target": { "find": "Row(" }, "operation": { "type": "setSpacing", "value": 16 }, "expect": { "changedLines": 2 } }

@@ -1,0 +1,11 @@
+{
+  "description": "UX-020: a button around something else has no words of its own",
+  "target": {
+    "find": "OutlinedButton("
+  },
+  "operation": {
+    "type": "setText",
+    "value": "Order now"
+  },
+  "expectError": "nonLiteralValue"
+}

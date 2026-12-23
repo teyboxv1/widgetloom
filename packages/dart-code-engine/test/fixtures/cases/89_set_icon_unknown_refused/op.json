@@ -1,0 +1,11 @@
+{
+  "description": "6C: a name Icons does not have is refused",
+  "target": {
+    "find": "Icon("
+  },
+  "operation": {
+    "type": "setIcon",
+    "value": "not_an_icon_name"
+  },
+  "expectError": "invalidOperation"
+}

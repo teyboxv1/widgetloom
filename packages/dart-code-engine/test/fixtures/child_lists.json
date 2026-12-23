@@ -1,0 +1,55 @@
+[
+  {
+    "name": "a for in the middle",
+    "children": ["[", "      Text('a'),", "      for (final n in names) Text(n),", "      Text('b'),", "    ]"],
+    "screens": [
+      {"why": "all shown", "at": [[9, 7], [10, 30], [10, 30], [11, 7]], "entries": [0, 1, 1, 2]},
+      {"why": "the for is empty", "at": [[9, 7], [11, 7]], "entries": [0, 2]},
+      {"why": "a lazy list scrolled into the for", "at": [[10, 30], [11, 7]], "entries": [1, 2]},
+      {"why": "a plain widget cannot show twice", "at": [[9, 7], [9, 7]], "entries": null},
+      {"why": "the order contradicts the code", "at": [[11, 7], [9, 7]], "entries": null}
+    ],
+    "list": {"at": [7, 10, 7, 16], "entries": [{"kind": "widget", "at": [9, 7, 9, 16]}, {"kind": "for", "at": [10, 7, 10, 37], "local": true}, {"kind": "widget", "at": [11, 7, 11, 16]}]}
+  },
+  {
+    "name": "if with else, spread and helpers",
+    "children": ["[", "      if (on) Text('y') else helper(),", "      ...[Text('x'), Text('z')],", "      helper(),", "      shared,", "      Text('b'),", "    ]"],
+    "screens": [
+      {"why": "the if shows its helper", "at": [null, [10, 11], [10, 22], null, null, [13, 7]], "entries": [0, 1, 1, 2, 3, 4]},
+      {"why": "the spread always shows, so a missing helper is told by the count", "at": [[9, 15], [10, 11], [10, 22], null, [13, 7]], "entries": [0, 1, 1, null, 4]}
+    ],
+    "list": {"at": [7, 10, 7, 16], "entries": [{"kind": "if", "at": [9, 7, 9, 38]}, {"kind": "spread", "at": [10, 7, 10, 32], "local": true}, {"kind": "expression", "at": [11, 7, 11, 15]}, {"kind": "expression", "at": [12, 7, 12, 13]}, {"kind": "widget", "at": [13, 7, 13, 16]}]}
+  },
+  {
+    "name": "widgets built elsewhere next to blocks",
+    "children": ["[", "      Text('a'),", "      for (final n in names) helper(),", "      helper(),", "      Text('b'),", "    ]"],
+    "screens": [
+      {"why": "which of them is the plain one is not known", "at": [[9, 7], null, null, [12, 7]], "entries": [0, null, null, 3]}
+    ],
+    "list": {"at": [7, 10, 7, 16], "entries": [{"kind": "widget", "at": [9, 7, 9, 16]}, {"kind": "for", "at": [10, 7, 10, 38]}, {"kind": "expression", "at": [11, 7, 11, 15]}, {"kind": "widget", "at": [12, 7, 12, 16]}]}
+  },
+  {
+    "name": "a widget built elsewhere after a for written in place",
+    "children": ["[", "      for (final n in names) Text(n),", "      helper(),", "    ]"],
+    "screens": [
+      {"why": "it is not one of the for's", "at": [[9, 30], [9, 30], null], "entries": [0, 0, 1]},
+      {"why": "the for is empty", "at": [null], "entries": [1]}
+    ],
+    "list": {"at": [7, 10, 7, 16], "entries": [{"kind": "for", "at": [9, 7, 9, 37], "local": true}, {"kind": "expression", "at": [10, 7, 10, 15]}]}
+  },
+  {
+    "name": "a helper at the scrolled edge",
+    "children": ["[", "      Text('a'),", "      helper(),", "      Text('b'),", "    ]"],
+    "screens": [
+      {"why": "only the helper and b are built", "at": [null, [11, 7]], "entries": [1, 2]},
+      {"why": "a widget between two shown ones is missing", "at": [null, null], "entries": [null, null]}
+    ],
+    "list": {"at": [7, 10, 7, 16], "entries": [{"kind": "widget", "at": [9, 7, 9, 16]}, {"kind": "expression", "at": [10, 7, 10, 15]}, {"kind": "widget", "at": [11, 7, 11, 16]}]}
+  },
+  {
+    "name": "not a list",
+    "children": ["names.map(Text.new).toList()"],
+    "screens": [],
+    "list": {"at": [7, 10, 7, 16], "expression": "names.map(Text.new).toList()"}
+  }
+]

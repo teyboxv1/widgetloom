@@ -1,0 +1,24 @@
+{
+  "description": "The moved widget takes the comment at the end of its line past the `for`",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "reorderChild",
+    "childFind": "Text('a')",
+    "targetIndex": 0,
+    "placement": {
+      "side": "after",
+      "child": 2,
+      "childrenFind": [
+        "Text('a')",
+        "Text(n)",
+        "Text(n)",
+        "Text('b')"
+      ]
+    }
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

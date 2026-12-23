@@ -1,0 +1,6 @@
+{
+  "description": "Positioned: move by replacing left and top literals (keeps 16.0 style)",
+  "target": { "find": "Positioned(" },
+  "operation": { "type": "setPosition", "left": 40, "top": 24 },
+  "expect": { "changedLines": 4 }
+}

@@ -1,0 +1,6 @@
+{
+  "description": "SizedBox.square derives its size from the constructor",
+  "target": { "find": "SizedBox.square(" },
+  "operation": { "type": "setSize", "width": 48, "height": 48 },
+  "expectError": "unsupportedOperation"
+}

@@ -1,0 +1,13 @@
+{
+  "description": "S2: Scroll wraps the widget in SingleChildScrollView",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "wrapWidget",
+    "wrapper": "SingleChildScrollView"
+  },
+  "expect": {
+    "changedLines": 4
+  }
+}

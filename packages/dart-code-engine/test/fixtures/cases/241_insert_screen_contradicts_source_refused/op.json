@@ -1,0 +1,20 @@
+{
+  "description": "The order on screen is not the order in the code: refuse",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "Text",
+    "index": 0,
+    "placement": {
+      "side": "after",
+      "child": 0,
+      "childrenFind": [
+        "Text('b')",
+        "Text('a')"
+      ]
+    }
+  },
+  "expectError": "unsupportedOperation"
+}

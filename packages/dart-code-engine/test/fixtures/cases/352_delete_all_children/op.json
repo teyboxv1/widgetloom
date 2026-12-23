@@ -1,0 +1,16 @@
+{
+  "description": "UX-027: nothing is left in the list",
+  "target": {
+    "find": "Text('a')"
+  },
+  "operation": {
+    "type": "deleteWidgets",
+    "siblingsFind": [
+      "Text('b')"
+    ]
+  },
+  "expect": {
+    "selectAfterFind": "Row(",
+    "changedLines": 2
+  }
+}

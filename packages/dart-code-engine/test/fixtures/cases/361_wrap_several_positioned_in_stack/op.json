@@ -1,0 +1,17 @@
+{
+  "description": "UX-027: Positioned widgets stay in a Stack",
+  "target": {
+    "find": "Positioned(left"
+  },
+  "operation": {
+    "type": "wrapWidgets",
+    "wrapper": "Stack",
+    "siblingsFind": [
+      "Positioned(top: 4, child: Text"
+    ]
+  },
+  "expect": {
+    "selectAfterFind": "Stack(\n      children",
+    "changedLines": 8
+  }
+}

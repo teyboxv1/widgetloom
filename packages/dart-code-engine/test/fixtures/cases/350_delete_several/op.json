@@ -1,0 +1,16 @@
+{
+  "description": "UX-027: neighbours, with their comments",
+  "target": {
+    "find": "Text('Pumpkin"
+  },
+  "operation": {
+    "type": "deleteWidgets",
+    "siblingsFind": [
+      "Icon(Icons.star)"
+    ]
+  },
+  "expect": {
+    "selectAfterFind": "Column(",
+    "changedLines": 3
+  }
+}

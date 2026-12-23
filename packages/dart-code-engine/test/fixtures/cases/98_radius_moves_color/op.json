@@ -1,0 +1,13 @@
+{
+  "description": "6D: a Container color moves into the new BoxDecoration",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setRadius",
+    "value": 10
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

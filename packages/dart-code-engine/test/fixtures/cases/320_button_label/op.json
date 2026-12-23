@@ -1,0 +1,13 @@
+{
+  "description": "UX-020: a button's label is the Text in it",
+  "target": {
+    "find": "FilledButton("
+  },
+  "operation": {
+    "type": "setText",
+    "value": "Order now"
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

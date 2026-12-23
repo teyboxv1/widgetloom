@@ -1,0 +1,26 @@
+{
+  "description": "Brew Home: a Text goes in right after the promo banner",
+  "target": {
+    "find": "ListView("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "Text",
+    "index": 0,
+    "placement": {
+      "side": "after",
+      "child": 1,
+      "childrenFind": [
+        "Padding(\n            padding: EdgeInsets.fromLTRB(20, 16",
+        "Container(\n            width: double.infinity",
+        "Padding(\n            padding: EdgeInsets.fromLTRB(20, 12",
+        "DrinkCard(\n              drink: d",
+        "DrinkCard(\n              drink: d",
+        "DrinkCard(\n              drink: d"
+      ]
+    }
+  },
+  "expect": {
+    "changedLines": 1
+  }
+}

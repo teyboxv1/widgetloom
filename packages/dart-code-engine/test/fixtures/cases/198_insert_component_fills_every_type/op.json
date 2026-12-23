@@ -1,0 +1,17 @@
+{
+  "description": "Positional and named required parameters get typed placeholders; callbacks get stubs, so no const",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "component",
+    "className": "PriceTile",
+    "libraryPath": "price_tile.dart",
+    "index": 1
+  },
+  "expect": {
+    "changedLines": 10,
+    "selectAfterFind": "PriceTile(\n"
+  }
+}

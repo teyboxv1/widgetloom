@@ -1,0 +1,12 @@
+{
+  "description": "Refuse a FilledButton (a callback) in a const list",
+  "target": {
+    "find": "Wrap("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "FilledButton",
+    "index": 1
+  },
+  "expectError": "unsupportedOperation"
+}

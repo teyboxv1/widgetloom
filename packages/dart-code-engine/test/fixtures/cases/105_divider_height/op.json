@@ -1,0 +1,14 @@
+{
+  "description": "6E: Divider height",
+  "target": {
+    "find": "Divider("
+  },
+  "operation": {
+    "type": "setDimension",
+    "dimension": "height",
+    "value": 24
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "description": "Generated Dart (*.g.dart / GENERATED CODE header) is read-only",
+  "input": "input.g.dart",
+  "target": { "find": "Padding(" },
+  "operation": { "type": "setPadding", "value": 20 },
+  "expectError": "generatedFile"
+}

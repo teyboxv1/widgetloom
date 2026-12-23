@@ -1,0 +1,14 @@
+{
+  "description": "S3: a token replaces a literal and its import is added",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setColor",
+    "property": "color",
+    "token": "FixtureColors.espresso"
+  },
+  "expect": {
+    "changedLines": 3
+  }
+}

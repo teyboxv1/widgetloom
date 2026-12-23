@@ -1,0 +1,1 @@
+{ "description": "Expanded: replace the flex literal", "target": { "find": "Expanded(flex" }, "operation": { "type": "setFlex", "flex": 2 }, "expect": { "changedLines": 2 } }

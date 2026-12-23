@@ -1,0 +1,71 @@
+{
+  "name": "widgetloom",
+  "displayName": "Widgetloom",
+  "description": "Visual editor for existing Flutter apps: select a widget in the running app, change it, and get a minimal, undoable source edit.",
+  "version": "0.1.0",
+  "preview": true,
+  "publisher": "widgetloom",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "repository": { "type": "git", "url": "https://github.com/teyboxv1/widgetloom.git", "directory": "apps/vscode-extension" },
+  "icon": "media/icon.png",
+  "galleryBanner": { "color": "#101319", "theme": "dark" },
+  "categories": ["Visualization", "Other"],
+  "keywords": ["flutter", "dart", "ui", "visual editor", "widget"],
+  "engines": { "vscode": "^1.90.0" },
+  "main": "./out/extension.js",
+  "activationEvents": ["workspaceContains:pubspec.yaml"],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Widgetloom runs Flutter and edits source files."
+    }
+  },
+  "contributes": {
+    "commands": [
+      { "command": "widgetloom.startApp", "title": "Start Flutter App", "category": "Widgetloom" },
+      { "command": "widgetloom.openEditor", "title": "Open Editor", "category": "Widgetloom" },
+      { "command": "widgetloom.connect", "title": "Connect to Running App (VM Service URI)", "category": "Widgetloom" },
+      { "command": "widgetloom.stopApp", "title": "Stop App", "category": "Widgetloom" },
+      { "command": "widgetloom.refresh", "title": "Refresh Widget Tree", "category": "Widgetloom" },
+      { "command": "widgetloom.toggleDeviceSelect", "title": "Toggle Select Widget on Device", "category": "Widgetloom" },
+      { "command": "widgetloom.openComponentCanvas", "title": "Open Component Canvas (@Preview)", "category": "Widgetloom" }
+    ],
+    "configuration": {
+      "title": "Widgetloom",
+      "properties": {
+        "widgetloom.flutterSdkPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "description": "Flutter SDK folder. Empty: use dart.flutterSdkPath, FLUTTER_ROOT, then PATH."
+        },
+        "widgetloom.autoAttachToDartCode": {
+          "type": "boolean",
+          "default": true,
+          "description": "When the Widgetloom editor is open, attach to Flutter apps started from Dart-Code's debugger (Run/F5)."
+        },
+        "widgetloom.previewBeforeApply": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show the changed code before every edit is written: canvas gestures, values in the panel, moves, inserts and deletes. Nothing is written until you choose Apply (Enter) or Discard (Esc)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "build": "node esbuild.mjs",
+    "test": "node esbuild.mjs && node out/test/runTests.js",
+    "package": "node esbuild.mjs --production && vsce package --target win32-x64 --no-dependencies --out widgetloom-win32-x64.vsix"
+  },
+  "devDependencies": {
+    "@widgetloom/protocol": "workspace:*",
+    "@types/mocha": "^10.0.0",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "~1.90.0",
+    "@vscode/test-electron": "^2.4.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.25.0",
+    "mocha": "^11.0.0"
+  }
+}

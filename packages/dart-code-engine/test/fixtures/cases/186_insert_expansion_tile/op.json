@@ -1,0 +1,15 @@
+{
+  "description": "Insert a const ExpansionTile (accordion)",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "ExpansionTile",
+    "index": 1
+  },
+  "expect": {
+    "changedLines": 4,
+    "selectAfterFind": "const ExpansionTile("
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "description": "Insert a component from another file: the relative import is added",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "component",
+    "className": "SectionHeader",
+    "libraryPath": "section_header.dart",
+    "index": 1
+  },
+  "expect": {
+    "changedLines": 3,
+    "selectAfterFind": "const SectionHeader(title: 'Title')"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "description": "S5: a preview's enum argument",
+  "target": {
+    "find": "Tag(label: 'Hot'"
+  },
+  "operation": {
+    "type": "setPreviewArgument",
+    "name": "align",
+    "value": {
+      "kind": "enum",
+      "value": "TextAlign.right"
+    }
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

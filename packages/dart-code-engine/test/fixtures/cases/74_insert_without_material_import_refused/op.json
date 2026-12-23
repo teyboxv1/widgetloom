@@ -1,0 +1,6 @@
+{
+  "description": "Refuse a palette insert in a file without package:flutter/material.dart",
+  "target": { "find": "Column(" },
+  "operation": { "type": "insertWidget", "template": "Text", "index": 0 },
+  "expectError": "unsupportedOperation"
+}

@@ -1,0 +1,14 @@
+{
+  "description": "UX-027: something is between them",
+  "target": {
+    "find": "Text('Autumn"
+  },
+  "operation": {
+    "type": "wrapWidgets",
+    "wrapper": "Row",
+    "siblingsFind": [
+      "Icon(Icons.star)"
+    ]
+  },
+  "expectError": "unsupportedOperation"
+}

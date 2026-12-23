@@ -1,0 +1,6 @@
+{
+  "description": "SPRINT_0 fixture 4: SizedBox(width: 100) -> insert height before child, matching layout",
+  "target": { "find": "SizedBox(" },
+  "operation": { "type": "setDimension", "dimension": "height", "value": 48 },
+  "expect": { "changedLines": 1 }
+}

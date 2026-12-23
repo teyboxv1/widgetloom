@@ -1,0 +1,6 @@
+{
+  "description": "Wrap a Text with Padding(padding: EdgeInsets.all(8))",
+  "target": { "find": "Text('Hi')" },
+  "operation": { "type": "wrapWidget", "wrapper": "Padding" },
+  "expect": { "changedLines": 2, "selectAfterFind": "Padding(" }
+}

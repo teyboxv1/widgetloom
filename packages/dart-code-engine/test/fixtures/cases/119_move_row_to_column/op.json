@@ -1,0 +1,15 @@
+{
+  "description": "Move a button out of the title Row into the Column below the title (the screenshot case)",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "moveWidget",
+    "childFind": "TextButton(",
+    "targetIndex": 1
+  },
+  "expect": {
+    "changedLines": 8,
+    "selectAfterFind": "TextButton("
+  }
+}

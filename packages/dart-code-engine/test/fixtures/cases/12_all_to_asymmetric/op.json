@@ -1,0 +1,6 @@
+{
+  "description": "all() can't express asymmetric values: canonical fromLTRB, const kept",
+  "target": { "find": "Padding(" },
+  "operation": { "type": "setPadding", "value": { "left": 8, "top": 12, "right": 8, "bottom": 16 } },
+  "expect": { "changedLines": 2 }
+}

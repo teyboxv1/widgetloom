@@ -1,0 +1,14 @@
+{
+  "description": "6E: Fill is const-safe in a const SizedBox",
+  "target": {
+    "find": "SizedBox("
+  },
+  "operation": {
+    "type": "setDimension",
+    "dimension": "width",
+    "value": "infinity"
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

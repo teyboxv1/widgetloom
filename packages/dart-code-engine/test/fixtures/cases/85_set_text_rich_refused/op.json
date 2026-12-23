@@ -1,0 +1,11 @@
+{
+  "description": "6B: Text.rich is not a plain string",
+  "target": {
+    "find": "Text.rich("
+  },
+  "operation": {
+    "type": "setText",
+    "value": "Hi"
+  },
+  "expectError": "unsupportedOperation"
+}

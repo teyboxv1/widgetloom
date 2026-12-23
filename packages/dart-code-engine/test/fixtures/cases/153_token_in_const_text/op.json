@@ -1,0 +1,14 @@
+{
+  "description": "S3: a token goes into a new TextStyle without const on the token",
+  "target": {
+    "find": "const Text("
+  },
+  "operation": {
+    "type": "setColor",
+    "property": "color",
+    "token": "brandRed"
+  },
+  "expect": {
+    "changedLines": 3
+  }
+}

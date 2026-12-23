@@ -1,0 +1,16 @@
+{
+  "name": "widgetloom",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE.md",
+  "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "build": "pnpm -r build",
+    "build:companion": "node -e \"fs.mkdirSync('apps/vscode-extension/bin',{recursive:true})\" && dart compile exe packages/dart-runtime/bin/fc_companion.dart -o apps/vscode-extension/bin/fc_companion.exe",
+    "test:smoke": "pnpm --filter @widgetloom/visual-editor build && pnpm --filter widgetloom test",
+    "licences": "node scripts/third-party-notices.mjs",
+    "package": "pnpm build:companion && pnpm licences && pnpm --filter @widgetloom/visual-editor build && pnpm --filter widgetloom package"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}

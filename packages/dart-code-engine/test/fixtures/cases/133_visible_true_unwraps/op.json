@@ -1,0 +1,13 @@
+{
+  "description": "S2: showing the Visibility itself removes a wrapper that only hides",
+  "target": {
+    "find": "Visibility("
+  },
+  "operation": {
+    "type": "setVisible",
+    "visible": true
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

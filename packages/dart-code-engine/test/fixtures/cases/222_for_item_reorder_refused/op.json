@@ -1,0 +1,24 @@
+{
+  "description": "An item of a `for` cannot be reordered by itself",
+  "target": {
+    "find": "ListView("
+  },
+  "operation": {
+    "type": "reorderChild",
+    "childFind": "DrinkCard(\n              drink: d",
+    "targetIndex": 0,
+    "placement": {
+      "side": "before",
+      "child": 0,
+      "childrenFind": [
+        "Padding(\n            padding: EdgeInsets.fromLTRB(20, 16",
+        "Container(\n            width: double.infinity",
+        "Padding(\n            padding: EdgeInsets.fromLTRB(20, 12",
+        "DrinkCard(\n              drink: d",
+        "DrinkCard(\n              drink: d",
+        "DrinkCard(\n              drink: d"
+      ]
+    }
+  },
+  "expectError": "unsupportedOperation"
+}

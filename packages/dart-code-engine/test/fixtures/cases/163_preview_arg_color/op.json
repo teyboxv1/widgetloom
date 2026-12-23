@@ -1,0 +1,17 @@
+{
+  "description": "S5: a preview's Color argument",
+  "target": {
+    "find": "Tag(label: 'Hot'"
+  },
+  "operation": {
+    "type": "setPreviewArgument",
+    "name": "color",
+    "value": {
+      "kind": "color",
+      "value": "#C67C4E"
+    }
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

@@ -1,0 +1,8 @@
+packages:
+  - apps/*
+  - packages/protocol
+allowBuilds:
+  esbuild: true
+  # Only needed to publish/sign on the Marketplace, not to build a dev VSIX.
+  '@vscode/vsce-sign': false
+  keytar: false

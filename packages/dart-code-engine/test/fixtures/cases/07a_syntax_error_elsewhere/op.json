@@ -1,0 +1,6 @@
+{
+  "description": "SPRINT_0 fixture 7 (defined behavior): a syntax error elsewhere does not block a local edit; the error count must not grow",
+  "target": { "find": "Padding(" },
+  "operation": { "type": "setPadding", "value": 20 },
+  "expect": { "changedLines": 2 }
+}

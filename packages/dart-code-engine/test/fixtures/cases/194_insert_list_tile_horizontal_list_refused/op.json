@@ -1,0 +1,12 @@
+{
+  "description": "Refuse a ListTile in a horizontal ListView (unbounded width)",
+  "target": {
+    "find": "ListView("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "ListTile",
+    "index": 1
+  },
+  "expectError": "unsupportedOperation"
+}

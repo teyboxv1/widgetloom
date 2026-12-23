@@ -1,0 +1,6 @@
+{
+  "description": "A theme-derived color is not silently overwritten",
+  "target": { "find": "Container(" },
+  "operation": { "type": "setColor", "property": "color", "value": "#FF0000" },
+  "expectError": "themeDerivedValue"
+}

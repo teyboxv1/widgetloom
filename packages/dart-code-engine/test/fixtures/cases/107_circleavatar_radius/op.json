@@ -1,0 +1,13 @@
+{
+  "description": "6E: CircleAvatar radius is a plain number",
+  "target": {
+    "find": "CircleAvatar("
+  },
+  "operation": {
+    "type": "setRadius",
+    "value": 40
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

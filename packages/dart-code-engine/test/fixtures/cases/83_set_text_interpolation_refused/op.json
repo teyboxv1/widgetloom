@@ -1,0 +1,11 @@
+{
+  "description": "6B: text that mixes in values is refused",
+  "target": {
+    "find": "Text("
+  },
+  "operation": {
+    "type": "setText",
+    "value": "Hi"
+  },
+  "expectError": "nonLiteralValue"
+}

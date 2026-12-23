@@ -1,0 +1,15 @@
+{
+  "description": "Insert tabs with their own DefaultTabController and a fixed-height TabBarView",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "TabBar",
+    "index": 1
+  },
+  "expect": {
+    "changedLines": 23,
+    "selectAfterFind": "const DefaultTabController("
+  }
+}

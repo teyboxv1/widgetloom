@@ -1,0 +1,15 @@
+{
+  "description": "A widget that uses the build method's context may move anywhere inside that build method",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "moveWidget",
+    "childFind": "Text('a'",
+    "targetIndex": 2
+  },
+  "expect": {
+    "changedLines": 3,
+    "selectAfterFind": "Text('a'"
+  }
+}

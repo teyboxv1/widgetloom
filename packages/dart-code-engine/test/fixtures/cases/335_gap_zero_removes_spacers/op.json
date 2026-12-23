@@ -1,0 +1,13 @@
+{
+  "description": "UX-021: gap 0 means the widgets touch",
+  "target": {
+    "find": "Column("
+  },
+  "operation": {
+    "type": "setSpacing",
+    "value": 0
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

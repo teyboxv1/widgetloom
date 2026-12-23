@@ -1,0 +1,12 @@
+{
+  "description": "An Expanded with a flex is not removed",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setDimension",
+    "dimension": "width",
+    "value": 200
+  },
+  "expectError": "unsupportedOperation"
+}

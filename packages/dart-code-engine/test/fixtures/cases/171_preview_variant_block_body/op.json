@@ -1,0 +1,13 @@
+{
+  "description": "S5: a block-bodied preview function",
+  "target": {
+    "find": "Tag(label: 'New'"
+  },
+  "operation": {
+    "type": "addPreviewVariant",
+    "name": "Copy"
+  },
+  "expect": {
+    "changedLines": 5
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "description": "A TextField in a Row is wrapped in Expanded (a Row gives unbounded width)",
+  "target": {
+    "find": "Row("
+  },
+  "operation": {
+    "type": "insertWidget",
+    "template": "TextField",
+    "index": 1
+  },
+  "expect": {
+    "changedLines": 3,
+    "selectAfterFind": "const Expanded("
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "description": "6C: an Icon size literal keeps its double form",
+  "target": {
+    "find": "Icon("
+  },
+  "operation": {
+    "type": "setDimension",
+    "dimension": "height",
+    "value": 28
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}

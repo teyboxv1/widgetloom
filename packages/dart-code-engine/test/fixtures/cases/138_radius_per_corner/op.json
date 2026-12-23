@@ -1,0 +1,18 @@
+{
+  "description": "S2: different corners write BorderRadius.only, zero corners left out",
+  "target": {
+    "find": "Container("
+  },
+  "operation": {
+    "type": "setRadius",
+    "value": {
+      "topLeft": 16,
+      "topRight": 16,
+      "bottomRight": 0,
+      "bottomLeft": 0
+    }
+  },
+  "expect": {
+    "changedLines": 2
+  }
+}
