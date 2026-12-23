@@ -31,7 +31,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: dart pub get
       - run: pnpm typecheck
-      - run: npx vitest run
+      - run: pnpm test
         working-directory: apps/visual-editor
       - run: dart analyze packages/dart-code-engine/lib packages/dart-code-engine/test packages/dart-runtime/lib packages/dart-runtime/test
       - run: dart test
