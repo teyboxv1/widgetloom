@@ -1,14 +1,47 @@
 # Widgetloom
 
-A visual editor for **existing** Flutter apps that runs inside Cursor and VS Code. You edit the UI in a Figma-like canvas, and Widgetloom writes small, targeted changes into your real Dart source.
+**Click it. Change it. It's in your code.**
 
-> **Status:** beta, Windows only. Formerly called FlutterCanvas.
->
-> **Licence:** source-available under [PolyForm Shield 1.0.0](LICENSE.md). You can use, read and change it, but you can't use it to offer a competing product. Credits for the software it includes are in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+A visual editor for the Flutter app you already have, inside VS Code and Cursor. Click a widget in your running app, change it, and Widgetloom writes a small, clean edit to your Dart code.
 
-## The one-sentence thesis
+**[Install for VS Code](https://marketplace.visualstudio.com/items?itemName=widgetloom.widgetloom)** · **[Get it for Cursor](https://open-vsx.org/extension/widgetloom/widgetloom)** · [Report a problem](https://github.com/teyboxv1/widgetloom/issues)
 
-Click a widget in the running app → Widgetloom finds the Dart constructor that built it → applies a small AST-based edit → hot reload shows the result. Nothing else in the file changes.
+In Cursor, you can also open Extensions and search for **Widgetloom**.
+
+> Beta, Windows only for now. Free to use, with the source public under [PolyForm Shield](LICENSE.md).
+
+## Why Widgetloom
+
+- **Works on the app you already have.** Nothing to import, export or rebuild.
+- **Writes real Dart.** It changes only the lines it needs, and leaves the rest of your file alone.
+- **Shows your real app.** The canvas is your running app, not an imitation.
+- **Stays on your computer.** No account, no telemetry, no server.
+
+## What you can do
+
+- **Edit** size, spacing, colors, text, corners, shadows and layout.
+- **Type over text** right on the canvas.
+- **Insert, move, wrap and delete** widgets, including several at once.
+- **Check the code first**, if you like, before each change is written.
+- **Undo** any change, one step at a time.
+
+## Get started
+
+You need 64-bit Windows and Flutter 3.44 or newer.
+
+1. Open your Flutter project in VS Code or Cursor.
+2. Press **Ctrl+Shift+P** and run **Widgetloom: Start Flutter App**.
+3. Pick **Chrome**, then click any widget.
+
+Already running your app? Use **Widgetloom: Connect to Running App**.
+
+If it saves you time, a star helps other Flutter developers find it.
+
+---
+
+# For developers
+
+Click a widget in the running app → Widgetloom finds the Dart constructor that built it → applies a small AST-based edit → hot reload shows the result.
 
 ## Core principles
 
@@ -41,7 +74,7 @@ Click a widget in the running app → Widgetloom finds the Dart constructor that
 ## Target environment (first release)
 
 - **OS:** Windows (cross-platform later)
-- **Device:** Android emulator + physical Android devices
+- **Device:** Chrome, Android emulators and Android devices
 - **IDE:** VS Code and Cursor (VSIX, Marketplace, Open VSX)
 - **Infra:** Runs fully on your machine. No backend, accounts, database or AI.
 
@@ -60,5 +93,9 @@ This writes `apps/vscode-extension/widgetloom-win32-x64.vsix`. The same file ins
 Before running the engine's tests for the first time, run `flutter pub get` in `packages/dart-code-engine/test/fixtures`.
 
 ---
+
+## Licence
+
+Source-available under [PolyForm Shield 1.0.0](LICENSE.md). You can use, read and change it, but you can't use it to offer a competing product. Credits for the software it includes are in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
 
 Widgetloom is an independent project. It isn't made or endorsed by Google. Flutter and the related logo are trademarks of Google LLC.
