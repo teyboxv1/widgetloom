@@ -2,6 +2,7 @@ import type { WidgetRecord } from "@widgetloom/protocol";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useContextMenu } from "../context-menu/ContextMenu";
+import { useDrafts, widgetOwner } from "../inspector/drafts";
 import { useHover } from "../state/hover";
 import { useEditor } from "../store";
 import { send } from "../vscode";
@@ -173,6 +174,23 @@ describe("Overlay gestures", () => {
     render(<Overlay scale={1} />);
     fireEvent.pointerMove(screen.getByTestId("canvas-overlay"), { clientX: 50, clientY: 250 });
     expect(useHover.getState()).toMatchObject({ id: "col", source: "canvas" });
+  });
+
+  it("does not shade the padding while a colour or opacity is tried out", () => {
+    render(<Overlay scale={1} />);
+    const bands = () => screen.getByTestId("canvas-overlay").querySelectorAll("[data-padding-edge]").length;
+    const { key, title } = widgetOwner(useEditor.getState().records.pad);
+    const draft = (type: string) =>
+      act(() => useDrafts.setState({ owners: { [key]: { key, title, fields: {}, items: { x: { id: "x", label: "", operation: { type, widgetId: "pad" } } } } } } as never));
+    expect(bands()).toBe(4);
+    draft("setOpacity");
+    expect(bands()).toBe(0);
+    draft("setColor");
+    expect(bands()).toBe(0);
+    draft("setSpacing");
+    expect(bands()).toBe(4);
+    act(() => useDrafts.setState({ owners: {} }));
+    expect(bands()).toBe(4);
   });
 
   it("hides padding handles until inspection resolves", () => {

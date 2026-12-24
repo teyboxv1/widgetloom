@@ -7,6 +7,7 @@ import type {
   ConnectionMode,
   InspectRequest,
   InspectResult,
+  LiveValue,
   PreviewInfo,
   ProjectSymbolsResult,
   ProjectComponent,
@@ -18,7 +19,7 @@ import type {
 } from "./model";
 
 /** Must match `companionProtocolVersion` in packages/dart-runtime/lib/src/companion.dart. */
-export const companionProtocolVersion = 15;
+export const companionProtocolVersion = 16;
 
 export interface DeviceInfo {
   id: string;
@@ -76,6 +77,8 @@ export interface CompanionMethods {
   "devices.list": [Record<string, never>, DeviceInfo[]];
   "session.start": [{ projectDir: string; deviceId: string; target?: string }, SessionStatus];
   "session.attach": [{ wsUri: string }, SessionStatus];
+  /** Shows exactly these in the app without changing its code. `shown`: how many it could. */
+  "inspector.live": [{ values: LiveValue[] }, { shown: number; elapsedMs: number }];
   "session.stop": [Record<string, never>, null];
   "session.status": [Record<string, never>, SessionStatus];
   "session.hotReload": [Record<string, never>, { message: string; ms: number }];
@@ -130,6 +133,9 @@ export interface CompanionNotifications {
   "inspector.deviceSelection": { file?: string; line?: number; column?: number };
   /** The app drew new frames (throttled: after 250 ms of quiet, or at most once a second while animating). */
   "app.frame": Record<string, never>;
+  /** Chrome's picture of the app while live values change, then the end of them. */
+  "app.picture": { jpegBase64: string; logicalWidth: number; logicalHeight: number };
+  "app.pictureEnd": Record<string, never>;
   /** Flutter reported an exception. Errors from before the connection are replayed once. */
   "app.error": AppErrorInfo;
 }

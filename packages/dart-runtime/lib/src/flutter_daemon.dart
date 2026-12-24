@@ -25,6 +25,16 @@ class FlutterRunSession {
   late final Uri wsUri;
   late final String deviceId;
 
+  /// Where Chrome's own debugging protocol listens (on this computer only).
+  late final int? chromePort;
+
+  static Future<int> _freePort() async {
+    final socket = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+    final port = socket.port;
+    await socket.close();
+    return port;
+  }
+
   /// Raw daemon events (`app.log`, `app.progress`, ...).
   Stream<Map<String, Object?>> get events => _events.stream;
 
@@ -33,6 +43,8 @@ class FlutterRunSession {
   /// Starts the app and completes once `app.started` has been received (the
   /// VM Service URI arrives earlier, in `app.debugPort`). [onEvent] gets every
   /// event of [events] from the first one on, so also those of the start.
+  /// When [cancel] completes first, or the start fails, everything it started
+  /// is ended; a cancelled one throws [StartCancelled].
   static Future<FlutterRunSession> start({
     required String projectDir,
     required String deviceId,
@@ -42,7 +54,9 @@ class FlutterRunSession {
     Duration timeout = const Duration(minutes: 6),
     void Function(String line)? log,
     void Function(Map<String, Object?> event)? onEvent,
+    Future<void>? cancel,
   }) async {
+    final debugPort = deviceId == 'chrome' ? await _freePort() : null;
     final process = await Process.start(
       flutterExecutable ?? (Platform.isWindows ? 'flutter.bat' : 'flutter'),
       [
@@ -50,6 +64,7 @@ class FlutterRunSession {
         // Chrome stops painting a window that is fully covered (by VS Code,
         // say), and the first frame then never rasterizes.
         if (deviceId == 'chrome') ...chromeKeepRenderingFlags,
+        if (debugPort != null) '--web-browser-debug-port=$debugPort',
       ],
       workingDirectory: projectDir,
       environment: environment,
@@ -57,21 +72,31 @@ class FlutterRunSession {
     );
     final session = FlutterRunSession._(process, log ?? (_) {});
     session.deviceId = deviceId;
+    session.chromePort = debugPort;
     if (onEvent != null) session.events.listen(onEvent);
     session._listen();
 
-    final debugPort = session.events
+    final appPort = session.events
         .firstWhere((e) => e['event'] == 'app.debugPort');
     final started = session.events.firstWhere((e) => e['event'] == 'app.started');
     final exited = process.exitCode.then<Map<String, Object?>>(
         (code) => throw StateError('flutter run exited early with code $code'));
 
-    final port = await Future.any([debugPort, exited]).timeout(timeout);
-    final params = (port['params'] as Map).cast<String, Object?>();
-    session.appId = params['appId'] as String;
-    session.wsUri = Uri.parse(params['wsUri'] as String);
-    await Future.any([started, exited]).timeout(timeout);
-    return session;
+    final ended = [
+      exited,
+      if (cancel != null) cancel.then<Map<String, Object?>>((_) => throw const StartCancelled()),
+    ];
+    try {
+      final port = await Future.any([appPort, ...ended]).timeout(timeout);
+      final params = (port['params'] as Map).cast<String, Object?>();
+      session.appId = params['appId'] as String;
+      session.wsUri = Uri.parse(params['wsUri'] as String);
+      await Future.any([started, ...ended]).timeout(timeout);
+      return session;
+    } catch (_) {
+      await session._killTree();
+      rethrow;
+    }
   }
 
   void _listen() {
@@ -135,16 +160,40 @@ class FlutterRunSession {
         'reason': reason,
       });
 
-  Future<void> stop() async {
+  Future<void>? _stopping;
+
+  /// Stops the app and ends the tools. Every caller waits for the same stop.
+  Future<void> stop() => _stopping ??= _stop();
+
+  Future<void> _stop() async {
     try {
-      await request('app.stop', {'appId': appId})
+      // Tools that have already ended never answer.
+      await Future.any<Object?>([request('app.stop', {'appId': appId}), exitCode])
           .timeout(const Duration(seconds: 20));
     } catch (_) {
       // Fall through to kill.
     }
-    _process.kill();
-    await _process.exitCode.timeout(const Duration(seconds: 20),
-        onTimeout: () => -1);
+    // The tools end by themselves once the app has stopped.
+    final ended = await _process.exitCode.then((_) => true).timeout(const Duration(seconds: 3), onTimeout: () => false);
+    if (!ended) await _killTree();
     await _events.close();
   }
+
+  /// Ends `flutter run` with everything it started. On Windows the process
+  /// here is only the shell around it, and killing that leaves the rest.
+  Future<void> _killTree() async {
+    if (Platform.isWindows) {
+      await Process.run('taskkill', ['/PID', '${_process.pid}', '/T', '/F']);
+    } else {
+      _process.kill();
+    }
+    await _process.exitCode.timeout(const Duration(seconds: 10), onTimeout: () => -1);
+  }
+}
+
+/// The start was stopped on purpose.
+class StartCancelled implements Exception {
+  const StartCancelled();
+  @override
+  String toString() => 'the start was stopped';
 }

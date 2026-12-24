@@ -302,6 +302,18 @@ describe("the source changes under a draft", () => {
     fireEvent.click(button("Keep mine: gap 12"));
     expect(button("Apply gap 12").disabled).toBe(false);
   });
+
+  it("a doubt about changes that are long applied does not stop new ones", () => {
+    open();
+    type(gap(), "12");
+    fireEvent.click(button("Apply gap 12"));
+    receive(applied(), info(column(), columnProps(12), "s2"));
+    // The file is changed elsewhere, from a state the panel never read.
+    receive(moved("s8", "s9"), info(column(), columnProps(12), "s9"));
+    type(gap(), "20");
+    expect(footer().queryByText(/in a way Widgetloom didn't see/)).toBeNull();
+    expect(button("Apply gap 20").disabled).toBe(false);
+  });
 });
 
 describe("the panel stays where it was", () => {

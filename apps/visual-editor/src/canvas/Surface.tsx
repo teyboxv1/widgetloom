@@ -39,10 +39,9 @@ export function Surface({
       ) : (
         frame && (
           <img
-            key={frame.frameId}
             alt="Running app"
             draggable={false}
-            src={`data:image/png;base64,${frame.pngBase64}`}
+            src={`data:image/${frame.jpeg ? "jpeg" : "png"};base64,${frame.pngBase64}`}
             className="absolute inset-0 h-full w-full rounded-[inherit]"
           />
         )

@@ -9,6 +9,7 @@ import { refuseNotShowing } from "../state/painted";
 import { DRAG_START_PX, dragVisuals, isDragging, moveDrag, releaseDrag, reorderAxis, type Drag, type DropTarget, type Offsets } from "../interactions/machine";
 import { contentRects, paddingRoom, placeLabel, tooSmall, type LabelFrame } from "../canvas/placement";
 import { pointerToApp } from "../canvas/transform";
+import { useDrafts, widgetOwner } from "../inspector/drafts";
 import { canvasMove, canvasPadding, canvasPositionedResize, canvasRadius, canvasResize } from "../inspector/eligibility";
 import { parseNumber, propValue } from "../liveValues";
 import { edgeLabel, logicalEdge, physicalEdges, type RuntimeDirection } from "../interactions/padding";
@@ -89,6 +90,12 @@ export function Overlay({ scale, frame }: { scale: number; frame?: LabelFrame })
   const several = useEditor((s) => s.several);
   // Handles, dragging and the rest are about one widget: with several there is none.
   const selection = useEditor((s) => (s.several ? undefined : s.selection));
+  /** Its colour or opacity is being tried out: shading its padding would show another colour. */
+  const looksDrafted = useDrafts((s) => {
+    const record = selection && records[selection.runtimeId];
+    const items = record ? Object.values(s.owners[widgetOwner(record).key]?.items ?? {}) : [];
+    return items.some((i) => i.operation?.type === "setColor" || i.operation?.type === "setOpacity");
+  });
   const source = useEditor((s) => s.sourceInfo);
   const sourcePhase = useEditor((s) => s.sourcePhase);
   const busy = useEditor((s) => s.busy);
@@ -526,7 +533,7 @@ export function Overlay({ scale, frame }: { scale: number; frame?: LabelFrame })
         return (
         <HandlesLayer
           box={box}
-          bands={physical}
+          bands={!gesture && looksDrafted ? undefined : physical}
           padding={gesture ? undefined : physical}
           paddingFits={physical && paddingRoom(box, physical, scale)}
           labels={physical ? { left: sideLabel("left"), right: sideLabel("right"), top: sideLabel("top"), bottom: sideLabel("bottom") } : undefined}

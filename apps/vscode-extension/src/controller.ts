@@ -46,6 +46,7 @@ import {
   type HostCommand,
   type HostToWebview,
   type ImplementedOperation,
+  type LiveValue,
   type PlacedOperation,
   type ProjectComponent,
   type SourceEdit,
@@ -74,7 +75,7 @@ import { staleText } from "./picture";
 import { HistoryAsks, plural, type PendingWrite } from "./historySteps";
 import { Previewer, PreviewerError } from "./previewer";
 import { findFlutterSdk, type FlutterSdk } from "./sdk";
-import { LAST_START_STEP, startStep } from "./startProgress";
+import { LAST_START_STEP, NO_PICTURE_STEP, startStep, SLOW_ANSWER_STEP } from "./startProgress";
 import { applyEditsToText, applyFileEdits, applySourceEdits, invertEdits, StaleDocumentError, type FileWrite } from "./workspaceEdit";
 
 export interface ComputedEdit {
@@ -165,6 +166,10 @@ const PICTURE_TIMEOUT_MS = 3000;
 const HIDDEN_PICTURE_TIMEOUT_MS = 1000;
 const RECTS_TIMEOUT_MS = 8000;
 const TREE_TIMEOUT_MS = 20_000;
+/** The first look at an app: longer than the companion's own limit (30 s), so a new try never queues behind the last. */
+const FIRST_TREE_TIMEOUT_MS = 35_000;
+const FIRST_TREE_TRIES = 5;
+const FIRST_TREE_PAUSE_MS = 1000;
 /** A tap has to have led to a new picture by then, or the canvas says it is old. */
 const TAP_PICTURE_MS = 1700;
 const STALE_RETRY_MS = 2000;
@@ -401,6 +406,11 @@ export class Controller implements vscode.Disposable {
   private writingEdit: PendingWrite | undefined;
   /** When the app last finished a compile we know of (launch, attach, or any reload). */
   private lastReloadAt = 0;
+  private treeTimeout = TREE_TIMEOUT_MS;
+  /** Dart files saved since the running app last loaded its code. */
+  private readonly savedFiles = new Set<string>();
+  /** When each file a reload was made for had last been written. */
+  private readonly reloadedAs = new Map<string, number>();
   private readonly dartCode = new DartCodeSessions();
   /** Runtime ids that had a screen rect in the last layout, and whether each was painted. One disappearing, or a screen being shown or covered, means the tree changed. */
   private laidOut = new Map<string, boolean>();
@@ -429,6 +439,7 @@ export class Controller implements vscode.Disposable {
     lastLayoutMs: 0,
     frameEvents: 0,
     frameScreenshots: 0,
+    livePictures: 0,
     cellScreenshots: 0,
     previewReloadMs: 0,
   };
@@ -448,6 +459,8 @@ export class Controller implements vscode.Disposable {
   /** Where the selected widget's text is declared, from the last `sourceInfo`. */
   private textOrigin?: ValueOrigin & { runtimeId: string };
   private startedAt = 0;
+  /** Stop App was used during the start. */
+  private startStopped = false;
   private inspectTimer: NodeJS.Timeout | undefined;
   private readonly documentChanges: vscode.Disposable;
   private readonly configChanges: vscode.Disposable;
@@ -516,7 +529,10 @@ export class Controller implements vscode.Disposable {
     const onLibChange = (uri: vscode.Uri) => {
       if (!this.symbols || isWithin(this.symbols.packageRoot, uri.fsPath)) this.scheduleSymbols();
     };
-    this.libWatcher.onDidChange(onLibChange);
+    this.libWatcher.onDidChange((uri) => {
+      if (this.connection.mode === "launched" && !this.isReloaded(uri.fsPath)) this.savedFiles.add(uri.fsPath);
+      onLibChange(uri);
+    });
     this.libWatcher.onDidCreate(onLibChange);
     this.libWatcher.onDidDelete(onLibChange);
     this.documentChanges = vscode.workspace.onDidChangeTextDocument((e) => {
@@ -632,6 +648,14 @@ export class Controller implements vscode.Disposable {
           case "app.frame":
             if (this.canvasMode === "app") this.onAppFrame();
             return;
+          case "app.picture":
+            this.onLivePicture(n.params);
+            return;
+          case "app.pictureEnd":
+            this.livePictures = false;
+            // One sharp picture, and the outlines that belong to it.
+            if (this.canvasMode === "app") void this.repaint();
+            return;
           case "inspector.deviceSelection":
             void this.onDeviceSelection(n.params).catch((e) => this.log.appendLine(`[device] ${errorMessage(e)}`));
             return;
@@ -679,6 +703,7 @@ export class Controller implements vscode.Disposable {
     this.launchedProject = projectDir;
     this.openEditor({ autoAttach: false });
     this.startedAt = Date.now();
+    this.startStopped = false;
     this.setConnection({ mode: "none", busy: `Starting app on ${deviceName}…`, starting: { step: "Starting the Flutter tools…", elapsedMs: 0 } });
     try {
       const status = await vscode.window.withProgress(
@@ -689,10 +714,41 @@ export class Controller implements vscode.Disposable {
         () => companion.request("session.start", { projectDir, deviceId }),
       );
       this.setConnection({ mode: status.mode, deviceId: status.deviceId });
-      await this.refresh();
+      await this.firstRefresh();
     } catch (e) {
-      this.setConnection({ mode: "none" });
+      // An app that runs stays connected: Refresh tries again, and Stop App can end it.
+      if (!this.runtimeConnected) this.setConnection({ mode: "none" });
+      // Stopped on purpose: nothing went wrong.
+      if (this.startStopped) return;
       throw e;
+    }
+  }
+
+  /**
+   * The first look at an app that just started. On a busy computer the first
+   * answer can take very long, and the app is fine: it is asked again.
+   */
+  private async firstRefresh(): Promise<void> {
+    const connection = this.connection;
+    this.treeTimeout = FIRST_TREE_TIMEOUT_MS;
+    try {
+      for (let tries = 1; ; tries++) {
+        try {
+          await this.refresh();
+          break;
+        } catch (e) {
+          this.log.appendLine(`[start] first look ${tries} of ${FIRST_TREE_TRIES}: ${errorMessage(e)}`);
+          // Stopped or gone meanwhile.
+          if (!this.runtimeConnected || tries === FIRST_TREE_TRIES) throw e;
+          this.connection = { ...connection, busy: "Your app is starting…", starting: { step: SLOW_ANSWER_STEP, elapsedMs: Date.now() - this.startedAt } };
+          this.post({ kind: "connection", state: this.connection });
+          await new Promise((r) => setTimeout(r, FIRST_TREE_PAUSE_MS));
+          if (!this.runtimeConnected) throw e;
+        }
+      }
+    } finally {
+      this.treeTimeout = TREE_TIMEOUT_MS;
+      if (this.runtimeConnected && this.connection.starting) this.setConnection(connection);
     }
   }
 
@@ -700,7 +756,8 @@ export class Controller implements vscode.Disposable {
   private onStartEvent(event: string, message?: string): void {
     const now = this.connection.starting;
     const step = now && startStep(event, message);
-    if (!step || step === now.step || now.step === LAST_START_STEP) return;
+    if (!step || step === now.step || now.step === NO_PICTURE_STEP) return;
+    if (now.step === LAST_START_STEP && step !== NO_PICTURE_STEP) return;
     this.connection = { ...this.connection, starting: { step, elapsedMs: Date.now() - this.startedAt } };
     this.post({ kind: "connection", state: this.connection });
   }
@@ -734,13 +791,16 @@ export class Controller implements vscode.Disposable {
     if (!wsUri) throw new Error("Only localhost VM Service URIs are accepted.");
     const companion = await this.ensureCompanion();
     this.openEditor({ autoAttach: false });
+    this.startedAt = Date.now();
+    this.startStopped = false;
     this.setConnection({ mode: "none", busy: debugSession ? `Attaching to ${debugSession}…` : "Connecting…" });
     try {
       const status = await companion.request("session.attach", { wsUri });
       this.setConnection({ mode: status.mode, debugSession, deviceId });
-      await this.refresh();
+      await this.firstRefresh();
     } catch (e) {
-      this.setConnection({ mode: "none" });
+      if (!this.runtimeConnected) this.setConnection({ mode: "none" });
+      if (this.startStopped) return;
       throw e;
     }
   }
@@ -751,6 +811,7 @@ export class Controller implements vscode.Disposable {
 
   async stopApp(): Promise<void> {
     if (!this.companion) return;
+    this.startStopped = !!this.connection.starting;
     await this.companion.request("session.stop", {});
     this.setConnection({ mode: "none" });
     this.clearTree();
@@ -768,6 +829,7 @@ export class Controller implements vscode.Disposable {
       this.panel = new EditorPanel(this.context.extensionUri, (msg) => this.handleWebviewMessage(msg));
       this.panel.onDidDispose(() => {
         this.panel = undefined;
+        this.showLive([]);
         this.stopStream();
       });
       const latest = this.dartCode.all.at(-1);
@@ -967,6 +1029,7 @@ export class Controller implements vscode.Disposable {
     const epoch = this.pictureEpoch;
     const n = this.pictures;
     const show = (shot: { pngBase64: string; logicalWidth: number; logicalHeight: number; elapsedMs: number }) => {
+      if (this.livePictures) return;
       this.stats.lastFrameMs = shot.elapsedMs;
       this.pictures++;
       this.post({ kind: "frame", frame: { frameId: ++this.frameId, ...shot } });
@@ -990,6 +1053,55 @@ export class Controller implements vscode.Disposable {
       this.log.appendLine(`[frame] ${errorMessage(e)}`);
       if (epoch === this.pictureEpoch) this.markStale("failed", errorMessage(e));
     }
+  }
+
+  // ------------------------------------------------------------ live values
+
+  private liveNext: LiveValue[] | undefined;
+  private liveSending = false;
+  private liveShown = 0;
+  /** Chrome is sending its own pictures, during a live change. */
+  private livePictures = false;
+
+  /** Shows [values] in the app, only the latest when they come faster than it draws. */
+  private showLive(values: LiveValue[]): void {
+    this.liveNext = values;
+    if (!this.liveSending) void this.sendLive();
+  }
+
+  private async sendLive(): Promise<void> {
+    this.liveSending = true;
+    try {
+      while (this.liveNext) {
+        const values = this.liveNext;
+        this.liveNext = undefined;
+        const companion = this.companion;
+        // Nothing to show and nothing to put back.
+        if (!companion || this.connection.mode === "none" || (values.length === 0 && this.liveShown === 0)) continue;
+        // Before the answer: a late one may have been shown all the same, and then has to go back.
+        if (values.length > 0) this.liveShown = values.length;
+        try {
+          const r = await companion.request("inspector.live", { values });
+          this.liveShown = values.length;
+          if (r.shown < values.length) this.log.appendLine(`[live] ${r.shown} of ${values.length} values can be shown before they are written`);
+        } catch (e) {
+          // It is only a look ahead: the change itself is written as always.
+          this.log.appendLine(`[live] ${errorMessage(e)}`);
+        }
+      }
+    } finally {
+      this.liveSending = false;
+    }
+  }
+
+  private onLivePicture(p: { jpegBase64: string; logicalWidth: number; logicalHeight: number }): void {
+    // While a change is written the canvas keeps what it shows until the new code runs.
+    if (this.canvasMode !== "app" || this.applying || this.streamLive || this.rootIds.length === 0) return;
+    this.livePictures = true;
+    this.pictures++;
+    this.stats.livePictures++;
+    this.post({ kind: "frame", frame: { frameId: ++this.frameId, pngBase64: p.jpegBase64, jpeg: true, logicalWidth: p.logicalWidth, logicalHeight: p.logicalHeight } });
+    if (this.stale) this.clearStale();
   }
 
   // -------------------------------------------------------------- app errors
@@ -1023,7 +1135,7 @@ export class Controller implements vscode.Disposable {
   private async refreshOnce(): Promise<void> {
     const components = this.canvasMode === "components";
     this.treeOld = true;
-    const tree = await withTimeout(this.runtime!.request("inspector.tree", {}), TREE_TIMEOUT_MS, `The app did not answer within ${TREE_TIMEOUT_MS / 1000} s.`);
+    const tree = await withTimeout(this.runtime!.request("inspector.tree", {}), this.treeTimeout, `The app did not answer within ${this.treeTimeout / 1000} s.`);
     this.treeOld = false;
     if (components) tree.records = tree.records.map(asPreviewCellRecord);
     this.stats.refreshes++;
@@ -1116,6 +1228,8 @@ export class Controller implements vscode.Disposable {
   /** The app drew new frames (scrolling, animations, typing): update rects, and the screenshot unless video is live. */
   private onAppFrame(): void {
     this.stats.frameEvents++;
+    // Chrome sends its own pictures now, and one repaint follows them.
+    if (this.livePictures) return;
     if (this.connection.mode !== "none") void this.repaint();
   }
 
@@ -1267,10 +1381,17 @@ export class Controller implements vscode.Disposable {
 
   private setConnection(state: ConnectionState): void {
     if (state.mode === "none") {
+      this.livePictures = false;
+      this.liveShown = 0;
+    }
+    if (state.mode === "none") {
       this.appErrors.reset();
       if (this.canvasMode === "app") this.resetPicture();
     }
-    if (state.mode !== "none" && this.connection.mode === "none") this.lastReloadAt = Date.now();
+    if (state.mode !== "none" && this.connection.mode === "none") {
+      this.lastReloadAt = Date.now();
+      this.savedFiles.clear();
+    }
     this.connection = state;
     this.post({ kind: "connection", state });
     if (state.mode === "none") this.stopStream();
@@ -1397,6 +1518,9 @@ export class Controller implements vscode.Disposable {
         return;
       case "setLive":
         return this.setLive(msg.enabled);
+      case "liveValues":
+        this.showLive(msg.values);
+        return;
       case "setPreviewBeforeApply":
         // The change event posts the new value back.
         await vscode.workspace.getConfiguration("widgetloom").update("previewBeforeApply", msg.enabled, vscode.ConfigurationTarget.Global);
@@ -1436,6 +1560,8 @@ export class Controller implements vscode.Disposable {
       case "stopApp":
         return this.stopApp();
       case "refresh":
+        // Code saved in the editor: nobody else reloads an app that was started here.
+        if (this.connection.mode === "launched" && this.canvasMode === "app" && this.savedFiles.size > 0) return this.exclusive(() => this.retryReload());
         return this.refresh();
       case "toggleDeviceSelect":
         await this.toggleDeviceSelect();
@@ -2506,9 +2632,20 @@ export class Controller implements vscode.Disposable {
 
   private ensureReloadSeesFile(file: string): void {
     const next = Math.floor(this.lastReloadAt / 1000) * 1000 + 1000;
-    if (fs.statSync(file).mtimeMs >= next) return;
-    const now = new Date(Math.max(Date.now(), next + 10));
-    fs.utimesSync(file, now, now);
+    if (fs.statSync(file).mtimeMs < next) {
+      const now = new Date(Math.max(Date.now(), next + 10));
+      fs.utimesSync(file, now, now);
+    }
+    this.reloadedAs.set(fileKey(file), fs.statSync(file).mtimeMs);
+  }
+
+  /** Whether [file] is as a reload from here last took it: a change made here, not one saved in the editor. */
+  private isReloaded(file: string): boolean {
+    try {
+      return this.reloadedAs.get(fileKey(file)) === fs.statSync(file).mtimeMs;
+    } catch {
+      return true; // Gone again.
+    }
   }
 
   private async reloadAfterEdit(
@@ -2563,6 +2700,8 @@ export class Controller implements vscode.Disposable {
 
   /** Hot reloads after a write to [files]; failures are returned, not thrown, because the write stands. */
   private async hotReload(files: readonly string[], reason: string): Promise<{ ms?: number; error?: string }> {
+    // Saved while it reloads: may have come too late for it.
+    const saved = [...this.savedFiles];
     try {
       for (const file of files) this.ensureReloadSeesFile(file);
       const reload = await withTimeout(
@@ -2572,6 +2711,7 @@ export class Controller implements vscode.Disposable {
       );
       this.lastReloadAt = Date.now();
       this.unreloadedFiles = [];
+      for (const file of saved) this.savedFiles.delete(file);
       this.stats.lastReloadMessage = reload.message;
       this.log.appendLine(`[reload] ${reason}: ${reload.message} (${reload.ms} ms)`);
       return { ms: reload.ms };
@@ -2591,7 +2731,7 @@ export class Controller implements vscode.Disposable {
     this.post({ kind: "transaction", phase: "reloading", label: "Hot reload" });
     this.appErrors.begin();
     try {
-      const { ms, error } = await this.hotReload(this.unreloadedFiles, "retry");
+      const { ms, error } = await this.hotReload([...new Set([...this.unreloadedFiles, ...this.savedFiles])].filter((f) => fs.existsSync(f)), "retry");
       await this.refreshAfterChange();
       const appError = this.appErrorAfter(this.appErrors, error);
       this.post({ kind: "reloaded", action: "reload", ms, error, ...(appError ? { appError } : {}) });
@@ -2615,6 +2755,7 @@ export class Controller implements vscode.Disposable {
     try {
       let ms: number | undefined;
       let error: string | undefined;
+      const saved = [...this.savedFiles];
       try {
         const r = await withTimeout(
           this.companion.request("session.hotRestart", {}),
@@ -2624,6 +2765,7 @@ export class Controller implements vscode.Disposable {
         ms = r.ms;
         this.lastReloadAt = Date.now();
         this.unreloadedFiles = [];
+        for (const file of saved) this.savedFiles.delete(file);
         this.log.appendLine(`[restart] ${r.message} (${r.ms} ms)`);
       } catch (e) {
         error = errorMessage(e);

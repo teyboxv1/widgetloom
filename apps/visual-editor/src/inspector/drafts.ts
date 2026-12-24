@@ -55,6 +55,7 @@ export const useDrafts = create<DraftState>(() => ({ owners: {} }));
 
 const json = (v: unknown) => JSON.stringify(v) ?? "";
 export const sameValue = (a: unknown, b: unknown) => json(a) === json(b);
+const isEmpty = (o: Owner) => Object.keys(o.fields).length === 0 && Object.keys(o.items).length === 0;
 const belongs = (field: string, id: string) => field === id || field.startsWith(`${id}.`);
 export const fieldsOf = (owner: Owner | undefined, id: string) => Object.entries(owner?.fields ?? {}).filter(([f]) => belongs(f, id));
 const isConflict = (f: Field) => f.base !== null && f.live !== undefined && f.base !== f.live;
@@ -82,7 +83,9 @@ const without = <T,>(all: Record<string, T>, drop: (key: string) => boolean) => 
 
 export function setField(info: OwnerInfo, sha: string | undefined, field: string, value: unknown, base: string): void {
   useDrafts.setState((s) => {
-    const owner = s.owners[info.key] ?? { ...info, sha, fields: {}, items: {} };
+    const kept = s.owners[info.key];
+    // Nothing left from earlier: what was true of the file then says nothing about this draft.
+    const owner = kept && !isEmpty(kept) ? kept : { ...info, sha, fields: {}, items: {} };
     const old = owner.fields[field];
     // Typing again doesn't answer a "changed in the source" question: the old base stays.
     const next: Field = old ? { ...old, value } : { value, base };
@@ -198,6 +201,8 @@ export function receiveDrafts(message: HostToWebview): void {
         const renamed = new Map<string, string>();
         const owners: Record<string, Owner> = {};
         for (const [key, owner] of Object.entries(s.owners)) {
+          // Applied or dropped before: it must not follow the code, or take the place of a real draft.
+          if (isEmpty(owner)) continue;
           const { anchor } = owner;
           if (!anchor || owner.lost || anchor.file !== message.file) {
             owners[key] = owner;

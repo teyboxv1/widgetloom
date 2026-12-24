@@ -6,6 +6,7 @@ import { ContextMenu, useContextMenu } from "./context-menu/ContextMenu";
 import { InsertPalette, openPalette } from "./insertion/InsertPalette";
 import { isTyping } from "./lib/utils";
 import { ShortcutsSheet, useShortcuts } from "./components/Shortcuts";
+import { followLiveValues } from "./state/liveValues";
 import { refuseNotShowing } from "./state/painted";
 import { editText, hasWords } from "./state/textEdit";
 import { useView } from "./state/view";
@@ -95,6 +96,7 @@ export function App() {
   useHistoryShortcuts();
   useSelectionKeys();
   usePaneJump();
+  useEffect(followLiveValues, []);
   return (
     <div className="flex h-full flex-col overflow-hidden">
       <Toolbar />

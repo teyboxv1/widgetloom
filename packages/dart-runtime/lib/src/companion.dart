@@ -4,11 +4,13 @@ import 'dart:io';
 
 import 'package:dart_code_engine/dart_code_engine.dart';
 
+import 'chrome_picture.dart';
 import 'flutter_daemon.dart';
 import 'inspector.dart';
+import 'live_values.dart';
 import 'records.dart';
 
-const companionProtocolVersion = 15;
+const companionProtocolVersion = 16;
 
 /// JSON-RPC error codes (spec range + one application range).
 abstract final class RpcError {
@@ -44,6 +46,14 @@ const appStoppedDuringRestart = 'the app stopped during the restart. On Android 
 const appNotAnsweringAfterRestart = 'restarted, but the app is not answering. It is probably not in front on the device '
     '(Android pauses background debug apps). Bring it to the front, then press Refresh.';
 
+/// A started app that draws nothing for this long is given up on.
+const firstPictureTimeout = Duration(minutes: 5);
+
+const noFirstPicture = 'the app showed no picture for 5 minutes. If its window was minimised, or another app was in front, '
+    'start it again and keep it visible.';
+
+const noAnswerDuringStart = 'the app stopped answering before it showed a picture. It was probably closed. Start it again.';
+
 class Companion {
   Companion({
     required Stream<List<int>> input,
@@ -61,6 +71,9 @@ class Companion {
   final _classes = ProjectClassIndex();
 
   FlutterRunSession? _session;
+
+  /// Completed to stop the start that is under way.
+  Completer<void>? _cancelStart;
   InspectorClient? _inspector;
   final _shutdown = Completer<void>();
   final _inflight = <Future<void>>{};
@@ -79,6 +92,8 @@ class Companion {
     });
     await _shutdown.future;
     await sub.cancel();
+    // A start can take minutes: don't wait for it.
+    _stopStart();
     while (_inflight.isNotEmpty) {
       await Future.wait(_inflight.toList());
     }
@@ -236,6 +251,8 @@ class Companion {
         return {'pixels': await _requireInspector().overflows(_ids(p['runtimeIds']))};
       case 'inspector.rects':
         return _rects(p['runtimeIds']);
+      case 'inspector.live':
+        return _showLive(p['values']);
       case 'inspector.setSelectMode':
         final enabled = p['enabled'];
         if (enabled is! bool) {
@@ -313,12 +330,15 @@ class Companion {
   Future<Map<String, Object?>> _startSession(
       String projectDir, String deviceId, String target) async {
     await _stopSession();
+    final cancel = _cancelStart = Completer<void>();
+    FlutterRunSession? session;
     try {
-      final session = await FlutterRunSession.start(
+      session = await FlutterRunSession.start(
         projectDir: projectDir,
         deviceId: deviceId,
         target: target,
         flutterExecutable: flutterExecutable,
+        cancel: cancel.future,
         log: (line) => stderr.writeln(line),
         onEvent: (e) {
           final event = e['event'];
@@ -333,23 +353,48 @@ class Companion {
           }
         },
       );
-      _session = session;
-      unawaited(session.exitCode.then((code) {
-        if (identical(_session, session)) {
+      final started = _session = session;
+      unawaited(started.exitCode.then((code) {
+        if (identical(_session, started)) {
           _session = null;
           _inspector?.dispose();
           _inspector = null;
           notify('session.exited', {'exitCode': code});
         }
       }));
-      _inspector = await InspectorClient.connect(session.wsUri);
-      await _inspector!.waitForFirstFrameRasterized();
-      await _onConnected(_inspector!);
-      return {..._status(), 'wsUri': session.wsUri.toString()};
+      Future<T> whileRunning<T>(Future<T> step) => Future.any([
+            step,
+            cancel.future.then((_) => throw const StartCancelled()),
+            started.exitCode.then((_) => throw StateError('the app was closed while it was starting')),
+          ]);
+      final inspector = await whileRunning(InspectorClient.connect(started.wsUri));
+      _inspector = inspector;
+      try {
+        await whileRunning(inspector.waitForFirstFrameRasterized(
+            timeout: firstPictureTimeout,
+            onSlow: () => notify('session.log', {'event': 'app.noPicture'})));
+      } on TimeoutException catch (e) {
+        throw StateError(e.duration == firstPictureTimeout ? noFirstPicture : noAnswerDuringStart);
+      }
+      await whileRunning(_onConnected(inspector));
+      return {..._status(), 'wsUri': started.wsUri.toString()};
     } catch (e) {
-      await _stopSession();
-      throw RpcException(RpcError.sessionFailed, 'could not start app: $e');
+      // A newer start may already be under way: only this one is stopped.
+      if (identical(_cancelStart, cancel)) {
+        await _stopSession();
+      } else {
+        await session?.stop();
+      }
+      throw RpcException(RpcError.sessionFailed, 'could not start app: ${e is StateError ? e.message : e}');
+    } finally {
+      if (identical(_cancelStart, cancel)) _cancelStart = null;
     }
+  }
+
+  void _stopStart() {
+    final cancel = _cancelStart;
+    _cancelStart = null;
+    if (cancel != null && !cancel.isCompleted) cancel.complete();
   }
 
   Future<Map<String, Object?>> _attach(String wsUri) async {
@@ -372,6 +417,10 @@ class Companion {
   }
 
   Future<void> _stopSession() async {
+    _stopStart();
+    _pictureTimer?.cancel();
+    unawaited(_picture?.close());
+    _picture = null;
     final inspector = _inspector;
     final session = _session;
     _inspector = null;
@@ -562,6 +611,45 @@ class Companion {
   Future<Map<String, Object?>> _screenshot(String? runtimeId, double ratio) =>
       _takeScreenshot(runtimeId, ratio).timeout(const Duration(seconds: 10),
           onTimeout: () => throw RpcException(RpcError.sessionFailed, 'the app sent no picture within 10 s'));
+
+  ChromePicture? _picture;
+  Timer? _pictureTimer;
+
+  /// How long after the last change Chrome's pictures still come. One sharp
+  /// screenshot takes their place then.
+  static const pictureTail = Duration(milliseconds: 400);
+
+  Future<Map<String, Object?>> _showLive(Object? raw) async {
+    if (raw is! List) throw RpcException(RpcError.invalidParams, 'inspector.live needs "values"');
+    final values = [
+      for (final v in raw)
+        if (v case {'runtimeId': final String id, 'kind': final String kind, 'value': final num value} when LiveValue.kinds.contains(kind) && value.isFinite)
+          LiveValue(id, kind, value)
+        else
+          throw RpcException(RpcError.invalidParams, 'not a live value: $v'),
+    ];
+    final inspector = _requireInspector();
+    final watch = Stopwatch()..start();
+    final port = _session?.chromePort;
+    if (port != null) {
+      final picture = _picture ??= ChromePicture(port, (jpeg, width, height) =>
+          notify('app.picture', {'jpegBase64': jpeg, 'logicalWidth': width, 'logicalHeight': height}));
+      _pictureTimer?.cancel();
+      await picture.start().timeout(const Duration(seconds: 2), onTimeout: () => false);
+    }
+    try {
+      final shown = await inspector.showLive(values);
+      return {'shown': shown, 'elapsedMs': watch.elapsedMilliseconds};
+    } finally {
+      _pictureTimer?.cancel();
+      if (_picture case final picture?) {
+        _pictureTimer = Timer(pictureTail, () {
+          picture.stop();
+          notify('app.pictureEnd', {});
+        });
+      }
+    }
+  }
 
   Future<Map<String, Object?>> _takeScreenshot(String? runtimeId, double ratio) async {
     final watch = Stopwatch()..start();

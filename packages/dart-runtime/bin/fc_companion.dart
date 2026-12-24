@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:dart_runtime/dart_runtime.dart';
+import 'package:dart_runtime/src/process_guard.dart';
 
 /// Widgetloom companion process (JSON-RPC 2.0, one message per line).
 ///
@@ -13,6 +14,7 @@ Future<void> main(List<String> args) async {
     return i >= 0 && i + 1 < args.length ? args[i + 1] : null;
   }
 
+  final guard = ProcessGuard.install();
   final companion = Companion(
     input: stdin,
     output: stdout,
@@ -21,5 +23,6 @@ Future<void> main(List<String> args) async {
   );
   await companion.serve();
   await stdout.flush();
+  guard?.release();
   exit(0);
 }

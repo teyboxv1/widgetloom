@@ -8,6 +8,8 @@ import 'package:vm_service/vm_service_io.dart';
 import 'app_errors.dart';
 import 'tab_route.dart';
 
+import 'live_values.dart';
+
 /// `creationLocation` as reported by the inspector (1-based line/column).
 class CreationLocation {
   CreationLocation(this.fileUri, this.line, this.column, this.name);
@@ -270,14 +272,30 @@ class InspectorClient {
   }
 
   /// The widget tree is "ready" before the first frame reaches the screen;
-  /// device screenshots must wait for rasterization.
+  /// device screenshots must wait for rasterization. A minimised window draws
+  /// none until it is restored: [onSlow] is called once when it takes longer
+  /// than [slowAfter]. (An app that starts minimised doesn't know it is.)
   Future<void> waitForFirstFrameRasterized(
-      {Duration timeout = const Duration(seconds: 30)}) async {
-    final deadline = DateTime.now().add(timeout);
+      {Duration timeout = const Duration(seconds: 30),
+      Duration slowAfter = const Duration(seconds: 5),
+      void Function()? onSlow}) async {
+    final started = DateTime.now();
+    final deadline = started.add(timeout);
+    var silent = 0;
     while (DateTime.now().isBefore(deadline)) {
-      final r = await call('ext.flutter.didSendFirstFrameRasterizedEvent')
-          .timeout(const Duration(seconds: 10));
+      // A busy app may miss one answer. A closed one gives none, and the
+      // connection can stay open for minutes.
+      const answer = Duration(seconds: 10);
+      final r = await call('ext.flutter.didSendFirstFrameRasterizedEvent').timeout(answer, onTimeout: () {
+        if (++silent > 1) throw TimeoutException('the app does not answer', answer);
+        return null;
+      });
+      if (r != null) silent = 0;
       if (r is Map && r['enabled'] == 'true') return;
+      if (onSlow != null && DateTime.now().difference(started) > slowAfter) {
+        onSlow();
+        onSlow = null;
+      }
       await Future<void>.delayed(const Duration(milliseconds: 200));
     }
     throw TimeoutException('first frame was not rasterized', timeout);
@@ -398,6 +416,32 @@ class InspectorClient {
       text = full.valueAsString!;
     }
     return jsonDecode(text);
+  }
+
+  Future<void>? _liveReady;
+
+  /// Shows exactly [values] in the app without changing its code, and puts
+  /// back what is no longer listed. Returns how many could be shown.
+  Future<int> showLive(List<LiveValue> values) async {
+    await (_liveReady ??= _installLive().onError((Object e, _) {
+      _liveReady = null;
+      throw e;
+    }));
+    final r = await service
+        .callServiceExtension(liveExtension, isolateId: isolateId, args: {'values': jsonEncode(values)})
+        .timeout(const Duration(seconds: 5));
+    if (r.json?['error'] != null) throw StateError('live values failed: ${r.json!['error']}');
+    return r.json?['shown'] as int? ?? 0;
+  }
+
+  /// The app keeps it across hot reloads and connections, until a restart.
+  Future<void> _installLive() async {
+    if ((await extensions()).contains(liveExtension)) return;
+    final library = _inspectorLibraryId ??= await _libraryId('package:flutter/src/widgets/widget_inspector.dart');
+    final ref = await service
+        .evaluate(isolateId, library, liveSource.replaceAll('\n', ' '), disableBreakpoints: true)
+        .timeout(const Duration(seconds: 10));
+    if (ref is! InstanceRef) throw StateError('live values are not available: ${ref is ErrorRef ? ref.message : ref.json}');
   }
 
   /// Whether the app is drawing right now.

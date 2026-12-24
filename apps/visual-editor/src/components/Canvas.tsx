@@ -132,7 +132,7 @@ export function Canvas() {
           <div className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center text-xs text-muted-foreground">
             {cellsMode ? (
               <ComponentPlaceholder state={components} />
-            ) : connected ? (
+            ) : connected && !connection.starting ? (
               "Waiting for a frame from the app…"
             ) : connection.busy ? (
               <StartingApp state={connection} />

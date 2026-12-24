@@ -136,6 +136,8 @@ export function Toolbar() {
   ];
 
   const moreItems: MenuEntry[] = [
+    // The button for it has no room in a narrow window.
+    ...(connected ? [] : [{ label: "Connect to running app…", icon: "plug", disabled: !!connection.busy, onSelect: () => send({ kind: "command", command: "connect" }) }, "separator"] satisfies MenuEntry[]),
     {
       label: "Review code before applying",
       checked: previewFirst,
@@ -160,12 +162,12 @@ export function Toolbar() {
           <span className="max-[1280px]:hidden">Widgetloom</span>
         </span>
         {packageName && (
-          <>
+          <span className="flex min-w-0 items-center max-[640px]:hidden">
             <Divider />
             <span className="truncate text-[13px] font-medium" title={`Package ${packageName}`}>
               {packageName}
             </span>
-          </>
+          </span>
         )}
         <Divider />
         <Tooltip content={selected ? "Insert a widget next to the selection" : several ? "Select only one widget: the palette inserts next to it" : "Select a widget first: the palette inserts next to it"}>
@@ -178,7 +180,7 @@ export function Toolbar() {
 
       <ToolSwitch />
 
-      <div className="flex min-w-0 flex-1 items-center justify-end gap-0.5">
+      <div className="flex min-w-fit flex-1 items-center justify-end gap-0.5">
         <div role="group" aria-label="History" className="flex items-center gap-0.5">
           <IconButton
             icon="discard"
@@ -213,15 +215,15 @@ export function Toolbar() {
                     role="img"
                     className={cn("h-2 w-2 shrink-0 rounded-full", state === "connected" && "bg-success", state === "busy" && "animate-pulse bg-warning")}
                   />
-                  <span className="truncate">{target ?? stateText}</span>
+                  <span className="truncate max-[560px]:hidden">{target ?? stateText}</span>
                   <span aria-hidden className="codicon codicon-chevron-down text-[12px]! text-muted-foreground" />
                 </span>
               )}
             />
             <IconButton
               icon="refresh"
-              label="Hot reload"
-              tooltip="Refresh: reload the widget tree and screenshot"
+              label="Refresh"
+              tooltip="Refresh: show your saved code and the app as it is now"
               disabled={!!connection.busy}
               align="end"
               onClick={() => send({ kind: "command", command: "refresh" })}
@@ -233,10 +235,10 @@ export function Toolbar() {
               <span role="img" aria-label={stateText} className={cn("h-2 w-2 rounded-full", state === "busy" ? "animate-pulse bg-warning" : "border border-muted-foreground")} />
               <span className="max-[1280px]:hidden">{stateText}</span>
             </span>
-            <Button size="sm" disabled={!!connection.busy} onClick={() => send({ kind: "command", command: "startApp" })}>
-              Start Flutter App
+            <Button size="sm" disabled={!!connection.busy} onClick={() => send({ kind: "command", command: "startApp" })} aria-label="Start Flutter App">
+              Start<span className="max-[900px]:hidden">&nbsp;Flutter App</span>
             </Button>
-            <Button size="sm" variant="secondary" disabled={!!connection.busy} onClick={() => send({ kind: "command", command: "connect" })}>
+            <Button size="sm" variant="secondary" className="max-[900px]:hidden" disabled={!!connection.busy} onClick={() => send({ kind: "command", command: "connect" })}>
               Connect…
             </Button>
           </div>

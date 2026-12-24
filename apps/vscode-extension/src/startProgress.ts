@@ -1,6 +1,12 @@
 /** The last step. Nothing comes after it: Chrome reports `app.started` before `app.debugPort`. */
 export const LAST_START_STEP = "Waiting for the first picture…";
 
+/** The app runs but has drawn nothing for some seconds. A minimised window never does. */
+export const NO_PICTURE_STEP = "Your app is running but not showing a picture yet. If its window is minimised, or another app is in front of it, bring it back.";
+
+/** The app runs, but a busy computer has not let it describe its screen yet. */
+export const SLOW_ANSWER_STEP = "Your app is running, but slow to answer. Still trying. Closing other programs can help.";
+
 /**
  * The step an event of `flutter run` stands for, in plain words, while the
  * app starts. Anything else is only logged: it may hold paths.
@@ -13,6 +19,8 @@ export function startStep(event: string, message?: string): string | undefined {
       return "Connecting to your app…";
     case "app.started":
       return LAST_START_STEP;
+    case "app.noPicture":
+      return NO_PICTURE_STEP;
     case "app.progress":
       break;
     default:

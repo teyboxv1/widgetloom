@@ -53,6 +53,12 @@ it("the steps of a start reach the canvas in plain words, without paths, and onl
   // Chrome says this after `app.started`: the steps never go back.
   started.notify("session.log", { event: "app.debugPort" });
   expect(steps()).toEqual(["Building your app…", "Connecting to your app…", "Waiting for the first picture…"]);
+  // A minimised window draws nothing: say so once, and never go back.
+  started.notify("session.log", { event: "app.noPicture" });
+  started.notify("session.log", { event: "app.started" });
+  started.notify("session.log", { event: "app.noPicture" });
+  expect(steps()).toHaveLength(4);
+  expect(steps().at(-1)).toMatch(/window is minimised.*bring it back/);
   expect((started.last("connection") as unknown as { state: { busy: string; starting: { elapsedMs: number } } }).state).toMatchObject({ busy: "Starting app on Chrome…", starting: { elapsedMs: expect.closeTo(5000, -3) } });
 });
 

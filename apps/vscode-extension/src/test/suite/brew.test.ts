@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import * as vscode from "vscode";
-import type { HostToWebview, ImplementedOperation, WidgetRecord } from "@widgetloom/protocol";
+import type { HostToWebview, LiveValue, ImplementedOperation, WidgetRecord } from "@widgetloom/protocol";
 import type { WidgetloomApi } from "../../extension";
 import { clickOrder } from "../../../../visual-editor/src/clickTargets";
 import { hitTest, paintedScreen } from "../../../../visual-editor/src/geometry";
@@ -320,6 +320,69 @@ suite("Brew: a realistic Widgetloom session", () => {
     // FC_ROUND=<n>[,<n>]: only the checks of those rounds, for a quick look. A full run has to pass before merging.
     const only = process.env.FC_ROUND ? process.env.FC_ROUND.split(",").map(Number) : undefined;
     const runs = (round: number) => !only || only.includes(round);
+
+    // ---- Live values (round 8): the app shows an unapplied opacity and colour, goes back, and matches the code once written.
+    if (runs(8)) {
+      const badge = () => all(home, "Container", lineOf(home, "padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4)") - 1)[0];
+      const picture = async () => (await c.companionClient!.request("inspector.screenshot", { runtimeId: c.widgetRootIds[0], pixelRatio: 1 })).pngBase64;
+      const show = (...values: LiveValue[]) => c.handleWebviewMessage({ kind: "liveValues", values });
+      const frames: { at: number; jpeg?: true }[] = [];
+      const host = c as unknown as { post(m: HostToWebview): void };
+      const post = host.post;
+      host.post = (m) => {
+        if (m.kind === "frame") frames.push({ at: Date.now(), jpeg: m.frame.jpeg });
+        post.call(c, m);
+      };
+      try {
+        // The sidebar's snapshot above read the tree itself, so the ids known here are old.
+        await c.handleWebviewMessage({ kind: "command", command: "refresh" });
+        await settle(700);
+        const source = read(home);
+        const before = await picture();
+        const opacity = (value: number): LiveValue => ({ runtimeId: badge().runtimeId, kind: "opacity", value });
+        await show(opacity(0.95));
+        await settle(100);
+        const waits: number[] = [];
+        for (let i = 0; i < 20; i++) {
+          frames.length = 0;
+          const from = Date.now();
+          await show(opacity(0.9 - (i % 10) * 0.05));
+          await until(() => frames.length > 0, 5000);
+          waits.push(frames[0].at - from);
+          await settle(30);
+        }
+        waits.sort((a, b) => a - b);
+        log(`live values: a change is on the canvas after ${waits[10]} ms (median), ${waits.at(-1)} ms (slowest)`);
+        if (web) assert.ok(waits[10] < 150, `live values: quick enough for a drag: ${waits.join(", ")}`);
+        frames.length = 0;
+        await until(() => frames.some((f) => !f.jpeg), 10_000).catch(() => assert.fail("live values: no sharp picture followed the drag"));
+        await show({ ...opacity(0.4) }, { runtimeId: badge().runtimeId, kind: "fill", value: 0xff2255cc });
+        await settle(700);
+        const live = await picture();
+        assert.notStrictEqual(live, before, "live values: the app shows them");
+        await show();
+        await settle(700);
+        assert.strictEqual(await picture(), before, "live values: dropped, the app is as it was");
+        assert.strictEqual(read(home), source, "live values: no code was changed");
+        await show({ ...opacity(0.4) }, { runtimeId: badge().runtimeId, kind: "fill", value: 0xff2255cc });
+        const cursor = c.historyState.cursor;
+        await apply("live colour, written", { type: "setColor", widgetId: badge().runtimeId, property: "color", value: "#2255CC" });
+        await apply("live opacity, written", { type: "setOpacity", widgetId: badge().runtimeId, value: 0.4 });
+        await show();
+        await settle(700);
+        assert.strictEqual(await picture(), live, "live values: the written code looks the same");
+        while (c.historyState.cursor > cursor) {
+          const at = c.historyState.cursor;
+          await c.handleWebviewMessage({ kind: "command", command: "undo" });
+          await until(() => c.historyState.cursor === at - 1, 60_000);
+          await settle(500);
+        }
+        await settle(700);
+        assert.strictEqual(await picture(), before, "live values: undone");
+      } finally {
+        host.post = post;
+      }
+    }
 
     // ---- Audit fixes, round 1 (UX-001, 002, 004, 012). Everything here is undone again.
     if (runs(1)) {
@@ -642,7 +705,8 @@ suite("Brew: a realistic Widgetloom session", () => {
         const back = new vscode.WorkspaceEdit();
         back.delete(document.uri, new vscode.Range(0, 0, 1, 0));
         await vscode.workspace.applyEdit(back);
-        await document.save();
+        // VS Code may have closed the one above meanwhile: no editor shows it.
+        await (await vscode.workspace.openTextDocument(home)).save();
         await settle(1500);
         await c.handleWebviewMessage({ kind: "command", command: "refresh" });
         await settle(1500);

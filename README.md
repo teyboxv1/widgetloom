@@ -4,6 +4,8 @@
 
 A visual editor for the Flutter app you already have, inside VS Code and Cursor. Click a widget in your running app, change it, and Widgetloom writes a small, clean edit to your Dart code.
 
+![Editing a Flutter app with Widgetloom](docs/media/widgetloom-demo.gif)
+
 **[Install for VS Code](https://marketplace.visualstudio.com/items?itemName=widgetloom.widgetloom)** · **[Get it for Cursor](https://open-vsx.org/extension/widgetloom/widgetloom)** · [Report a problem](https://github.com/teyboxv1/widgetloom/issues)
 
 In Cursor, you can also open Extensions and search for **Widgetloom**.
@@ -19,6 +21,7 @@ In Cursor, you can also open Extensions and search for **Widgetloom**.
 
 ## What you can do
 
+- **See opacity and most colors change as you drag**, before any code is written.
 - **Edit** size, spacing, colors, text, corners, shadows and layout.
 - **Type over text** right on the canvas.
 - **Insert, move, wrap and delete** widgets, including several at once.

@@ -920,9 +920,19 @@ export interface ConnectionState {
   starting?: { step: string; elapsedMs: number };
 }
 
+/** A value the running app shows before it is written. Colours are ARGB numbers. */
+export interface LiveValue {
+  runtimeId: string;
+  /** `fill`: the background. `ink`: text and icons. */
+  kind: "opacity" | "fill" | "ink";
+  value: number;
+}
+
 export interface Frame {
   frameId: number;
   pngBase64: string;
+  /** What `pngBase64` really holds: Chrome's pictures during a live change are JPEG. */
+  jpeg?: true;
   logicalWidth: number;
   logicalHeight: number;
   /** Time the inspector took to render the screenshot. */
@@ -1153,6 +1163,8 @@ export type WebviewToHost =
   | { kind: "applyPreview"; previewId: number }
   /** Turns the live device video on or off. */
   | { kind: "setLive"; enabled: boolean }
+  /** Everything the app is to show live now. What is no longer in it goes back. */
+  | { kind: "liveValues"; values: LiveValue[] }
   /** Turns the `widgetloom.previewBeforeApply` setting on or off (user settings). */
   | { kind: "setPreviewBeforeApply"; enabled: boolean }
   /** Whether this webview can decode H.264 with WebCodecs (research Q13). */

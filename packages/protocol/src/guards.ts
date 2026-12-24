@@ -599,6 +599,24 @@ export function parseWebviewToHost(input: unknown): Parsed<WebviewToHost> {
           throw new Invalid("message.previewId must be a positive integer");
         }
         return { ok: true, value: { kind: "applyPreview", previewId: m.previewId } };
+      case "liveValues":
+        onlyKeys(m, ["kind", "values"], "message");
+        if (!Array.isArray(m.values) || m.values.length > 2000) throw new Invalid("message.values must be a list");
+        return {
+          ok: true,
+          value: {
+            kind: "liveValues",
+            values: m.values.map((v) => {
+              const o = v as Record<string, unknown>;
+              if (!o || typeof o !== "object") throw new Invalid("message.values must hold objects");
+              onlyKeys(o, ["runtimeId", "kind", "value"], "message.values");
+              if (o.kind !== "opacity" && o.kind !== "fill" && o.kind !== "ink") throw new Invalid("message.values.kind is not known");
+              const max = o.kind === "opacity" ? 1 : 0xffffffff;
+              if (typeof o.value !== "number" || !(o.value >= 0 && o.value <= max)) throw new Invalid("message.values.value is out of range");
+              return { runtimeId: runtimeId(o.runtimeId, "message.values.runtimeId"), kind: o.kind, value: o.value };
+            }),
+          },
+        };
       case "setLive":
       case "setPreviewBeforeApply":
         onlyKeys(m, ["kind", "enabled"], "message");

@@ -1,31 +1,40 @@
-# Widgetloom
+# Widgetloom: Visual Editor for Flutter
 
-**A visual editor for your existing Flutter app.** Click a widget in the running app, change it, and Widgetloom makes a small edit to your own Dart code. Hot reload shows the result.
+**Click it. Change it. It's in your code.**
 
-> **Beta, Windows only for now.** Keep your project in Git and look over the changes, as you would with any new tool.
+Click any widget in your running Flutter app, change it visually, and Widgetloom writes a small, clean edit to your own Dart file.
+
+![Editing a Flutter app with Widgetloom](https://raw.githubusercontent.com/teyboxv1/widgetloom/main/docs/media/widgetloom-demo.gif)
+
+> **Beta, Windows only for now.** Keep your project in Git and look over the changes.
+
+## Why Widgetloom
+
+- **Works on the app you already have.** Nothing to import, export or rebuild.
+- **Writes real Dart.** It changes only the lines it needs, and leaves the rest of your file alone.
+- **Shows your real app.** The canvas is your running app, not an imitation.
+- **Stays on your computer.** No account, no telemetry, no server.
 
 ## What you can do
 
-- **Select** a widget on the live canvas or in the Layers panel.
-- **Edit** its size, spacing, colours, text and layout. You can also type over text right on the canvas.
+- **See opacity and most colors change as you drag**, before any code is written.
+- **Edit** size, spacing, colors, text, corners, shadows and layout.
+- **Type over text** right on the canvas.
 - **Insert, move, wrap and delete** widgets, including several at once.
-- **See the code first** if you want to: turn on "Code first" to approve each change before it is written.
+- **Check the code first**, if you like, before each change is written.
 - **Undo** any change, one step at a time.
 
-Your code stays the only source of truth. There's no separate design file, and the rest of your code is left as it was.
+## Get started in a minute
 
-## Get started
+1. Open your Flutter project in VS Code or Cursor.
+2. Press **Ctrl+Shift+P** and run **Widgetloom: Start Flutter App**.
+3. Pick **Chrome**, then click any widget.
 
-1. Open a Flutter project in VS Code or Cursor, and trust the folder.
-2. Open the Command Palette (Ctrl+Shift+P) and run **Widgetloom: Start Flutter App**.
-3. Pick a device, such as Chrome or an Android phone.
-
-Already have the app running? Use **Widgetloom: Connect to Running App** instead.
+Already running your app? Use **Widgetloom: Connect to Running App**.
 
 ## Requirements
 
-- Windows (64-bit)
-- Flutter 3.44 or newer (Dart 3.12)
+Windows (64-bit) and Flutter 3.44 or newer.
 
 Widgetloom looks for Flutter in the `widgetloom.flutterSdkPath` setting, then `dart.flutterSdkPath`, `FLUTTER_ROOT` and `PATH`.
 
@@ -34,12 +43,16 @@ Widgetloom looks for Flutter in the `widgetloom.flutterSdkPath` setting, then `d
 - With Chrome, keep the app's window open. A minimised window stops drawing, so the canvas can't update.
 - Some values can't be edited visually, for example ones your code calculates. Widgetloom tells you why.
 
-## Privacy
+## Questions
 
-Widgetloom runs on your computer. It has no accounts, no telemetry and no server.
+**Is it like FlutterFlow?** No. FlutterFlow builds apps in its own online editor. Widgetloom edits the Flutter project you already have, in your own editor.
 
-## Licence
+**Will it mess up my code?** Each change is a small edit that you can review first and undo. If Widgetloom can't change something safely, it tells you why and leaves it alone.
 
-Widgetloom is source-available under the [PolyForm Shield License 1.0.0](https://polyformproject.org/licenses/shield/1.0.0). You can use it, including for paid work, and change it. You can't use it to offer a product that competes with it. Your own app and its code stay yours.
+**Does it use AI?** No. The same change always gives the same code.
+
+**Is it free?** Yes, including for paid work. The source code is public under the [PolyForm Shield licence](https://polyformproject.org/licenses/shield/1.0.0): you can use and change it, but not to build a competing product.
+
+Found a problem or missing something? [Tell me on GitHub](https://github.com/teyboxv1/widgetloom/issues).
 
 Widgetloom is an independent project. It isn't made or endorsed by Google. Flutter and the related logo are trademarks of Google LLC.
